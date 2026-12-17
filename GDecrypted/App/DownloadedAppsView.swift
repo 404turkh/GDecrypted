@@ -2,6 +2,8 @@ import SwiftUI
 import PartyUI
 
 struct DownloadedAppsView: View {
+    @Environment(\.horizontalSizeClass) private var widthClass
+    @Environment(\.dynamicTypeSize) private var typeSize
     var embedded = false
     @EnvironmentObject var appData: AppData
     @Environment(\.dismiss) private var dismiss
@@ -82,7 +84,7 @@ struct DownloadedAppsView: View {
             }
             .glassCanvas()
             .navigationTitle("Downloads")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(embedded ? .large : .inline)
             .listStyle(.insetGrouped)
              .toolbar {
                 if !embedded { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
@@ -134,17 +136,28 @@ struct DownloadedAppsView: View {
         }
     }
     private func downloadRow(_ record: DownloadRecord) -> some View {
-        VStack(alignment:.leading,spacing:12) {
-            HStack(spacing:12) {
-                Image(systemName:record.isDecrypted ? "lock.open.fill" : "app.fill")
-                    .font(.title3).foregroundStyle(.white)
-                    .frame(width:44,height:44).background(Color.indigo.gradient,in:RoundedRectangle(cornerRadius:13, style:.continuous))
-                VStack(alignment:.leading,spacing:3) {
-                    Text(record.appName).font(.headline)
+        let stacked = widthClass == .compact || typeSize.isAccessibilitySize
+        let layout = stacked
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+            : AnyLayout(HStackLayout(spacing: 12))
+        return layout {
+            HStack(spacing: 12) {
+                SymbolTile(name: record.isDecrypted ? "lock.open" : "lock")
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(record.appName).font(.headline).lineLimit(2)
                     Text(record.version).font(.subheadline).foregroundStyle(.secondary)
                 }
-                Spacer(minLength:8)
+                Spacer(minLength: 0)
+            }
+            HStack(spacing: 8) {
+                if stacked { Spacer(minLength: 0) }
+                Button("Install") { device.install(record) }
+                    .glassControl(prominent: true)
+                    .disabled(device.busy)
                 Menu {
+                    if let url = record.exportableFileURL {
+                        ShareLink(item: url) { Label("Export", systemImage: "square.and.arrow.up") }
+                    }
                     if record.isDecrypted {
                         Button("Signing options") { device.install(record,review:true) }
                         if record.lastSigning != nil { Button("Signing details") { signingDetails = record } }
@@ -154,20 +167,11 @@ struct DownloadedAppsView: View {
                         Button("Decrypt and install") { device.decrypt(record,install:true) }
                     }
                     Button("Delete",role:.destructive) { requestDeletion(record) }
-                } label: { Image(systemName:"ellipsis.circle.fill").symbolRenderingMode(.hierarchical).font(.title2).frame(width:44,height:44) }
+                } label: { Image(systemName:"ellipsis.circle").symbolRenderingMode(.hierarchical).font(.title2).frame(width:44,height:44) }
                     .accessibilityLabel("Options for \(record.appName)")
             }
-            HStack(spacing:12) {
-                Button { device.install(record) } label: { Label("Install",systemImage:"arrow.down.app").frame(maxWidth:.infinity) }
-                    .disabled(device.busy)
-                // Encrypted originals carry account-bound FairPlay SINF and are
-                // strictly local; only verified, scrubbed decrypted IPAs export.
-                if let url = record.exportableFileURL {
-                    ShareLink(item:url) { Label("Export",systemImage:"square.and.arrow.up").frame(maxWidth:.infinity) }
-                }
-            }.glassControl().controlSize(.large)
         }
-        .padding(.vertical,8)
+        .padding(.vertical, 6)
         .swipeActions(allowsFullSwipe:false) {
             Button { requestDeletion(record) } label: { Label("Delete",systemImage:"trash") }.tint(.red)
         }

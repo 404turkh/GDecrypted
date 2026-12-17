@@ -17,6 +17,8 @@ struct ITunesApp: Codable, Identifiable {
 }
 
 struct AppSearchView: View {
+    @Environment(\.horizontalSizeClass) private var widthClass
+    @Environment(\.dynamicTypeSize) private var typeSize
     var embedded = false
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject var appData: AppData
@@ -37,7 +39,7 @@ struct AppSearchView: View {
             List {
                 Section {
                     HStack {
-                        Image(systemName: "magnifyingglass").foregroundStyle(.tint).font(.body.weight(.semibold))
+                        Image(systemName: "magnifyingglass").foregroundStyle(.secondary).font(.body.weight(.semibold))
                         TextField("App name, link, ID or bundle ID", text: $query)
                             .autocorrectionDisabled().textInputAutocapitalization(.never)
                             .submitLabel(directInput ? .go : .search)
@@ -85,12 +87,20 @@ struct AppSearchView: View {
                             } placeholder: { Image(systemName: "app").foregroundStyle(.secondary) }
                             .frame(width: 54, height: 54).clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
                             VStack(alignment: .leading, spacing: 4) {
-                                Text(app.trackName).font(.headline).foregroundStyle(.primary)
+                                Text(app.trackName).font(.headline).lineLimit(2).foregroundStyle(.primary)
                                 Text(app.artistName).font(.subheadline).foregroundStyle(.secondary)
                                 if let genre = app.primaryGenreName { Text(genre).font(.caption).foregroundStyle(.secondary) }
                             }
                             Spacer(minLength: 0)
-                            Image(systemName: "chevron.right.circle.fill").font(.title3).symbolRenderingMode(.hierarchical).foregroundStyle(.tint)
+                            if typeSize.isAccessibilitySize || widthClass == .compact {
+                                Image(systemName: "chevron.right").font(.footnote.weight(.medium)).foregroundStyle(.tertiary)
+                            } else {
+                                Text("Choose version").font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(Color.accentColor)
+                                    .padding(.horizontal, 15).padding(.vertical, 8)
+                                    .background(Color.accentColor.opacity(0.11), in: Capsule())
+                                    .fixedSize()
+                            }
                         }
                         .padding(.vertical, 8)
                         .padding(.horizontal, 16)
@@ -112,7 +122,7 @@ struct AppSearchView: View {
             .glassCanvas()
             .scrollDismissesKeyboard(.immediately)
             .navigationTitle("Search")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(embedded ? .large : .inline)
             .toolbar {
                 if !embedded { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
                 ToolbarItem(placement: .topBarTrailing) {

@@ -1,48 +1,44 @@
 import SwiftUI
 
-// Keep system navigation, sheets, accessibility and focus handling intact.
-private struct GlassCanvas: ViewModifier {
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.accessibilityReduceTransparency) private var opaque
+extension View {
+    func glassCanvas() -> some View {
+        self.scrollContentBackground(.hidden)
+            .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
+            .environment(\.defaultMinListRowHeight, 50)
+    }
 
-    func body(content: Content) -> some View {
-        content
-            .scrollContentBackground(.hidden)
-            .background {
-                ZStack {
-                    Color(uiColor: .systemGroupedBackground)
-                    if !opaque {
-                        LinearGradient(colors: [
-                            Color.accentColor.opacity(scheme == .dark ? 0.16 : 0.12),
-                            Color.indigo.opacity(0.04), .clear
-                        ], startPoint: .topLeading, endPoint: .bottomTrailing)
-                    }
-                }
-                .ignoresSafeArea()
-            }
+    func searchSurface() -> some View {
+        self.background(Color(uiColor: .secondarySystemGroupedBackground),
+                        in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
+    func glassControl(prominent: Bool = false) -> some View {
+        self.buttonStyle(IPAActionStyle(primary: prominent))
     }
 }
 
-extension View {
-    func glassCanvas() -> some View { modifier(GlassCanvas()) }
+struct IPAActionStyle: ButtonStyle {
+    var primary = false
+    @Environment(\.isEnabled) private var enabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.colorSchemeContrast) private var contrast
 
-    @ViewBuilder func searchSurface() -> some View {
-        if #available(iOS 26.0, *) {
-            self.glassEffect(.regular, in: Capsule())
-        } else {
-            self.background(.regularMaterial, in: Capsule())
-                .overlay(Capsule().strokeBorder(Color.accentColor.opacity(0.18)))
-        }
-    }
-
-    @ViewBuilder func glassControl(prominent: Bool = false) -> some View {
-        if #available(iOS 26.0, *) {
-            if prominent { self.buttonStyle(.glassProminent) }
-            else { self.buttonStyle(.glass) }
-        } else {
-            if prominent { self.buttonStyle(.borderedProminent).buttonBorderShape(.capsule) }
-            else { self.buttonStyle(.bordered).buttonBorderShape(.capsule) }
-        }
+    func makeBody(configuration: Configuration) -> some View {
+        let blue = Color.accentColor
+        let pressed = configuration.isPressed
+        return configuration.label
+            .font(.subheadline.weight(.semibold))
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 7)
+            .frame(minHeight: 34)
+            .foregroundStyle(primary ? Color.white : (contrast == .increased ? Color.primary : blue))
+            .background(primary ? blue : blue.opacity(pressed ? 0.23 : 0.11), in: Capsule())
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+            .opacity(enabled ? (pressed ? 0.78 : 1) : 0.45)
+            .scaleEffect(pressed && !reduceMotion ? 0.96 : 1)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.14), value: pressed)
     }
 }
 
@@ -56,9 +52,9 @@ struct GlassRowStyle: ButtonStyle {
             .contentShape(Rectangle())
             .background(Color.accentColor.opacity(configuration.isPressed ? 0.12 : 0),
                         in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.982 : 1)
+
             .opacity(enabled ? 1 : 0.5)
-            .animation(reduceMotion ? nil : .spring(response: 0.26, dampingFraction: 0.8),
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.14),
                        value: configuration.isPressed)
     }
 }
@@ -69,12 +65,9 @@ struct SymbolTile: View {
     var body: some View {
         Image(systemName: name)
             .font(.system(size: 16, weight: .semibold))
-            .symbolRenderingMode(.hierarchical)
-            .foregroundStyle(.white)
+            .foregroundStyle(color)
             .frame(width: 32, height: 32)
-            .background(color.gradient, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .strokeBorder(.white.opacity(0.18), lineWidth: 1))
+            .background(color.opacity(0.11), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
             .accessibilityHidden(true)
     }
 }
@@ -89,7 +82,7 @@ struct LibraryPlaceholder: View {
                 .font(.system(size: 30, weight: .medium))
                 .symbolRenderingMode(.hierarchical)
                 .foregroundStyle(Color.accentColor)
-                .frame(width: 68, height: 68)
+                .frame(width: 56, height: 56)
                 .background(Color.accentColor.opacity(0.1), in: Circle())
                 .accessibilityHidden(true)
             Text(title).font(.title3.weight(.semibold))
@@ -97,7 +90,7 @@ struct LibraryPlaceholder: View {
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 28)
+        .padding(.vertical, 40)
         .accessibilityElement(children: .combine)
     }
 }

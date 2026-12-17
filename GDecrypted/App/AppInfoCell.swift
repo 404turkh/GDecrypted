@@ -15,9 +15,8 @@ public struct AppInfoCell: View {
         layout {
             Image("BrandMark")
                 .resizable().scaledToFit()
-                .frame(width: 84, height: 84)
-                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                .shadow(color: .purple.opacity(0.22), radius: 12, y: 5)
+                .frame(width: 64, height: 64)
+                .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 7) {
                 Text(verbatim: "GDecrypted")
@@ -29,7 +28,7 @@ public struct AppInfoCell: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.vertical, 12)
+        .padding(.vertical, 5)
         .accessibilityElement(children: .combine)
     }
 }

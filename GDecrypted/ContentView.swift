@@ -61,12 +61,12 @@ struct ContentView: View {
                     }
                 } else {
                     LoginSection
-                    Section { NavigationButtons() }
+                    Section { NavigationButtons().listRowBackground(Color.clear).listRowInsets(EdgeInsets()) }
                 }
             }
             .glassCanvas()
             .navigationTitle("Apple account")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.large)
             .alert("Sign out of Apple account?", isPresented: $confirmLogout) {
                 Button("Sign out", role: .destructive) {
                     appData.openVersionsAfterLogin = false

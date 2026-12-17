@@ -9,7 +9,7 @@ struct FavouritesView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section(header: HeaderLabel(text: "Favourites".localized, icon: "star.fill")) {
+                Section {
                     if appData.favourites.isEmpty {
                         LibraryPlaceholder(icon: "star.fill", title: "No Favourites Yet".localized,
                                            detail: "No Favourites Description".localized)
@@ -33,7 +33,7 @@ struct FavouritesView: View {
                 }
             }
             .glassCanvas()
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(embedded ? .large : .inline)
             .navigationTitle("Favourites".localized)
             .toolbar {
                 if !embedded { ToolbarItem(placement: .topBarTrailing) {
@@ -66,7 +66,7 @@ struct FavouriteAppCell: View {
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.right").font(.footnote.weight(.medium))
                     .foregroundStyle(.tertiary)
             }
         }

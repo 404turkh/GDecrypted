@@ -3,34 +3,25 @@ import SwiftUI
 struct SettingsView: View {
     var embedded = false
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     @AppStorage("autoCleanApp") var autoCleanApp: Bool = true
     @ObservedObject private var localizationManager = LocalizationManager.shared
+
+    private func projectLink(_ title: LocalizedStringKey, _ symbol: String, _ address: String) -> some View {
+        Link(destination: URL(string: address)!) {
+            HStack {
+                Label { Text(title).foregroundStyle(.primary) } icon: { SymbolTile(name: symbol) }
+                Spacer()
+                Image(systemName: "arrow.up.right").font(.footnote.weight(.medium)).foregroundStyle(.secondary)
+            }.contentShape(Rectangle())
+        }
+    }
 
     var body: some View {
         NavigationStack {
             List {
                 Section {
-                    VStack(spacing: 16) {
-                        AppInfoCell()
-                        let links = dynamicTypeSize.isAccessibilitySize
-                            ? AnyLayout(VStackLayout(spacing: 10))
-                            : AnyLayout(HStackLayout(spacing: 10))
-                        links {
-                            Link(destination: URL(string: "https://github.com/404turkh")!) {
-                                Label("5gokturk", systemImage: "person.crop.circle.fill")
-                                    .frame(maxWidth: .infinity, minHeight: 32)
-                            }
-                            Link(destination: URL(string: "https://github.com/404turkh/GDecrypted")!) {
-                                Label("GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
-                                    .frame(maxWidth: .infinity, minHeight: 32)
-                            }
-                        }
-                        .font(.subheadline.weight(.semibold))
-                        .glassControl()
-                    }
-                    .padding(.vertical, 6)
+                    AppInfoCell()
                 }
                 Section {
                     Picker(selection: $localizationManager.currentLanguage) {
@@ -38,7 +29,7 @@ struct SettingsView: View {
                             Text(verbatim: language.displayName).tag(language)
                         }
                     } label: {
-                        Label { Text("Language".localized) } icon: { SymbolTile(name: "globe", color: .indigo) }
+                        Label { Text("Language".localized) } icon: { SymbolTile(name: "globe") }
                     }
                     .pickerStyle(.navigationLink)
                     Toggle(isOn: $autoCleanApp) {
@@ -51,7 +42,7 @@ struct SettingsView: View {
                     NavigationLink {
                         DeviceSetupView()
                     } label: {
-                        Label { Text("Decrypter") } icon: { SymbolTile(name: "lock.open.fill", color: .blue) }
+                        Label { Text("Decrypter") } icon: { SymbolTile(name: "lock.open.fill") }
                     }
                     #if DEBUG
                     NavigationLink {
@@ -62,14 +53,14 @@ struct SettingsView: View {
                     #endif
                 }
                 Section {
-                    Link(destination: URL(string: "https://github.com/404turkh/GDecrypted/issues")!) {
-                        Label("Help translate GDecrypted", systemImage: "character.bubble")
-                    }
+                    projectLink("5gokturk", "person", "https://github.com/404turkh")
+                    projectLink("GitHub", "chevron.left.forwardslash.chevron.right", "https://github.com/404turkh/GDecrypted")
+                    projectLink("Help translate GDecrypted", "character.bubble", "https://github.com/404turkh/GDecrypted/issues")
                 }
             }
             .glassCanvas()
             .navigationTitle("Settings".localized)
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(embedded ? .large : .inline)
             .toolbar {
                 if !embedded {
                     ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
