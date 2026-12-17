@@ -4,7 +4,6 @@ import UIKit
 enum AppPalette {
     static let accent = Color(.sRGB, red: 83.0 / 255, green: 148.0 / 255, blue: 247.0 / 255)
     static let canvas = surface(0x000000, light: .systemGroupedBackground)
-    static let sidebar = surface(0x101011, light: .secondarySystemBackground)
     static let selection = surface(0x2B2B2D, light: .tertiarySystemFill)
     static let panel = surface(0x1C1C1E, light: .secondarySystemGroupedBackground)
     static let field = surface(0x1C1C1E, light: .secondarySystemGroupedBackground)

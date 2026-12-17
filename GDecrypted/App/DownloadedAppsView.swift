@@ -16,7 +16,7 @@ struct DownloadedAppsView: View {
     @State private var confirmDeletion = false
     @State private var deletionError = ""
     private enum Shelf: Hashable { case normal, decrypted }
-    @State private var shelf: Shelf = .normal
+    @State private var shelf: Shelf = .decrypted
     @State private var query = ""
 
     private var matches: [DownloadRecord] {
@@ -86,8 +86,8 @@ struct DownloadedAppsView: View {
                 }
                 VStack(spacing: 20) {
                     Picker("Library", selection: $shelf) {
-                        Text("Normal IPA").tag(Shelf.normal)
                         Text("Decrypted IPA").tag(Shelf.decrypted)
+                        Text("Normal IPA").tag(Shelf.normal)
                     }
                     .pickerStyle(.segmented)
                     HStack {
@@ -123,7 +123,7 @@ struct DownloadedAppsView: View {
                 UISelectionFeedbackGenerator().selectionChanged()
             }
             .onChange(of: appData.isDowngrading) { running in
-                if running { shelf = .normal; query = "" }
+                if running { query = "" }
             }
             .navigationBarTitleDisplayMode(.inline)
             .listStyle(.plain)

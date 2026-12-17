@@ -9,57 +9,58 @@ struct ContentView: View {
 
     @Environment(\.horizontalSizeClass) private var width
 
-    private func destination(_ title: LocalizedStringKey, _ icon: String, _ tab: AppTab) -> some View {
-        let selected = appData.selectedTab == tab
-        return Button { appData.selectedTab = tab } label: {
-            HStack(spacing: 12) {
-                Image(icon).renderingMode(.template).resizable().scaledToFit()
-                    .frame(width: 24, height: 24).accessibilityHidden(true)
-                Text(title).font(.body.weight(selected ? .medium : .regular))
-                Spacer(minLength: 0)
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
-            .frame(minHeight: 44)
-            .foregroundStyle(selected ? AppPalette.accent : Color.primary)
-            .background(selected ? AppPalette.selection : Color.clear, in: Capsule())
-            .contentShape(Rectangle())
+    @available(iOS 18.0, *)
+    private var tabletTabs: some View {
+        TabView(selection: $appData.selectedTab) {
+            Tab(value: AppTab.home) { AppSearchView(embedded: true, dashboard: true) } label: { Label("Home", image: "GDHome") }
+            Tab(value: AppTab.downloads) { DownloadedAppsView(embedded: true) } label: { Label("Library", image: "GDLibrary") }
+            Tab(value: AppTab.search) { AppSearchView(embedded: true) } label: { Label("App Store", image: "GDSearch") }
+            Tab(value: AppTab.favourites) { FavouritesView(embedded: true) } label: { Label("Favourites", image: "GDStar") }
+            Tab(value: AppTab.account) { account } label: { Label("Account", image: "GDAccount") }
+            Tab(value: AppTab.settings) { SettingsView(embedded: true) } label: { Label("Settings", image: "GDSettings") }
         }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(selected ? .isSelected : [])
+        .tabViewStyle(.sidebarAdaptable)
     }
 
     @ViewBuilder private var navigation: some View {
         if width == .regular {
-            NavigationSplitView {
-                ScrollView {
-                    VStack(spacing: 2) {
-                        destination("Home", "GDHome", .home)
-                        destination("Library", "GDLibrary", .downloads)
-                        destination("App Store", "GDSearch", .search)
-                        destination("Favourites", "GDStar", .favourites)
-                        destination("Account", "GDAccount", .account)
-                        destination("Settings", "GDSettings", .settings)
-                    }
-                    .padding(.horizontal, 14).padding(.top, 14)
-                }
-                .background(AppPalette.sidebar.ignoresSafeArea())
-                .navigationTitle(Text(verbatim: "GDecrypted"))
-                .navigationSplitViewColumnWidth(min: 225, ideal: 274, max: 320)
-            } detail: {
-                switch appData.selectedTab {
-                case .home: AppSearchView(embedded: true, dashboard: true)
-                case .search: AppSearchView(embedded: true)
-                case .downloads: DownloadedAppsView(embedded: true)
-                case .favourites: FavouritesView(embedded: true)
-                case .account: account
-                case .settings: SettingsView(embedded: true)
-                }
+            if #available(iOS 18.0, *) {
+                tabletTabs
+            } else {
+                classicSidebar
             }
-            .navigationSplitViewStyle(.balanced)
         } else {
             compactTabs
         }
+    }
+
+    private var classicSidebar: some View {
+        NavigationSplitView {
+            List(selection: Binding<AppTab?>(
+                get: { appData.selectedTab },
+                set: { if let tab = $0 { appData.selectedTab = tab } }
+            )) {
+                Label("Home", image: "GDHome").tag(AppTab.home)
+                Label("Library", image: "GDLibrary").tag(AppTab.downloads)
+                Label("App Store", image: "GDSearch").tag(AppTab.search)
+                Label("Favourites", image: "GDStar").tag(AppTab.favourites)
+                Label("Account", image: "GDAccount").tag(AppTab.account)
+                Label("Settings", image: "GDSettings").tag(AppTab.settings)
+            }
+            .listStyle(.sidebar)
+            .navigationTitle(Text(verbatim: "GDecrypted"))
+            .navigationSplitViewColumnWidth(min: 225, ideal: 274, max: 320)
+        } detail: {
+            switch appData.selectedTab {
+            case .home: AppSearchView(embedded: true, dashboard: true)
+            case .downloads: DownloadedAppsView(embedded: true)
+            case .search: AppSearchView(embedded: true)
+            case .favourites: FavouritesView(embedded: true)
+            case .account: account
+            case .settings: SettingsView(embedded: true)
+            }
+        }
+        .navigationSplitViewStyle(.balanced)
     }
 
     private var compactTabs: some View {
