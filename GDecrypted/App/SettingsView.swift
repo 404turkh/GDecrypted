@@ -25,6 +25,7 @@ struct SettingsView: View {
                     AppInfoCell()
                     projectLink("5gokturk", "GDAccount", "https://github.com/404turkh")
                     projectLink("GitHub", "GDCode", "https://github.com/404turkh/GDecrypted")
+                    projectLink("Instagram", "GDInstagram", "https://www.instagram.com/5gokturk/")
                     projectLink("Help translate GDecrypted", "GDChat", "https://github.com/404turkh/GDecrypted/issues")
                 }.listRowBackground(AppPalette.panel)
                 Section {
