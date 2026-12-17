@@ -8,3 +8,7 @@ replace-with = "vendored-sources"
 
 [source.vendored-sources]
 directory = "Vendor/Rust"
+
+# Enforce repository-local Cargo source use (no registry or Git network).
+[net]
+offline = true

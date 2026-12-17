@@ -11,8 +11,8 @@ cd "$ROOT/MapleSyrup/NativeIPA"
 GOOS=ios GOARCH=arm64 CGO_ENABLED=1 CC="$CLANG" SDKROOT="$SDK" \
   CGO_CFLAGS="-isysroot $SDK -target arm64-apple-ios16.4" \
   CGO_LDFLAGS="-isysroot $SDK -target arm64-apple-ios16.4" \
-  go build -buildmode=c-archive -trimpath -o "$OUTPUT/libGDecryptedIPA.a" .
-go list -deps -json ./... > "$WORK/dependencies.json"
+  go build -mod=vendor -buildmode=c-archive -trimpath -o "$OUTPUT/libGDecryptedIPA.a" .
+go list -mod=vendor -deps -json ./... > "$WORK/dependencies.json"
 python3 - "$WORK/dependencies.json" "$OUTPUT/GoThirdPartyNotices.txt" "$(go env GOROOT)" <<'PY'
 import json,pathlib,sys
 raw=pathlib.Path(sys.argv[1]).read_text()

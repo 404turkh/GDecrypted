@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.cargo/bin:$PATH"
 rustup target add aarch64-apple-ios
-cargo build --locked --release --target aarch64-apple-ios --manifest-path NativeDevice/Cargo.toml
+cargo build --offline --locked --release --target aarch64-apple-ios --manifest-path NativeDevice/Cargo.toml
 mkdir -p build/Native
 cp NativeDevice/target/aarch64-apple-ios/release/libgdecrypted_device.a build/Native/
 mkdir -p "${TARGET_BUILD_DIR:?}/${UNLOCALIZED_RESOURCES_FOLDER_PATH:?}"

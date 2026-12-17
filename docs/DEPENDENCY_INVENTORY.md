@@ -341,3 +341,10 @@ Public IPA distribution requires resolving inherited upstream and SAPRuntime lic
 ## Manual build rule
 
 Build IPA GitHub Actions workflow has workflow_dispatch only; no push, PR, tag or schedule triggers.
+
+## Offline source enforcement
+
+- Rust: the repository Cargo source replacement is offline, and device-native script uses the offline flag.
+- Go: the native IPA packaging script uses -mod=vendor for build and dependency metadata.
+- Swift: Xcode packages are local, including Telegraph transitive packages.
+- The Apple/iPadN runtime exception and Apple toolchain/services remain external as above.
