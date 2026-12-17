@@ -2,8 +2,8 @@
 
 ## iPadN WebKit / WebAssembly SAP engine (2026-11-22)
 
-The WebKit signing service in `Crumb/MapleSyrup/iPadNSAPSigner.swift`,
-loopback server in `Crumb/MapleSyrup/iPadNLoopbackServer.swift`, and
+The WebKit signing service in `GDecrypted/MapleSyrup/iPadNSAPSigner.swift`,
+loopback server in `GDecrypted/MapleSyrup/iPadNLoopbackServer.swift`, and
 related adapters are ported from [iPadN](https://github.com/mengangs/ipadn),
 upstream commit `70f2ac36e7f87cacf82a45b58e6fa27ed23ecb80`,
 under GPL-2.0-or-later. Its nine-file SAP runtime is fetched from that
@@ -20,8 +20,8 @@ a separate review of Apple and other upstream rights.
 
 ## Vendored iPadN FairPlayCore (2026-11-21)
 
-The on-device FairPlay engine in `Crumb/Device/FairPlayCore.c` and
-`Crumb/Device/FairPlayCore.h` is vendored from
+The on-device FairPlay engine in `GDecrypted/Device/FairPlayCore.c` and
+`GDecrypted/Device/FairPlayCore.h` is vendored from
 [mengangs/ipadn](https://github.com/mengangs/ipadn) (GPL-2.0-or-later).
 Upstream file hashes at import: C blob `e68bbbc3d22f21ce53df936a5df36e31a245669c`,
 header blob `aaa012b8e22216999c82b5d2c82e4dcc131c8d12`.

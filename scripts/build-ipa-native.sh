@@ -11,7 +11,7 @@ cd "$ROOT/MapleSyrup/NativeIPA"
 GOOS=ios GOARCH=arm64 CGO_ENABLED=1 CC="$CLANG" SDKROOT="$SDK" \
   CGO_CFLAGS="-isysroot $SDK -target arm64-apple-ios16.4" \
   CGO_LDFLAGS="-isysroot $SDK -target arm64-apple-ios16.4" \
-  go build -buildmode=c-archive -trimpath -o "$OUTPUT/libCrumbIPA.a" .
+  go build -buildmode=c-archive -trimpath -o "$OUTPUT/libGDecryptedIPA.a" .
 go list -deps -json ./... > "$WORK/dependencies.json"
 python3 - "$WORK/dependencies.json" "$OUTPUT/GoThirdPartyNotices.txt" "$(go env GOROOT)" <<'PY'
 import json,pathlib,sys
@@ -32,7 +32,7 @@ for name,root in sorted(modules.items()):
     pieces.append(name+'\n'+'\n'.join(found))
 pathlib.Path(sys.argv[2]).write_text('\n\n'.join(pieces))
 PY
-python3 - "$ROOT/Crumb/Resources/ThirdPartyNotices.txt" "$OUTPUT/IPATOOL-LICENSE" <<'PY'
+python3 - "$ROOT/GDecrypted/Resources/ThirdPartyNotices.txt" "$OUTPUT/IPATOOL-LICENSE" <<'PY'
 import pathlib,sys
 s=pathlib.Path(sys.argv[1]).read_text()
 s=s.split('## ipatool MIT notice\n',1)[1].split('\n## ',1)[0].strip()

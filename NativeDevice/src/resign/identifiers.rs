@@ -48,7 +48,7 @@ pub(super) fn select_main(
     ensure!(valid_id(&result), "Enter a valid bundle identifier");
     ensure!(
         !protected.iter().any(|id| result.eq_ignore_ascii_case(id)),
-        "Cannot replace Crumb or its helper"
+        "Cannot replace GDecrypted or its helper"
     );
     Ok(result)
 }

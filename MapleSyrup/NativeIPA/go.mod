@@ -1,4 +1,4 @@
-module crumb/nativeipa
+module gdecrypted/nativeipa
 
 go 1.24.0
 

@@ -48,7 +48,7 @@ async fn run(job: &Arc<Job>, v: Value) -> anyhow::Result<Value> {
 }
 // Safety: JSON must be a valid NUL-terminated UTF-8 string, bounded by the caller.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn crumb_device_start(ptr: *const c_char) -> *mut Arc<Job> {
+pub unsafe extern "C" fn gdecrypted_device_start(ptr: *const c_char) -> *mut Arc<Job> {
     if ptr.is_null() {
         return std::ptr::null_mut();
     }
@@ -109,7 +109,7 @@ pub unsafe extern "C" fn crumb_device_start(ptr: *const c_char) -> *mut Arc<Job>
     Box::into_raw(Box::new(job))
 }
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn crumb_device_poll(ptr: *mut Arc<Job>) -> *mut c_char {
+pub unsafe extern "C" fn gdecrypted_device_poll(ptr: *mut Arc<Job>) -> *mut c_char {
     if ptr.is_null() {
         return std::ptr::null_mut();
     }
@@ -121,20 +121,20 @@ pub unsafe extern "C" fn crumb_device_poll(ptr: *mut Arc<Job>) -> *mut c_char {
     CString::new(state).unwrap().into_raw()
 }
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn crumb_device_cancel(ptr: *mut Arc<Job>) {
+pub unsafe extern "C" fn gdecrypted_device_cancel(ptr: *mut Arc<Job>) {
     if !ptr.is_null() {
         unsafe { &*ptr }.cancel();
     }
 }
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn crumb_device_free(ptr: *mut Arc<Job>) {
+pub unsafe extern "C" fn gdecrypted_device_free(ptr: *mut Arc<Job>) {
     if !ptr.is_null() {
         let job = unsafe { Box::from_raw(ptr) };
         job.cancel();
     }
 }
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn crumb_device_string_free(ptr: *mut c_char) {
+pub unsafe extern "C" fn gdecrypted_device_string_free(ptr: *mut c_char) {
     if !ptr.is_null() {
         drop(unsafe { CString::from_raw(ptr) });
     }

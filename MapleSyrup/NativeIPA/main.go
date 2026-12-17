@@ -12,11 +12,11 @@ import "C"
 import (
 	"encoding/json"
 	"unsafe"
-	"crumb/nativeipa/packageipa"
+	"gdecrypted/nativeipa/packageipa"
 )
 
-//export CrumbPrepareIPA
-func CrumbPrepareIPA(source *C.char, destination *C.char, input *C.uchar, length C.size_t, output **C.uchar, outputLength *C.size_t) C.int {
+//export GDecryptedPrepareIPA
+func GDecryptedPrepareIPA(source *C.char, destination *C.char, input *C.uchar, length C.size_t, output **C.uchar, outputLength *C.size_t) C.int {
 	if source == nil || destination == nil || input == nil || length == 0 || length > 16<<20 || output == nil || outputLength == nil {
 		return 1
 	}
@@ -33,8 +33,8 @@ func CrumbPrepareIPA(source *C.char, destination *C.char, input *C.uchar, length
 	return 0
 }
 
-//export CrumbInspectIPA
-func CrumbInspectIPA(url *C.char, bundle *C.char, output **C.uchar, outputLength *C.size_t) C.int {
+//export GDecryptedInspectIPA
+func GDecryptedInspectIPA(url *C.char, bundle *C.char, output **C.uchar, outputLength *C.size_t) C.int {
 	if url == nil || bundle == nil || output == nil || outputLength == nil {
 		return 1
 	}
@@ -47,8 +47,8 @@ func CrumbInspectIPA(url *C.char, bundle *C.char, output **C.uchar, outputLength
 	return 0
 }
 
-//export CrumbIPAFree
-func CrumbIPAFree(pointer *C.uchar, length C.size_t) {
+//export GDecryptedIPAFree
+func GDecryptedIPAFree(pointer *C.uchar, length C.size_t) {
 	if pointer != nil {
 		C.memset(unsafe.Pointer(pointer), 0, length)
 		C.free(unsafe.Pointer(pointer))

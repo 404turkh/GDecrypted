@@ -112,10 +112,10 @@ fn build_plan(work: &Path, v: &Value, ctx: &ContextData) -> Result<Plan> {
     let main = info(&app)?;
     let original = text(&main, "CFBundleIdentifier")?.to_owned();
     let mut protected = vec![
-        v["own_bundle"].as_str().unwrap_or("com.certlium.crumb"),
+        v["own_bundle"].as_str().unwrap_or("com.5gokturk.gdecrypted"),
         v["helper_bundle"]
             .as_str()
-            .unwrap_or("com.certlium.crumb.decrypt"),
+            .unwrap_or("com.5gokturk.gdecrypted.decrypt"),
     ];
     if let Some(values) = v["protected_bundle_ids"].as_array() {
         ensure!(values.len() <= 16, "Invalid protected app identities");
@@ -161,7 +161,7 @@ fn build_plan(work: &Path, v: &Value, ctx: &ContextData) -> Result<Plan> {
         );
         ensure!(
             !protected.iter().any(|s| target.eq_ignore_ascii_case(s)),
-            "Cannot replace Crumb or its helper"
+            "Cannot replace GDecrypted or its helper"
         );
         let profile = if path == app {
             0

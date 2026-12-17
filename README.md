@@ -3,7 +3,7 @@
 **GDecrypted** is the 5gokturk-branded adaptation of the original Crumb iOS source code. The original app's screen organization and IPA download functionality are retained.
 
 
-<p align="center"><img src="Crumb/Assets/Assets.xcassets/AppIcon.appiconset/Light.png" width="120" alt="GDecrypted icon"></p>
+<p align="center"><img src="GDecrypted/Assets/Assets.xcassets/AppIcon.appiconset/Light.png" width="120" alt="GDecrypted icon"></p>
 
 [![Build IPA](https://github.com/404turkh/GDecrypted/actions/workflows/build-ipa.yml/badge.svg)](https://github.com/404turkh/GDecrypted/actions/workflows/build-ipa.yml)
 

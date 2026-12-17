@@ -6,7 +6,7 @@ if [[ ${PLATFORM_NAME:-iphoneos} != iphoneos ]]; then
   exit 2
 fi
 FINGERPRINT=$( { shasum -a 256 scripts/build-ipa-native.sh $(find MapleSyrup/NativeIPA -type f \( -name '*.go' -o -name 'go.mod' -o -name 'go.sum' \) | sort); xcrun --sdk iphoneos --show-sdk-version; } | shasum -a 256 | cut -d ' ' -f 1)
-if [[ -f build/Native/fingerprint && -f build/Native/libCrumbIPA.a ]] && [[ $(cat build/Native/fingerprint) == "$FINGERPRINT" ]]; then
+if [[ -f build/Native/fingerprint && -f build/Native/libGDecryptedIPA.a ]] && [[ $(cat build/Native/fingerprint) == "$FINGERPRINT" ]]; then
   bash scripts/build-device-native.sh
   exit 0
 fi

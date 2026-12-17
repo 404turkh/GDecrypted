@@ -17,7 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 REVISION = "70f2ac36e7f87cacf82a45b58e6fa27ed23ecb80"
 BASE = f"https://raw.githubusercontent.com/mengangs/ipadn/{REVISION}/iPadn-iOS/vendor/SAPRuntime/files/"
 MANIFEST = ROOT / "scripts/ipadn-sap-manifest.json"
-DESTINATION = ROOT / "Crumb/SAPRuntime.zip"
+DESTINATION = ROOT / "GDecrypted/SAPRuntime.zip"
 
 
 def prepare() -> None:
@@ -30,7 +30,7 @@ def prepare() -> None:
         for filename, sha in sorted(expected.items()):
             if pathlib.PurePosixPath(filename).name != filename:
                 raise RuntimeError("Unsafe iPadN runtime file name")
-            request = urllib.request.Request(BASE + filename, headers={"User-Agent": "Crumb-CI/1"})
+            request = urllib.request.Request(BASE + filename, headers={"User-Agent": "GDecrypted-CI/1"})
             with urllib.request.urlopen(request, timeout=120) as response:
                 data = response.read(65 * 1024 * 1024)
             if hashlib.sha256(data).hexdigest() != sha:

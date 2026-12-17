@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Embed the user-provided picker fix into Crumb before normal signing.
+"""Embed the user-provided picker fix into GDecrypted before normal signing.
 Never relocate executable sections; fail if the linker reserved too little space.
 """
 import hashlib
