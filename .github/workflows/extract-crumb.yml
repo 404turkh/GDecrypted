@@ -24,7 +24,7 @@ jobs:
                   if len(parts) < 2 or ".." in parts or parts[0] != "Crumb-main":
                       sys.exit("Unsafe or unexpected ZIP path: " + info.filename)
                   dest = pathlib.Path(*parts[1:])
-                  if dest.parts[0] == ".git" or dest.as_posix() in ("README.md", ".github/workflows/extract-crumb.yml"):
+                  if dest.parts[0] == ".git" or dest.parts[:2] == (".github", "workflows") or dest.as_posix() == "README.md":
                       continue
                   if dest.exists(): sys.exit("Refusing to overwrite: " + str(dest))
                   dest.parent.mkdir(parents=True, exist_ok=True)
