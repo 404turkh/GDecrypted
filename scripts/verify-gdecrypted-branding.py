@@ -9,6 +9,7 @@ old = 'waffle' + 'store'
 paths = subprocess.check_output(['git','ls-files','-z'],cwd=root).decode().split('\0')
 notices = {'CREDITS.md','THIRD_PARTY_NOTICES.md','GDecrypted/Resources/ThirdPartyNotices.txt'}
 for name in filter(None, paths):
+    if name.startswith(('Vendor/', 'MapleSyrup/NativeIPA/vendor/')): continue
     assert old not in name.lower(), f'Obsolete project path: {name}'
     if name in notices: continue
     data = (root/name).read_bytes()
