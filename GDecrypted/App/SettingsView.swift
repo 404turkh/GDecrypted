@@ -4,7 +4,7 @@ struct SettingsView: View {
     var embedded = false
     @Environment(\.dismiss) private var dismiss
 
-    @AppStorage("displayMode") private var displayMode = "system"
+    @AppStorage("displayMode") private var displayMode = "dark"
     @AppStorage("autoCleanApp") var autoCleanApp: Bool = true
     @ObservedObject private var localizationManager = LocalizationManager.shared
 
@@ -26,7 +26,7 @@ struct SettingsView: View {
                     projectLink("5gokturk", "GDAccount", "https://github.com/404turkh")
                     projectLink("GitHub", "GDCode", "https://github.com/404turkh/GDecrypted")
                     projectLink("Help translate GDecrypted", "GDChat", "https://github.com/404turkh/GDecrypted/issues")
-                }
+                }.listRowBackground(AppPalette.panel)
                 Section {
                     Picker(selection: $displayMode) {
                         Text("System").tag("system")
@@ -51,7 +51,7 @@ struct SettingsView: View {
                     Text("Preferences").font(.title3.bold()).foregroundStyle(.primary).textCase(nil)
                 } footer: {
                     Text("Auto-Clean Description".localized)
-                }
+                }.listRowBackground(AppPalette.panel)
                 Section {
                     NavigationLink {
                         DeviceSetupView()
@@ -62,12 +62,12 @@ struct SettingsView: View {
                     NavigationLink {
                         GDecryptedDebugConsole()
                     } label: {
-                        Label { Text("Debug console") } icon: { SymbolTile(name: "GDCode", color: .gray) }
+                        Label { Text("Debug console") } icon: { SymbolTile(name: "GDCode") }
                     }
                     #endif
                 } header: {
                     Text("Tools").font(.title3.bold()).foregroundStyle(.primary).textCase(nil)
-                }
+                }.listRowBackground(AppPalette.panel)
             }
             .glassCanvas()
             .navigationTitle("Settings".localized)

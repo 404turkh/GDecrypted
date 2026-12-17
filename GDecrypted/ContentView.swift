@@ -9,23 +9,41 @@ struct ContentView: View {
 
     @Environment(\.horizontalSizeClass) private var width
 
-    private var selection: Binding<AppTab?> {
-        Binding(get: { appData.selectedTab }, set: { if let tab = $0 { appData.selectedTab = tab } })
+    private func destination(_ title: LocalizedStringKey, _ icon: String, _ tab: AppTab) -> some View {
+        let selected = appData.selectedTab == tab
+        return Button { appData.selectedTab = tab } label: {
+            HStack(spacing: 12) {
+                Image(icon).renderingMode(.template).resizable().scaledToFit()
+                    .frame(width: 24, height: 24).accessibilityHidden(true)
+                Text(title).font(.body.weight(selected ? .medium : .regular))
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .frame(minHeight: 44)
+            .foregroundStyle(selected ? AppPalette.accent : Color.primary)
+            .background(selected ? AppPalette.selection : Color.clear, in: Capsule())
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     @ViewBuilder private var navigation: some View {
         if width == .regular {
             NavigationSplitView {
-                List(selection: selection) {
-                    Label("Home", image: "GDHome").tag(AppTab.home)
-                    Label("Library", image: "GDLibrary").tag(AppTab.downloads)
-                    Label("App Store", image: "GDSearch").tag(AppTab.search)
-                    Label("Favourites", image: "GDStar").tag(AppTab.favourites)
-                    Label("Account", image: "GDAccount").tag(AppTab.account)
-                    Label("Settings", image: "GDSettings").tag(AppTab.settings)
+                ScrollView {
+                    VStack(spacing: 2) {
+                        destination("Home", "GDHome", .home)
+                        destination("Library", "GDLibrary", .downloads)
+                        destination("App Store", "GDSearch", .search)
+                        destination("Favourites", "GDStar", .favourites)
+                        destination("Account", "GDAccount", .account)
+                        destination("Settings", "GDSettings", .settings)
+                    }
+                    .padding(.horizontal, 14).padding(.top, 14)
                 }
-                .environment(\.defaultMinListRowHeight, 44)
-                .listStyle(.sidebar)
+                .background(AppPalette.sidebar.ignoresSafeArea())
                 .navigationTitle(Text(verbatim: "GDecrypted"))
                 .navigationSplitViewColumnWidth(min: 225, ideal: 274, max: 320)
             } detail: {

@@ -20,7 +20,7 @@ struct HomeSections: View {
                     Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary)
                 }
             }.buttonStyle(GlassRowStyle())
-        }
+        }.listRowBackground(AppPalette.panel)
         if data.isDowngrading {
             Section {
                 Button { data.selectedTab = .downloads } label: {
@@ -52,7 +52,7 @@ struct HomeSections: View {
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                 }
                                 .padding(14).frame(width: 152, alignment: .leading)
-                                .background(Color(uiColor: .secondarySystemGroupedBackground),
+                                .background(AppPalette.panel,
                                             in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                             }.buttonStyle(.plain)
                             .disabled(data.isDowngrading || data.storeRequestCount > 0)
@@ -77,7 +77,7 @@ struct HomeSections: View {
                         }
                     }.buttonStyle(GlassRowStyle())
                 }
-            }
+            }.listRowBackground(AppPalette.panel)
         }
         if !recent.isEmpty {
             Section {
@@ -108,7 +108,7 @@ struct HomeSections: View {
                 Spacer()
                 Text(verbatim: String(count)).font(.caption.weight(.medium)).monospacedDigit()
                     .foregroundStyle(.secondary).padding(.horizontal, 9).padding(.vertical, 4)
-                    .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
+                    .background(AppPalette.counter, in: Capsule())
                 Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary)
             }
         }.buttonStyle(GlassRowStyle())

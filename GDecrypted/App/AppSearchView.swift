@@ -56,8 +56,8 @@ struct AppSearchView: View {
             List {
                 Section {
                     HStack {
-                        Image("GDSearch").foregroundStyle(.secondary).font(.body.weight(.semibold))
-                        TextField("App name, link, ID or bundle ID", text: $query)
+                        Image("GDSearch").foregroundStyle(.primary).font(.body.weight(.semibold))
+                        TextField("App name, link, ID or bundle ID", text: $query, prompt: Text("App name, link, ID or bundle ID").foregroundColor(AppPalette.muted))
                             .autocorrectionDisabled().textInputAutocapitalization(.never)
                             .focused($focused)
                             .submitLabel(directInput ? .go : .search)
@@ -135,6 +135,7 @@ struct AppSearchView: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(GlassRowStyle())
+                    .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
                     .disabled(appData.isDowngrading || appData.storeRequestCount > 0)
                 }

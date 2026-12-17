@@ -1,14 +1,36 @@
 import SwiftUI
+import UIKit
+
+enum AppPalette {
+    static let accent = Color(.sRGB, red: 83.0 / 255, green: 148.0 / 255, blue: 247.0 / 255)
+    static let canvas = surface(0x000000, light: .systemGroupedBackground)
+    static let sidebar = surface(0x101011, light: .secondarySystemBackground)
+    static let selection = surface(0x2B2B2D, light: .tertiarySystemFill)
+    static let panel = surface(0x1C1C1E, light: .secondarySystemGroupedBackground)
+    static let field = surface(0x1C1C1E, light: .secondarySystemGroupedBackground)
+    static let counter = surface(0x252527, light: .quaternarySystemFill)
+    static let muted = surface(0x98989F, light: .secondaryLabel)
+
+    private static func surface(_ rgb: Int, light: UIColor) -> Color {
+        Color(uiColor: UIColor { traits in
+            guard traits.userInterfaceStyle == .dark else { return light.resolvedColor(with: traits) }
+            return UIColor(red: CGFloat((rgb >> 16) & 255) / 255,
+                           green: CGFloat((rgb >> 8) & 255) / 255,
+                           blue: CGFloat(rgb & 255) / 255, alpha: 1)
+        })
+    }
+}
+
 
 extension View {
     func glassCanvas() -> some View {
         self.scrollContentBackground(.hidden)
-            .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
-            .environment(\.defaultMinListRowHeight, 50)
+            .background(AppPalette.canvas.ignoresSafeArea())
+            .environment(\.defaultMinListRowHeight, 48)
     }
 
     func searchSurface() -> some View {
-        self.background(Color(uiColor: .secondarySystemGroupedBackground),
+        self.background(AppPalette.field,
                         in: Capsule())
     }
 
@@ -24,7 +46,7 @@ struct IPAActionStyle: ButtonStyle {
     @Environment(\.colorSchemeContrast) private var contrast
 
     func makeBody(configuration: Configuration) -> some View {
-        let blue = Color.accentColor
+        let blue = AppPalette.accent
         let pressed = configuration.isPressed
         return configuration.label
             .font(.callout.weight(.semibold))
@@ -50,7 +72,7 @@ struct GlassRowStyle: ButtonStyle {
         configuration.label
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())
-            .background(Color.accentColor.opacity(configuration.isPressed ? 0.12 : 0),
+            .background(AppPalette.selection.opacity(configuration.isPressed ? 1 : 0),
                         in: RoundedRectangle(cornerRadius: 16, style: .continuous))
 
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1)
@@ -83,7 +105,7 @@ struct LibraryPlaceholder: View {
                 .symbolRenderingMode(.hierarchical)
                 .foregroundStyle(Color.accentColor)
                 .frame(width: 56, height: 56)
-                .background(Color.accentColor.opacity(0.1), in: Circle())
+                .background(AppPalette.panel, in: Circle())
                 .accessibilityHidden(true)
             Text(title).font(.title3.weight(.semibold))
             Text(detail).font(.subheadline).foregroundStyle(.secondary).frame(maxWidth: 340)

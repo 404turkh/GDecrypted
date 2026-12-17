@@ -44,7 +44,7 @@ struct DownloadedAppsView: View {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(appData.activeDownloadName.isEmpty ? "Downloading app".localized : appData.activeDownloadName)
                                         .font(.headline)
-                                    Text(appData.downloadPhaseLabel.localized).font(.subheadline).foregroundStyle(.secondary)
+                                    Text(appData.downloadPhaseLabel.localized).font(.subheadline).foregroundStyle(AppPalette.muted)
                                 }
                                 Spacer(minLength: 0)
                                 Button { appData.storeTask?.cancel() } label: {
@@ -74,7 +74,7 @@ struct DownloadedAppsView: View {
                             ProgressView()
                             VStack(alignment:.leading,spacing:4) {
                                 Text(device.activeRecord?.appName ?? "Decrypter".localized).font(.headline)
-                                Text(device.activityTitle.localized).font(.subheadline).foregroundStyle(.secondary)
+                                Text(device.activityTitle.localized).font(.subheadline).foregroundStyle(AppPalette.muted)
                             }
                             Spacer()
                             Button("Stop", role: .destructive) { device.stopDecryption() }
@@ -98,7 +98,7 @@ struct DownloadedAppsView: View {
                             .font(.caption.weight(.medium)).monospacedDigit()
                             .foregroundStyle(.secondary)
                             .padding(.horizontal, 9).padding(.vertical, 4)
-                            .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
+                            .background(AppPalette.counter, in: Capsule())
                     }
                 }
                 .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 6, trailing: 16))
@@ -127,7 +127,8 @@ struct DownloadedAppsView: View {
             }
             .navigationBarTitleDisplayMode(.inline)
             .listStyle(.plain)
-            .background(Color(uiColor: .systemBackground))
+            .scrollContentBackground(.hidden)
+            .background(AppPalette.canvas)
             .toolbar {
                 if embedded {
                     ToolbarItem(placement: .primaryAction) {
@@ -232,7 +233,7 @@ struct DownloadedAppsView: View {
                     Text(record.appName).font(.headline).foregroundStyle(.primary)
                         .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
                     Text(verbatim: record.version + " · " + record.bundleID)
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(AppPalette.muted)
                         .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
                 }
                 Spacer(minLength: 0)
@@ -255,7 +256,7 @@ private struct LibraryArtwork: View {
             image.resizable().scaledToFit()
         } placeholder: {
             Image(systemName: "app.fill").font(.title).foregroundStyle(Color.accentColor)
-                .frame(width: 57, height: 57).background(Color.accentColor.opacity(0.10))
+                .frame(width: 57, height: 57).background(AppPalette.panel)
         }
         .frame(width: 57, height: 57)
         .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
