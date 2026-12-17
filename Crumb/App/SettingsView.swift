@@ -63,9 +63,9 @@ struct SettingsView: View {
 
                 Section(header: HeaderLabel(text: "Language".localized, icon: "globe"), footer:
                     Button(action: {
-                        openURL(URL(string: "https://poeditor.com/join/project/Ofr2qvyudt")!)
+                        openURL(URL(string: "https://github.com/404turkh/GDecrypted/issues")!)
                     }) {
-                        Text("Translation Thank You".localized)
+                        Text("Help translate GDecrypted")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
