@@ -54,7 +54,7 @@ struct FavouriteAppCell: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top) {
-                SymbolTile(name: "star.fill")
+                FavouriteArtwork(app: favourite)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(favourite.appName)
                         .font(.headline)

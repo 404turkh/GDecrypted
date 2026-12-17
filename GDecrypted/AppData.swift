@@ -11,12 +11,12 @@ import SwiftUI
 import Combine
 import MapleSAP
 
-enum AppTab: Hashable { case search, downloads, favourites, account, settings }
+enum AppTab: Hashable { case home, search, downloads, favourites, account, settings }
 
 @MainActor
 final class AppData: ObservableObject {
     static let shared = AppData()
-    @Published var selectedTab: AppTab = .search
+    @Published var selectedTab: AppTab = .home
     var openVersionsAfterLogin = false
     var selectedCatalogCountry: String?
     @Published var catalogRegion: String = UserDefaults.standard.string(forKey: "catalogRegion") ?? "" {

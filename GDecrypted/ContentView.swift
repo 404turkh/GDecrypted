@@ -7,10 +7,57 @@ struct ContentView: View {
     @StateObject private var device = DeviceWorkflow.shared
     @State private var confirmLogout = false
 
-    var body: some View {
-        TabView(selection: $appData.selectedTab) {
-            AppSearchView(embedded: true)
-                .tabItem { Label("Search", systemImage: "magnifyingglass") }.tag(AppTab.search)
+    @Environment(\.horizontalSizeClass) private var width
+
+    private var selection: Binding<AppTab?> {
+        Binding(get: { appData.selectedTab }, set: { if let tab = $0 { appData.selectedTab = tab } })
+    }
+
+    @ViewBuilder private var navigation: some View {
+        if width == .regular {
+            NavigationSplitView {
+                List(selection: selection) {
+                    Section {
+                        Label("Home", systemImage: "house").tag(AppTab.home)
+                        Label("Search", systemImage: "magnifyingglass").tag(AppTab.search)
+                    }
+                    Section {
+                        Label("Downloads", systemImage: "arrow.down.circle")
+                            .badge(appData.completedDownloads.count).tag(AppTab.downloads)
+                        Label("Favourites", systemImage: "star")
+                            .badge(appData.favourites.count).tag(AppTab.favourites)
+                    }
+                    Section {
+                        Label("Account", systemImage: "person.crop.circle").tag(AppTab.account)
+                        Label("Settings", systemImage: "gearshape").tag(AppTab.settings)
+                    }
+                }
+                .listStyle(.sidebar)
+                .navigationTitle(Text(verbatim: "GDecrypted"))
+                .navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 320)
+            } detail: {
+                switch appData.selectedTab {
+                case .home: AppSearchView(embedded: true, dashboard: true)
+                case .search: AppSearchView(embedded: true)
+                case .downloads: DownloadedAppsView(embedded: true)
+                case .favourites: FavouritesView(embedded: true)
+                case .account: account
+                case .settings: SettingsView(embedded: true)
+                }
+            }
+            .navigationSplitViewStyle(.balanced)
+        } else {
+            compactTabs
+        }
+    }
+
+    private var compactTabs: some View {
+        TabView(selection: Binding<AppTab>(
+            get: { appData.selectedTab == .search ? .home : appData.selectedTab },
+            set: { appData.selectedTab = $0 }
+        )) {
+            AppSearchView(embedded: true, dashboard: true)
+                .tabItem { Label("Home", systemImage: "house.fill") }.tag(AppTab.home)
             DownloadedAppsView(embedded: true)
                 .tabItem { Label("Downloads", systemImage: "arrow.down.circle.fill") }.tag(AppTab.downloads)
             FavouritesView(embedded: true)
@@ -20,6 +67,10 @@ struct ContentView: View {
             SettingsView(embedded: true)
                 .tabItem { Label("Settings", systemImage: "gearshape.fill") }.tag(AppTab.settings)
         }
+    }
+
+    var body: some View {
+        navigation
         .onChange(of: appData.selectedTab) { _ in
             UISelectionFeedbackGenerator().selectionChanged()
         }

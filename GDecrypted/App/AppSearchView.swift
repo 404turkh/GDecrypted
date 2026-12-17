@@ -13,6 +13,9 @@ struct ITunesApp: Codable, Identifiable {
     let trackViewUrl: String
     let artworkUrl100: String
     let artistName: String
+    var bundleId: String?
+    var version: String?
+    var fileSizeBytes: String?
     let primaryGenreName: String?
 }
 
@@ -20,6 +23,20 @@ struct AppSearchView: View {
     @Environment(\.horizontalSizeClass) private var widthClass
     @Environment(\.dynamicTypeSize) private var typeSize
     var embedded = false
+    var dashboard = false
+    @State private var preview: ITunesApp?
+    @State private var pendingLink: String?
+    @AppStorage("recentAppNames") private var history = Data()
+    @FocusState private var focused: Bool
+    private var recent: [String] {
+        (try? JSONDecoder().decode([String].self, from: history)) ?? []
+    }
+
+    private func remember(_ term: String) {
+        guard !term.isEmpty, !term.contains("://"), term.count <= 90 else { return }
+        let names = [term] + recent.filter { $0.localizedCaseInsensitiveCompare(term) != .orderedSame }
+        history = (try? JSONEncoder().encode(Array(names.prefix(6)))) ?? Data()
+    }
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject var appData: AppData
     @State private var query = ""
@@ -42,8 +59,9 @@ struct AppSearchView: View {
                         Image(systemName: "magnifyingglass").foregroundStyle(.secondary).font(.body.weight(.semibold))
                         TextField("App name, link, ID or bundle ID", text: $query)
                             .autocorrectionDisabled().textInputAutocapitalization(.never)
+                            .focused($focused)
                             .submitLabel(directInput ? .go : .search)
-                            .onSubmit { if directInput { choose(query) } }
+                            .onSubmit { if directInput { choose(query) } else { remember(query) } }
                         if !query.isEmpty {
                             Button { query = "" } label: { Image(systemName: "xmark.circle.fill").frame(width: 44, height: 44) }
                                 .buttonStyle(.borderless).accessibilityLabel("Clear search")
@@ -64,7 +82,9 @@ struct AppSearchView: View {
                         Text("Browsing \(regionName(appData.catalogCountry)). Apple decides download access for your account (\(appData.accountCountry.uppercased())).")
                     }
                 }
-                if isSearching {
+                if dashboard && query.isEmpty {
+                    HomeSections(recent: recent, search: { query = $0 }, clear: { history = Data() })
+                } else if isSearching {
                     HStack(spacing: 12) { ProgressView(); Text("Searching App Store…").foregroundStyle(.secondary) }
                 } else if !searchError.isEmpty {
                     Section {
@@ -80,7 +100,13 @@ struct AppSearchView: View {
                     .listRowBackground(Color.clear)
                 }
                 ForEach(results) { app in
-                    Button { choose(app.trackViewUrl) } label: {
+                    Button {
+                        if embedded {
+                            focused = false
+                            remember(query)
+                            preview = app
+                        } else { choose(app.trackViewUrl) }
+                    } label: {
                         HStack(spacing: 12) {
                             AsyncImage(url: URL(string: app.artworkUrl100)) { image in
                                 image.resizable().aspectRatio(contentMode: .fit)
@@ -95,7 +121,7 @@ struct AppSearchView: View {
                             if typeSize.isAccessibilitySize || widthClass == .compact {
                                 Image(systemName: "chevron.right").font(.footnote.weight(.medium)).foregroundStyle(.tertiary)
                             } else {
-                                Text("Choose version").font(.subheadline.weight(.semibold))
+                                Text("Details").font(.subheadline.weight(.semibold))
                                     .foregroundStyle(Color.accentColor)
                                     .padding(.horizontal, 15).padding(.vertical, 8)
                                     .background(Color.accentColor.opacity(0.11), in: Capsule())
@@ -111,7 +137,7 @@ struct AppSearchView: View {
                     .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
                     .disabled(appData.isDowngrading || appData.storeRequestCount > 0)
                 }
-                if appData.isDowngrading {
+                if appData.isDowngrading && !(dashboard && query.isEmpty) {
                     Section {
                         Button { appData.selectedTab = .downloads } label: {
                             Label("View download progress", systemImage: "square.and.arrow.down")
@@ -121,7 +147,7 @@ struct AppSearchView: View {
             }
             .glassCanvas()
             .scrollDismissesKeyboard(.immediately)
-            .navigationTitle("Search")
+            .navigationTitle((dashboard && query.isEmpty ? "Home" : "Search").localized)
             .navigationBarTitleDisplayMode(embedded ? .large : .inline)
             .toolbar {
                 if !embedded { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
@@ -130,6 +156,17 @@ struct AppSearchView: View {
                         Label(appData.catalogCountry.uppercased(), systemImage: "globe").labelStyle(.titleAndIcon)
                     }
                     .accessibilityLabel("Catalog region: \(regionName(appData.catalogCountry))")
+                }
+            }
+            .sheet(item: $preview, onDismiss: {
+                if let link = pendingLink {
+                    pendingLink = nil
+                    choose(link)
+                }
+            }) { item in
+                CatalogPreview(item: item) {
+                    pendingLink = item.trackViewUrl
+                    preview = nil
                 }
             }
             .sheet(isPresented: $showRegion) { CatalogRegionView() }
