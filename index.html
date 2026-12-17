@@ -36,11 +36,11 @@
     overflow-x: hidden;
   }
 
-  /* Waffle grid signature texture */
-  .waffle-bg {
+  /* GDecrypted grid background texture */
+  .gdecrypted-bg {
     position: relative;
   }
-  .waffle-bg::before {
+  .gdecrypted-bg::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -52,7 +52,7 @@
     pointer-events: none;
     z-index: 0;
   }
-  .waffle-bg > * { position: relative; z-index: 1; }
+  .gdecrypted-bg > * { position: relative; z-index: 1; }
 
   /* NAV */
   nav {
@@ -520,9 +520,9 @@
     flex-shrink: 0;
     font-size: 1.2rem;
   }
-  .telegram-icon { background: rgba(0,136,204,0.15); color: #29a9eb; border: 1px solid rgba(0,136,204,0.25); }
+  .developer-icon { background: rgba(0,136,204,0.15); color: #29a9eb; border: 1px solid rgba(0,136,204,0.25); }
   .github-icon  { background: rgba(240,246,252,0.08); color: #c9d1d9; border: 1px solid rgba(255,255,255,0.1); }
-  .kofi-icon    { background: rgba(255,94,91,0.12); border: 1px solid rgba(255,94,91,0.2); }
+  .origin-icon    { background: rgba(255,94,91,0.12); border: 1px solid rgba(255,94,91,0.2); }
   .community-card-body { flex: 1; }
   .community-card-body h3 {
     font-family: 'Syne', sans-serif;
@@ -586,7 +586,7 @@
 </nav>
 
 <!-- HERO -->
-<div class="waffle-bg">
+<div class="gdecrypted-bg">
   <div class="hero">
     <img class="hero-icon" src="GDecrypted/Assets/Assets.xcassets/AppIcon.appiconset/Light.png" alt="GDecrypted icon">
     <div class="hero-eyebrow">App Version Downgrader</div>
@@ -727,13 +727,13 @@
 <section id="credits">
   <div class="section-label">Standing on shoulders</div>
   <h2 class="section-title">Credits &amp; open source</h2>
-  <p class="section-desc">WaffleStore wouldn't exist without the work of the developers who came before.</p>
+  <p class="section-desc">GDecrypted preserves the work and credit of the original upstream developers.</p>
   <div class="credits-row">
     <a class="credit-card" href="https://github.com/jailbreakdotparty/PancakeStore/releases/latest" target="_blank">
       <div class="credit-icon">🥞</div>
       <div class="credit-info">
         <span class="credit-name">PancakeStore</span>
-        <span class="credit-role">jailbreakdotparty · Direct base</span>
+        <span class="credit-role">jailbreakdotparty · Upstream contributor</span>
       </div>
     </a>
     <a class="credit-card" href="https://github.com/mineek/MuffinStoreJailed-Public" target="_blank">
@@ -774,8 +774,8 @@
       </div>
       <span class="community-arrow">→</span>
     </a>
-    <a class="community-card kofi-card" href="https://github.com/boierito/Crumb" target="_blank">
-      <div class="community-card-icon kofi-icon">★</div>
+    <a class="community-card origin-card" href="https://github.com/boierito/Crumb" target="_blank">
+      <div class="community-card-icon origin-icon">★</div>
       <div class="community-card-body">
         <h3>Original Crumb</h3>
         <p>View the original source and contributor credits.</p>
