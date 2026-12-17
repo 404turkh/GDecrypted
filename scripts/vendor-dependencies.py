@@ -93,13 +93,8 @@ def snapshot_rust():
     return crates
 
 def document(swift, crates):
-    root = ROOT / "docs/DEPENDENCY_INVENTORY.md"
+    root = ROOT / "THIRD_PARTY_NOTICES.md"
     lines = [
-        "# GDecrypted source dependency inventory",
-        "",
-        "Source snapshot operation only; no IPA or application build was run.",
-        "Original licenses and authorship remain with third-party rightsholders.",
-        "",
         "## SwiftPM: six locally vendored packages",
         "",
         "| Name | Upstream | Exact commit | License | Local path |",
@@ -111,7 +106,7 @@ def document(swift, crates):
     lines += [
         "",
         "Xcode direct package references and Telegraph transitive references are local.",
-        "MapleSAP is first-party source already in MapleSyrup/SAPKit.",
+        "MapleSyrup/SAPKit contains local code adapted from ipatool (MIT).",
         "",
         "## Go",
         "",
@@ -152,16 +147,18 @@ def document(swift, crates):
         "",
         "## Licensing / safety",
         "",
-        "Preserve source licenses and upstream notices. See THIRD_PARTY_NOTICES.md.",
+        "Preserve source licenses and upstream notices.",
         "Source snapshots do not confer ownership or unrestricted redistribution rights.",
         "Public IPA distribution requires resolving inherited upstream and SAPRuntime license concerns.",
         "",
-        "## Manual build rule",
-        "",
-        "Build IPA GitHub Actions workflow has workflow_dispatch only; no push, PR, tag or schedule triggers.",
-        ""
     ]
-    root.write_text("\n".join(lines))
+    start, end = "<!-- inventory:start -->", "<!-- inventory:end -->"
+    text = root.read_text(encoding="utf-8")
+    if text.count(start) != 1 or text.count(end) != 1 or text.index(start) >= text.index(end):
+        raise ValueError("Invalid dependency inventory markers")
+    before, after = text.split(start)[0], text.split(end)[1]
+    inventory = "\n".join(lines).strip()
+    root.write_text(before + start + "\n\n" + inventory + "\n\n" + end + after, encoding="utf-8")
 
 def ignore_vendored_files_in_brand_check():
     file = ROOT / "scripts/verify-gdecrypted-branding.py"

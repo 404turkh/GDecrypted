@@ -1,21 +1,34 @@
-# GDecrypted
+<p align="center">
+  <img src="GDecrypted/Assets/Assets.xcassets/AppIcon.appiconset/Light.png" width="144" alt="GDecrypted">
+</p>
 
-## Licenses & Third-Party Credits
+<h1 align="center">GDecrypted</h1>
+<p align="center"><strong>Version 1.0</strong> · iPhone &amp; iPad · 19 languages</p>
+<p align="center"><a href="#licenses">Licenses</a> · <a href="#permissions-to-verify">Permissions to verify</a> · <a href="THIRD_PARTY_NOTICES.md">Source credits</a></p>
 
-| Component | License / redistribution status |
+GDecrypted lets you search the App Store, compare available versions and organize IPA files in a local library. You can save favorites and choose a language in Settings.
+
+## Licenses
+
+Each component retains its own license. No single license covers the entire repository.
+
+| Component | Terms |
 | --- | --- |
-| iPadN | GPL-2.0-or-later |
-| ipatool | MIT — Copyright (c) 2021 Majd Alfhaily |
-| ZIPFoundation | MIT — Copyright (c) 2017–2025 Thomas Zoechling |
-| apple-codesign-quick | LGPL-2.1-or-later |
-| Crumb | No project-wide redistribution permission established |
-| WaffleStore | Redistribution permission not verified |
-| MuffinStore Jailed | Redistribution permission not verified |
-| PancakeStore | Redistribution permission not verified |
-| Apple SAPRuntime proprietary libraries | Redistribution permission not verified |
+| [ipatool](THIRD_PARTY_NOTICES.md#ipatool-mit-notice) · [ZIPFoundation](THIRD_PARTY_NOTICES.md#zipfoundation-mit-notice) | MIT |
+| [PartyUI, Telegraph, Zip and HTTPParserC](Vendor/Swift) | MIT |
+| [CocoaAsyncSocket](Vendor/Swift/CocoaAsyncSocket) | BSD / public domain |
+| [iPadN contributions](third_party/iPadN-GPL-2.0.txt) | GPL-2.0-or-later |
+| [apple-codesign-quick](NativeDevice/vendor/apple-codesign-quick/COPYING.LESSER) · [Local changes](NativeDevice/vendor/apple-codesign-quick/GDECRYPTED_CHANGES.md) | LGPL-2.1-or-later |
 
-No project-wide license is asserted. Original copyright notices and applicable license terms remain in effect. Other dependencies require review before redistribution.
+[Full notices](THIRD_PARTY_NOTICES.md) · [Dependency versions and sources](THIRD_PARTY_NOTICES.md#dependency-inventory)
 
-Full notices and provenance: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+## Permissions to verify
 
-GPL and LGPL license texts: [GPL-2.0](third_party/iPadN-GPL-2.0.txt) · [LGPL-2.1](NativeDevice/vendor/apple-codesign-quick/COPYING.LESSER).
+| Source | Outstanding question |
+| --- | --- |
+| Crumb and WaffleStore | No project-wide redistribution grant has been established for the inherited code. |
+| MuffinStore Jailed and PancakeStore | Earlier work is credited. Redistribution rights for any inherited material remain unverified. |
+| Apple runtime libraries | The build fetches `libCoreADI.so` and `libstoreservicescore.so` separately. Permission to redistribute them remains unverified. |
+| `EmbeddedLibraries/FilePickerFix.dylib` | The source, ownership and redistribution terms of this binary still need verification. |
+
+Attribution does not grant permission to redistribute these materials. Resolve outstanding rights before distributing affected source or binaries.
