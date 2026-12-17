@@ -1,4 +1,4 @@
-name: Extract Crumb source
+name: Import Crumb source
 on:
   workflow_dispatch:
   push:
@@ -7,45 +7,37 @@ on:
 permissions:
   contents: write
 jobs:
-  extract:
+  import-source:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: true
-      - name: Extract and verify archive
+      - name: Unpack uploaded source archive
         run: |
           python3 - <<'PY'
-          import zipfile, pathlib, shutil, sys
-          archive = pathlib.Path('Crumb-main.zip')
-          if not archive.exists():
-              sys.exit('Crumb-main.zip not found')
+          import pathlib, zipfile, shutil, sys
+          archive = pathlib.Path("Crumb-main.zip")
+          if not archive.is_file(): sys.exit("Crumb-main.zip missing")
           with zipfile.ZipFile(archive) as z:
-              members = z.infolist()
-              if not members: sys.exit('Archive empty')
-              roots = {pathlib.PurePosixPath(m.filename).parts[0] for m in members if m.filename}
-              if len(roots) != 1: sys.exit('Unexpected ZIP layout')
-              root = next(iter(roots))
-              for m in members:
-                  p = pathlib.PurePosixPath(m.filename)
-                  if p.is_absolute() or '..' in p.parts: sys.exit('Unsafe ZIP entry')
-                  if m.is_dir(): continue
-                  if len(p.parts) < 2 or p.parts[0] != root: sys.exit('Unexpected entry')
-                  target = pathlib.Path(*p.parts[1:])
-                  if target.parts[0] == '.git' or target.as_posix() in ('.github/workflows/extract-crumb.yml', 'README.md'):
+              files = [i for i in z.infolist() if not i.is_dir()]
+              for info in files:
+                  parts = pathlib.PurePosixPath(info.filename).parts
+                  if len(parts) < 2 or ".." in parts or parts[0] != "Crumb-main":
+                      sys.exit("Unsafe or unexpected ZIP path: " + info.filename)
+                  dest = pathlib.Path(*parts[1:])
+                  if dest.parts[0] == ".git" or dest.as_posix() in ("README.md", ".github/workflows/extract-crumb.yml"):
                       continue
-                  if target.exists(): sys.exit(f'Existing file: {target}')
-                  target.parent.mkdir(parents=True, exist_ok=True)
-                  with z.open(m) as source, target.open('wb') as dest:
-                      shutil.copyfileobj(source, dest)
-          print('Extracted', len(members), 'archive entries')
+                  if dest.exists(): sys.exit("Refusing to overwrite: " + str(dest))
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(info) as source, dest.open("wb") as output:
+                      shutil.copyfileobj(source, output)
+          print("Extracted", len(files), "files")
           PY
-      - name: Commit extracted sources
+      - name: Commit imported project
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -- ':!Crumb-main.zip'
           if ! git diff --cached --quiet; then
-            git commit -m "Import Crumb source files from uploaded archive"
-            git push
+            git commit -m "Import original Crumb source"
+            git push origin HEAD:main
           fi
