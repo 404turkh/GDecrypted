@@ -119,6 +119,18 @@
 				es,
 				sv,
 				no,
+				"de",
+				"ru",
+				"ar",
+				"pt-BR",
+				"it",
+				"ja",
+				"ko",
+				"id",
+				"vi",
+				"uk",
+				"az",
+				"fa",
 			);
 			mainGroup = E6F5D40A30168FCC00FEEC8A;
 			minimizedProjectReferenceProxies = 1;

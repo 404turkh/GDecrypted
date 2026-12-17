@@ -28,6 +28,7 @@ struct GDecryptedApp: App {
                 }
                 .environmentObject(appData)
                 .environment(\.locale, .init(identifier: localizationManager.currentLanguage.rawValue))
+                .environment(\.layoutDirection, [Language.arabic, Language.persian].contains(localizationManager.currentLanguage) ? .rightToLeft : .leftToRight)
                 .onAppear {
                     if autoCleanApp {
                         cleanUp()

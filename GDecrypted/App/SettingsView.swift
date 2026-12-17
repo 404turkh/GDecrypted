@@ -37,10 +37,11 @@ struct SettingsView: View {
                         Label { Text("Appearance") } icon: { SymbolTile(name: "GDSettings") }
                     }
                     .pickerStyle(.navigationLink)
-                    Picker(selection: $localizationManager.currentLanguage) {
+                    Picker(selection: $localizationManager.overrideLanguage) {
                         ForEach(Language.allCases) { language in
-                            Text(verbatim: language.displayName).tag(language)
+                            Text(verbatim: language.displayName).tag(Optional(language))
                         }
+                        Text("System").tag(nil as Language?)
                     } label: {
                         Label { Text("Language".localized) } icon: { SymbolTile(name: "GDWorld") }
                     }
