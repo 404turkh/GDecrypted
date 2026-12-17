@@ -84,10 +84,11 @@
 "Details" = "Detaljer";
 "Version" = "Version";
 "Library" = "Bibliotek";
-"Signed apps" = "Signerade";
 "Name, version or bundle ID" = "Namn, version eller paket-ID";
-"No signed apps" = "Inga signerade appar";
 "No downloads" = "Inga hämtningar";
 "Try another search." = "Prova en annan sökning.";
-"Signing details appear here." = "Signaturuppgifter visas här.";
 "Downloaded apps appear here." = "Hämtade appar visas här.";
+"Normal IPA" = "Vanlig IPA";
+"Decrypted IPA" = "Dekrypterad IPA";
+"Delete this list" = "Radera listan";
+"Delete this list?" = "Radera listan?";

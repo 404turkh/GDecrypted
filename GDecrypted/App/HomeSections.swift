@@ -9,7 +9,7 @@ struct HomeSections: View {
     var body: some View {
         Section {
             HStack(spacing: 12) {
-                shortcut("Downloads", "arrow.down.circle.fill", data.completedDownloads.count, .downloads)
+                shortcut("Library", "square.stack.fill", data.completedDownloads.count, .downloads)
                 shortcut("Favourites", "star.fill", data.favourites.count, .favourites)
             }
             .listRowInsets(EdgeInsets())
@@ -57,7 +57,7 @@ struct HomeSections: View {
             }
         }
         if !data.completedDownloads.isEmpty {
-            Section("Downloads") {
+            Section("Library") {
                 ForEach(data.completedDownloads.prefix(3)) { record in
                     Button { data.selectedTab = .downloads } label: {
                         HStack(spacing: 12) {

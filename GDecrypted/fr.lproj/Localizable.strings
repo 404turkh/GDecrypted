@@ -95,10 +95,11 @@
 "Details" = "Détails";
 "Version" = "Version";
 "Library" = "Bibliothèque";
-"Signed apps" = "Signées";
 "Name, version or bundle ID" = "Nom, version ou identifiant";
-"No signed apps" = "Aucune app signée";
 "No downloads" = "Aucun téléchargement";
 "Try another search." = "Essayez une autre recherche.";
-"Signing details appear here." = "Les détails de signature apparaîtront ici.";
 "Downloaded apps appear here." = "Les apps téléchargées apparaîtront ici.";
+"Normal IPA" = "IPA normale";
+"Decrypted IPA" = "IPA déchiffrée";
+"Delete this list" = "Supprimer cette liste";
+"Delete this list?" = "Supprimer cette liste ?";

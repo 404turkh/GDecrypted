@@ -48,10 +48,11 @@
 "Details" = "详情";
 "Version" = "版本";
 "Library" = "资料库";
-"Signed apps" = "已签名";
 "Name, version or bundle ID" = "名称、版本或包标识符";
-"No signed apps" = "暂无已签名应用";
 "No downloads" = "暂无下载";
 "Try another search." = "请尝试其他搜索。";
-"Signing details appear here." = "签名详情将显示在这里。";
 "Downloaded apps appear here." = "下载的应用将显示在这里。";
+"Normal IPA" = "普通 IPA";
+"Decrypted IPA" = "已解密 IPA";
+"Delete this list" = "删除此列表";
+"Delete this list?" = "删除此列表？";

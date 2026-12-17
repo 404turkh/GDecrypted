@@ -103,10 +103,11 @@
 "Details" = "Detaljer";
 "Version" = "Versjon";
 "Library" = "Bibliotek";
-"Signed apps" = "Signerte";
 "Name, version or bundle ID" = "Navn, versjon eller pakke-ID";
-"No signed apps" = "Ingen signerte apper";
 "No downloads" = "Ingen nedlastinger";
 "Try another search." = "Prøv et annet søk.";
-"Signing details appear here." = "Signaturdetaljer vises her.";
 "Downloaded apps appear here." = "Nedlastede apper vises her.";
+"Normal IPA" = "Vanlig IPA";
+"Decrypted IPA" = "Dekryptert IPA";
+"Delete this list" = "Slett listen";
+"Delete this list?" = "Slett listen?";

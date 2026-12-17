@@ -267,10 +267,11 @@
 "Details" = "Ayrıntılar";
 "Version" = "Sürüm";
 "Library" = "Kütüphane";
-"Signed apps" = "İmzalananlar";
 "Name, version or bundle ID" = "Ad, sürüm veya paket kimliği";
-"No signed apps" = "Henüz imzalanan uygulama yok";
 "No downloads" = "Henüz indirme yok";
 "Try another search." = "Başka bir arama deneyin.";
-"Signing details appear here." = "İmza ayrıntıları burada görünecek.";
 "Downloaded apps appear here." = "İndirdiğiniz uygulamalar burada görünecek.";
+"Normal IPA" = "Normal IPA";
+"Decrypted IPA" = "Şifresi Çözülmüş IPA";
+"Delete this list" = "Bu listedekileri sil";
+"Delete this list?" = "Bu listedeki IPA dosyaları silinsin mi?";
