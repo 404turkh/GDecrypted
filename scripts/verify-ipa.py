@@ -15,16 +15,16 @@ expected_build = re.search(r"CURRENT_PROJECT_VERSION = ([^;]+);", project)[1].st
 expected_version = re.search(r"MARKETING_VERSION = ([^;]+);", project)[1].strip()
 with zipfile.ZipFile(ipa) as archive:
     assert archive.testzip() is None, "IPA contains a bad ZIP checksum"
-    root = "Payload/Crumb.app/"
+    root = "Payload/GDecrypted.app/"
     info = plistlib.loads(archive.read(root + "Info.plist"))
     assert info["CFBundleVersion"] == expected_build, "Wrong build number"
     assert info["CFBundleShortVersionString"] == expected_version, "Wrong version"
     assert info.get("UIFileSharingEnabled") is False, "Files sharing must be disabled to protect account-bound encrypted IPAs"
     assert info.get("LSSupportsOpeningDocumentsInPlace") is True, "Files in-place access missing"
-    assert any("crumb" in item.get("CFBundleURLSchemes", [])
-               for item in info.get("CFBundleURLTypes", [])), "Crumb URL scheme missing"
-    assert info["CFBundleIdentifier"] == "com.certlium.crumb", "Wrong Crumb bundle ID"
-    assert info["CFBundleDisplayName"] == "Crumb", "Wrong display name"
+    assert any("gdecrypted" in item.get("CFBundleURLSchemes", [])
+               for item in info.get("CFBundleURLTypes", [])), "GDecrypted URL scheme missing"
+    assert info["CFBundleIdentifier"] == "com.5gokturk.gdecrypted", "Wrong GDecrypted bundle ID"
+    assert info["CFBundleDisplayName"] == "GDecrypted", "Wrong display name"
     assert info.get("CFBundleIcons", {}).get("CFBundlePrimaryIcon", {}).get("CFBundleIconFiles"), "App icon missing"
     executable = archive.read(root + info["CFBundleExecutable"])
     assert struct.unpack("<II", executable[:8]) == (0xFEEDFACF, 0x0100000C), "Expected arm64 Mach-O"
@@ -39,5 +39,5 @@ with zipfile.ZipFile(ipa) as archive:
     print(json.dumps({"ipa": str(ipa), "build": expected_build, "version": expected_version,
                       "bundleID": info["CFBundleIdentifier"], "displayName": info["CFBundleDisplayName"],
                       "minimumOS": info["MinimumOSVersion"], "cpu": "arm64",
-                      "FilesEnabled": False, "CrumbURLScheme": True, "DeviceHelperTemplate": False,
+                      "FilesEnabled": False, "GDecryptedURLScheme": True, "DeviceHelperTemplate": False,
                       "sha256": hashlib.file_digest(ipa.open("rb"), "sha256").hexdigest()}, indent=2))

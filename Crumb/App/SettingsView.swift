@@ -23,15 +23,18 @@ struct SettingsView: View {
                 Section(header: HeaderLabel(text: "About".localized, icon: "info.circle")) {
                     VStack(alignment: .leading, spacing: 10) {
                         AppInfoCell()
+                        Text("Developed by 5gokturk")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
                         let linksLayout = dynamicTypeSize.isAccessibilitySize
                             ? AnyLayout(VStackLayout(spacing: 10))
                             : AnyLayout(HStackLayout(spacing: 10))
                         linksLayout {
-                            Button { openURL(URL(string: "https://t.me/certlium")!) } label: {
-                                Label("Telegram", systemImage: "paperplane.fill")
+                            Button { openURL(URL(string: "https://github.com/404turkh")!) } label: {
+                                Label("5gokturk", systemImage: "person.crop.circle")
                             }
                             .buttonStyle(CommunityButtonStyle())
-                            Button { openURL(URL(string: "https://github.com/boierito/Crumb")!) } label: {
+                            Button { openURL(URL(string: "https://github.com/404turkh/GDecrypted")!) } label: {
                                 HStack(spacing: 8) {
                                     Image("github").renderingMode(.template).resizable().scaledToFit().frame(width: 20, height: 20)
                                     Text("GitHub")
@@ -120,7 +123,7 @@ private struct CrumbDebugConsole: View {
     private var report: String {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
-        return (["Crumb \(version) (\(build)) — Debug", "OS: \(ProcessInfo.processInfo.operatingSystemVersionString)"] + appData.debugEvents).joined(separator: "\n")
+        return (["GDecrypted \(version) (\(build)) — Debug", "OS: \(ProcessInfo.processInfo.operatingSystemVersionString)"] + appData.debugEvents).joined(separator: "\n")
     }
     var body: some View {
         List {

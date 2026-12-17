@@ -10,9 +10,10 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>com.certlium.crumb.urls</string>
+			<string>com.5gokturk.gdecrypted.urls</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
+				<string>gdecrypted</string>
 				<string>crumb</string>
 			</array>
 		</dict>

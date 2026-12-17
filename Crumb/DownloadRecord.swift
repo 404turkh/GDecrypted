@@ -154,6 +154,6 @@ struct SigningSummary: Codable {
         return key
     }
     var report: String {
-        "Crumb signing report\nOriginal: \(originalBundleID)\nSigned: \(bundleID)\nProfile: \(profileName)\nDate: \(date)\nAdjusted capabilities:\n" + capabilities.joined(separator:"\n") + "\nTeam: \(teamID ?? "")\nApplication identifier: \(applicationIdentifier ?? "")\nOriginal Keychain: \((originalKeychainGroups ?? []).joined(separator:", "))\nSigned Keychain: \((keychainGroups ?? []).joined(separator:", "))\nOriginal App Groups: \((originalAppGroups ?? []).joined(separator:", "))\nSigned App Groups: \((appGroups ?? []).joined(separator:", "))\nCloudKit entitlements (original / profile / signed):\n\(cloudKitDiagnostics ?? "Not recorded")"
+        "GDecrypted signing report\nOriginal: \(originalBundleID)\nSigned: \(bundleID)\nProfile: \(profileName)\nDate: \(date)\nAdjusted capabilities:\n" + capabilities.joined(separator:"\n") + "\nTeam: \(teamID ?? "")\nApplication identifier: \(applicationIdentifier ?? "")\nOriginal Keychain: \((originalKeychainGroups ?? []).joined(separator:", "))\nSigned Keychain: \((keychainGroups ?? []).joined(separator:", "))\nOriginal App Groups: \((originalAppGroups ?? []).joined(separator:", "))\nSigned App Groups: \((appGroups ?? []).joined(separator:", "))\nCloudKit entitlements (original / profile / signed):\n\(cloudKitDiagnostics ?? "Not recorded")"
     }
 }

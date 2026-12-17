@@ -1,6 +1,6 @@
 # Development
 
-Open `Crumb.xcodeproj` with Xcode 26 and use the shared Crumb scheme. The build targets physical arm64 iOS devices (iOS 16.4+).
+Open `Crumb.xcodeproj` with Xcode 26 and use the shared Crumb scheme (internal scheme name retained for build compatibility). The installed product and bundle ID are GDecrypted and `com.5gokturk.gdecrypted`. The build targets physical arm64 iOS devices (iOS 16.4+).
 
 ## Structure
 

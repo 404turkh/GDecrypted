@@ -2,7 +2,7 @@ import Foundation
 import Security
 
 enum DeviceKeychain {
-    static let service = "com.certlium.crumb.device"
+    static let service = "com.5gokturk.gdecrypted.device"
     static func read(_ account: String) throws -> Data? {
         let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service, kSecAttrAccount as String: account,

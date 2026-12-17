@@ -43,7 +43,9 @@ struct CrumbApp: App {
                         // Ignore callbacks from versions that used an external helper.
                         return
                     }
-                    let rawURL = schemedURL.absoluteString.replacingOccurrences(of: "crumb:", with: "")
+                    let rawURL = schemedURL.absoluteString
+                        .replacingOccurrences(of: "gdecrypted:", with: "")
+                        .replacingOccurrences(of: "crumb:", with: "")
                     if let appLink = rawURL.removingPercentEncoding {
                         appData.openAppSelection(appLink)
                         #if DEBUG
