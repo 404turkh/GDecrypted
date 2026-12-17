@@ -145,13 +145,13 @@ struct StoreVersionsView: View {
 
                         }
                         Section("Encrypted") {
-                            Button { download(choice, install:false) } label: { Label("Download encrypted",systemImage:"arrow.down.circle") }
-                            Button { download(choice, install:true) } label: { Label("Download encrypted and install",systemImage:"arrow.down.app") }
+                            Button { download(choice, install:false) } label: { Label("Download encrypted",image: "GDDownload") }
+                            Button { download(choice, install:true) } label: { Label("Download encrypted and install",image: "GDDownload") }
                         }
                         Section("Decrypted") {
                             Button { download(choice, install:false, decrypt:true) } label: { Label("Download decrypted",systemImage:"lock.open") }
                                 .disabled(AppGroupDecryption.container() == nil)
-                            Button { download(choice, install:true, decrypt:true) } label: { Label("Download decrypted and install",systemImage:"arrow.down.app") }
+                            Button { download(choice, install:true, decrypt:true) } label: { Label("Download decrypted and install",image: "GDDownload") }
                                 .disabled(AppGroupDecryption.container() == nil)
                             NavigationLink("Decrypter settings") { DeviceSetupView() }
                         }

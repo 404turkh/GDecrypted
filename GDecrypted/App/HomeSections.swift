@@ -9,8 +9,8 @@ struct HomeSections: View {
     var body: some View {
         Section {
             HStack(spacing: 12) {
-                shortcut("Library", "square.stack.fill", data.completedDownloads.count, .downloads)
-                shortcut("Favourites", "star.fill", data.favourites.count, .favourites)
+                shortcut("Library", "GDLibrary", data.completedDownloads.count, .downloads)
+                shortcut("Favourites", "GDStar", data.favourites.count, .favourites)
             }
             .listRowInsets(EdgeInsets())
             .listRowBackground(Color.clear)
@@ -21,7 +21,7 @@ struct HomeSections: View {
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
                             Label(data.activeDownloadName.isEmpty ? "Downloading app".localized : data.activeDownloadName,
-                                  systemImage: "arrow.down.circle")
+                                  image: "GDDownload")
                                 .font(.headline).lineLimit(2)
                             Spacer()
                             Image(systemName: "chevron.right").foregroundStyle(.secondary)
@@ -61,7 +61,7 @@ struct HomeSections: View {
                 ForEach(data.completedDownloads.prefix(3)) { record in
                     Button { data.selectedTab = .downloads } label: {
                         HStack(spacing: 12) {
-                            SymbolTile(name: "doc.zipper")
+                            SymbolTile(name: "GDFile")
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(record.appName).font(.headline).lineLimit(2)
                                 Text(record.version).font(.subheadline).foregroundStyle(.secondary)
@@ -78,7 +78,7 @@ struct HomeSections: View {
                 ForEach(recent, id: \.self) { term in
                     Button { search(term) } label: {
                         HStack {
-                            Label(term, systemImage: "clock").lineLimit(1)
+                            Label(term, image: "GDClock").lineLimit(1)
                             Spacer()
                             Image(systemName: "arrow.up.left").font(.footnote).foregroundStyle(.secondary)
                         }
@@ -98,7 +98,7 @@ struct HomeSections: View {
         Button { data.selectedTab = tab } label: {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
-                    Image(systemName: icon).foregroundStyle(Color.accentColor)
+                    Image(icon).foregroundStyle(Color.accentColor)
                     Spacer()
                     Text(verbatim: String(count)).monospacedDigit()
                 }.font(.title2.weight(.semibold))
@@ -171,7 +171,7 @@ struct CatalogPreview: View {
                 }
                 Section {
                     Button(action: choose) {
-                        Label("Choose version", systemImage: "arrow.down.circle").frame(maxWidth: .infinity, minHeight: 34)
+                        Label("Choose version", image: "GDDownload").frame(maxWidth: .infinity, minHeight: 34)
                     }.glassControl(prominent: true).listRowBackground(Color.clear).listRowInsets(EdgeInsets())
                 }
             }

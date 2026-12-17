@@ -40,7 +40,7 @@ struct DownloadedAppsView: View {
                     Section {
                         VStack(alignment: .leading, spacing: 14) {
                             HStack(alignment: .top, spacing: 12) {
-                                Image(systemName: "arrow.down.app").font(.title2).foregroundStyle(.tint)
+                                Image("GDDownload").font(.title2).foregroundStyle(.tint)
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(appData.activeDownloadName.isEmpty ? "Downloading app".localized : appData.activeDownloadName)
                                         .font(.headline)
@@ -85,11 +85,12 @@ struct DownloadedAppsView: View {
                     }
                 }
                 Section {
-                    Picker("Library", selection: $shelf) {
-                        Text("Normal IPA").tag(Shelf.normal)
-                        Text("Decrypted IPA").tag(Shelf.decrypted)
+                    HStack(spacing: 4) {
+                        shelfButton(.normal, "Normal IPA", "GDLock")
+                        shelfButton(.decrypted, "Decrypted IPA", "GDOpen")
                     }
-                    .pickerStyle(.segmented)
+                    .padding(4)
+                    .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 16))
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
                 }
@@ -179,6 +180,24 @@ struct DownloadedAppsView: View {
             .onAppear { appData.restoreDownloadedIPA() }
         }
     }
+    private func shelfButton(_ value: Shelf, _ title: LocalizedStringKey, _ image: String) -> some View {
+        let active = shelf == value
+        return Button { shelf = value } label: {
+            HStack(spacing: 6) {
+                Image(image).resizable().scaledToFit().frame(width: 20, height: 20)
+                    .foregroundStyle(active ? Color.accentColor : Color.secondary).accessibilityHidden(true)
+                Text(title).font(.subheadline.weight(.semibold)).multilineTextAlignment(.center)
+            }
+            .padding(.horizontal, 4).padding(.vertical, 5)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .background(active ? Color(uiColor: .secondarySystemGroupedBackground) : Color.clear,
+                        in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(active ? .isSelected : [])
+    }
+
     private var emptyShelf: some View {
         let unlocked = shelf == .decrypted
         return LibraryPlaceholder(
@@ -202,7 +221,7 @@ struct DownloadedAppsView: View {
                     HStack(spacing: 6) {
                         Text(record.version).monospacedDigit()
                         Label((record.isDecrypted ? "Decrypted" : "Encrypted").localized,
-                              systemImage: record.isDecrypted ? "lock.open" : "lock")
+                              image: record.isDecrypted ? "GDOpen" : "GDLock")
                     }.font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer(minLength: 0)
@@ -214,7 +233,7 @@ struct DownloadedAppsView: View {
                     .disabled(device.busy)
                 Menu {
                     if let url = record.exportableFileURL {
-                        ShareLink(item: url) { Label("Export", systemImage: "square.and.arrow.up") }
+                        ShareLink(item: url) { Label("Export", image: "GDShare") }
                     }
                     if record.isDecrypted {
                         Button("Signing options") { device.install(record,review:true) }
@@ -225,13 +244,13 @@ struct DownloadedAppsView: View {
                         Button("Decrypt and install") { device.decrypt(record,install:true) }
                     }
                     Button("Delete",role:.destructive) { requestDeletion(record) }
-                } label: { Image(systemName:"ellipsis.circle").symbolRenderingMode(.hierarchical).font(.title2).frame(width:44,height:44) }
+                } label: { Image("GDMore").font(.title2).frame(width:44,height:44) }
                     .accessibilityLabel("Options for \(record.appName)")
             }
         }
         .padding(.vertical, 6)
         .swipeActions(allowsFullSwipe:false) {
-            Button { requestDeletion(record) } label: { Label("Delete",systemImage:"trash") }.tint(.red)
+            Button { requestDeletion(record) } label: { Label("Delete",image: "GDTrash") }.tint(.red)
         }
     }
     private func requestDeletion(_ record: DownloadRecord) {

@@ -18,18 +18,18 @@ struct ContentView: View {
             NavigationSplitView {
                 List(selection: selection) {
                     Section {
-                        Label("Home", systemImage: "house").tag(AppTab.home)
-                        Label("Search", systemImage: "magnifyingglass").tag(AppTab.search)
+                        Label("Home", image: "GDHome").tag(AppTab.home)
+                        Label("Search", image: "GDSearch").tag(AppTab.search)
                     }
                     Section {
-                        Label("Library", systemImage: "square.stack")
+                        Label("Library", image: "GDLibrary")
                             .badge(appData.completedDownloads.count).tag(AppTab.downloads)
-                        Label("Favourites", systemImage: "star")
+                        Label("Favourites", image: "GDStar")
                             .badge(appData.favourites.count).tag(AppTab.favourites)
                     }
                     Section {
-                        Label("Account", systemImage: "person.crop.circle").tag(AppTab.account)
-                        Label("Settings", systemImage: "gearshape").tag(AppTab.settings)
+                        Label("Account", image: "GDAccount").tag(AppTab.account)
+                        Label("Settings", image: "GDSettings").tag(AppTab.settings)
                     }
                 }
                 .listStyle(.sidebar)
@@ -57,15 +57,15 @@ struct ContentView: View {
             set: { appData.selectedTab = $0 }
         )) {
             AppSearchView(embedded: true, dashboard: true)
-                .tabItem { Label("Home", systemImage: "house.fill") }.tag(AppTab.home)
+                .tabItem { Label("Home", image: "GDHome") }.tag(AppTab.home)
             DownloadedAppsView(embedded: true)
-                .tabItem { Label("Library", systemImage: "square.stack.fill") }.tag(AppTab.downloads)
+                .tabItem { Label("Library", image: "GDLibrary") }.tag(AppTab.downloads)
             FavouritesView(embedded: true)
-                .tabItem { Label("Favourites", systemImage: "star.fill") }.tag(AppTab.favourites)
+                .tabItem { Label("Favourites", image: "GDStar") }.tag(AppTab.favourites)
             account
-                .tabItem { Label("Account", systemImage: "person.crop.circle.fill") }.tag(AppTab.account)
+                .tabItem { Label("Account", image: "GDAccount") }.tag(AppTab.account)
             SettingsView(embedded: true)
-                .tabItem { Label("Settings", systemImage: "gearshape.fill") }.tag(AppTab.settings)
+                .tabItem { Label("Settings", image: "GDSettings") }.tag(AppTab.settings)
         }
     }
 
@@ -101,7 +101,7 @@ struct ContentView: View {
             List {
                 if appData.isAuthenticated {
                     Section("Signed in") {
-                        Label(appData.appleId, systemImage: "person.crop.circle")
+                        Label(appData.appleId, image: "GDAccount")
                         LabeledContent("Account region", value: appData.accountCountry.uppercased())
                     }
                     Section {
@@ -200,7 +200,7 @@ struct ContentView: View {
                         .glassControl(prominent: true)
                         .disabled(appData.isAuthenticating || appData.isCodeResendCoolingDown || !appData.signInForm.canRequestNewCode)
                         Button { appData.changeAppleAccount() } label: {
-                            Label("Change Apple ID", systemImage: "person.crop.circle")
+                            Label("Change Apple ID", image: "GDAccount")
                                 .frame(maxWidth: .infinity, minHeight: 28)
                         }
                         .glassControl()

@@ -29,11 +29,11 @@ struct SettingsView: View {
                             Text(verbatim: language.displayName).tag(language)
                         }
                     } label: {
-                        Label { Text("Language".localized) } icon: { SymbolTile(name: "globe") }
+                        Label { Text("Language".localized) } icon: { SymbolTile(name: "GDWorld") }
                     }
                     .pickerStyle(.navigationLink)
                     Toggle(isOn: $autoCleanApp) {
-                        Label { Text("Auto-Clean App".localized) } icon: { SymbolTile(name: "sparkles") }
+                        Label { Text("Auto-Clean App".localized) } icon: { SymbolTile(name: "GDClean") }
                     }
                 } footer: {
                     Text("Auto-Clean Description".localized)
@@ -42,20 +42,20 @@ struct SettingsView: View {
                     NavigationLink {
                         DeviceSetupView()
                     } label: {
-                        Label { Text("Decrypter") } icon: { SymbolTile(name: "lock.open.fill") }
+                        Label { Text("Decrypter") } icon: { SymbolTile(name: "GDOpen") }
                     }
                     #if DEBUG
                     NavigationLink {
                         GDecryptedDebugConsole()
                     } label: {
-                        Label { Text("Debug console") } icon: { SymbolTile(name: "terminal.fill", color: .gray) }
+                        Label { Text("Debug console") } icon: { SymbolTile(name: "GDCode", color: .gray) }
                     }
                     #endif
                 }
                 Section {
-                    projectLink("5gokturk", "person", "https://github.com/404turkh")
-                    projectLink("GitHub", "chevron.left.forwardslash.chevron.right", "https://github.com/404turkh/GDecrypted")
-                    projectLink("Help translate GDecrypted", "character.bubble", "https://github.com/404turkh/GDecrypted/issues")
+                    projectLink("5gokturk", "GDAccount", "https://github.com/404turkh")
+                    projectLink("GitHub", "GDCode", "https://github.com/404turkh/GDecrypted")
+                    projectLink("Help translate GDecrypted", "GDChat", "https://github.com/404turkh/GDecrypted/issues")
                 }
             }
             .glassCanvas()
@@ -82,7 +82,7 @@ private struct GDecryptedDebugConsole: View {
         List {
             Section("Session diagnostics") {
                 Text(report).font(.system(.caption, design: .monospaced)).textSelection(.enabled)
-                ShareLink(item: report) { Label("Share diagnostics", systemImage: "square.and.arrow.up") }
+                ShareLink(item: report) { Label("Share diagnostics", image: "GDShare") }
                 Button("Clear diagnostics", role: .destructive) { appData.debugEvents.removeAll() }
             }
             Section { Text("Only local, bounded event codes and stages are recorded. No passwords, verification codes, tokens, cookies or account identifiers are included.") }

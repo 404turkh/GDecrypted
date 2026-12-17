@@ -64,7 +64,7 @@ struct SymbolTile: View {
     let name: String
     var color: Color = .accentColor
     var body: some View {
-        Image(systemName: name)
+        Image(name).resizable().scaledToFit().frame(width: 19, height: 19)
             .font(.system(size: 16, weight: .semibold))
             .foregroundStyle(color)
             .frame(width: 32, height: 32)

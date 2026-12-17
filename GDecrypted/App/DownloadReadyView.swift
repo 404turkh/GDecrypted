@@ -12,9 +12,9 @@ struct DownloadReadyView: View {
 
                 }
                 Section {
-                    Button { dismiss(); DeviceWorkflow.shared.install(record) } label: { Label("Install now", systemImage: "arrow.down.app") }
+                    Button { dismiss(); DeviceWorkflow.shared.install(record) } label: { Label("Install now", image: "GDDownload") }
                     if let url = record.exportableFileURL {
-                        ShareLink(item: url) { Label("Export IPA", systemImage: "square.and.arrow.up") }
+                        ShareLink(item: url) { Label("Export IPA", image: "GDShare") }
                     } else {
                         Text("The encrypted original stays private. Decrypt before exporting.")
                             .foregroundStyle(.secondary)

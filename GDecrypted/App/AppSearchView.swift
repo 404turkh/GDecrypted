@@ -56,7 +56,7 @@ struct AppSearchView: View {
             List {
                 Section {
                     HStack {
-                        Image(systemName: "magnifyingglass").foregroundStyle(.secondary).font(.body.weight(.semibold))
+                        Image("GDSearch").foregroundStyle(.secondary).font(.body.weight(.semibold))
                         TextField("App name, link, ID or bundle ID", text: $query)
                             .autocorrectionDisabled().textInputAutocapitalization(.never)
                             .focused($focused)
@@ -73,7 +73,7 @@ struct AppSearchView: View {
                     .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
                     .listRowBackground(Color.clear)
                     if directInput {
-                        Button { choose(query) } label: { Label("Choose version", systemImage: "arrow.down.app") }
+                        Button { choose(query) } label: { Label("Choose version", image: "GDDownload") }
                             .glassControl(prominent: true)
                             .disabled(appData.isDowngrading || appData.storeRequestCount > 0)
                     }
@@ -141,7 +141,7 @@ struct AppSearchView: View {
                 if appData.isDowngrading && !(dashboard && query.isEmpty) {
                     Section {
                         Button { appData.selectedTab = .downloads } label: {
-                            Label("View download progress", systemImage: "square.and.arrow.down")
+                            Label("View download progress", image: "GDDownload")
                         }
                     }
                 }
@@ -154,7 +154,7 @@ struct AppSearchView: View {
                 if !embedded { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showRegion = true } label: {
-                        Label(appData.catalogCountry.uppercased(), systemImage: "globe").labelStyle(.titleAndIcon)
+                        Label(appData.catalogCountry.uppercased(), image: "GDWorld").labelStyle(.titleAndIcon)
                     }
                     .accessibilityLabel("Catalog region: \(regionName(appData.catalogCountry))")
                 }
