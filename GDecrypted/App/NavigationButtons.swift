@@ -2,7 +2,6 @@ import SwiftUI
 import PartyUI
 import MapleSAP
 
-// Account owns sign-in; other actions live on their respective tabs.
 struct NavigationButtons: View {
     @EnvironmentObject var appData: AppData
     var body: some View {

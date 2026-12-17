@@ -1,4 +1,5 @@
-// Ported from mengangs/ipadn @ 70f2ac36e7f87cacf82a45b58e6fa27ed23ecb80, GPL-2.0-or-later.\nimport Foundation
+// Ported from mengangs/ipadn @ 70f2ac36e7f87cacf82a45b58e6fa27ed23ecb80, GPL-2.0-or-later.
+import Foundation
 import WebKit
 import Combine
 import CryptoKit

@@ -20,7 +20,6 @@ enum AppPalette {
     }
 }
 
-
 extension View {
     func glassCanvas() -> some View {
         self.scrollContentBackground(.hidden)

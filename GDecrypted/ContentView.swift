@@ -229,7 +229,6 @@ struct ContentView: View {
     
 }
 
-
 #Preview {
     ContentView()
         .environmentObject(AppData.shared)

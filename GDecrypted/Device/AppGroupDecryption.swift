@@ -71,7 +71,6 @@ enum AppGroupDecryption {
         return destination
     }
 
-
     // Blocking operation. Its task owns the workspace until completion, including
     // cancellation; no later job may reset the C cancellation flag before then.
     static func run(source: URL, root: URL, cancelled: () -> Bool,

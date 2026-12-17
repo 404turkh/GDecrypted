@@ -1,13 +1,7 @@
-//
-//  GDecryptedApp.swift
-//  GDecrypted
-//
-//  Created by nxtcoreee3 on 6/20/26.
-//
+// Created by nxtcoreee3 on 6/20/26.
 
 import SwiftUI
 import UniformTypeIdentifiers
-
 
 @main
 struct GDecryptedApp: App {
@@ -38,7 +32,7 @@ struct GDecryptedApp: App {
                     if autoCleanApp {
                         cleanUp()
                     }
-                    // Load iPadN WebKit runtime ahead of the next login.
+                    // Warm up WebKit before the next login.
                     if !appData.isAuthenticated { sap.prewarm() }
                 }
                 .onOpenURL { schemedURL in

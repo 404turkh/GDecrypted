@@ -1,11 +1,4 @@
-// xcode: set sdk=iOS
-
-//
-//  AppData.swift
-//  GDecrypted
-//
-//  Created by lunginspector on 2/25/26.
-//
+// Created by lunginspector on 2/25/26.
 
 import SwiftUI
 import Combine

@@ -1,4 +1,3 @@
-<!-- YES THE WEBSITE IS AI OMGGG -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,7 +35,7 @@
     overflow-x: hidden;
   }
 
-  /* GDecrypted grid background texture */
+  /* Grid texture */
   .gdecrypted-bg {
     position: relative;
   }
@@ -572,7 +571,6 @@
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
   <div class="nav-logo"><img class="nav-logo-icon" src="GDecrypted/Assets/Assets.xcassets/AppIcon.appiconset/Light.png" alt="GDecrypted icon"> <span>GDecrypted</span></div>
   <ul class="nav-links">
@@ -585,7 +583,6 @@
   <a class="nav-cta" href="https://github.com/404turkh/GDecrypted/actions/workflows/build-ipa.yml" target="_blank">Download</a>
 </nav>
 
-<!-- HERO -->
 <div class="gdecrypted-bg">
   <div class="hero">
     <img class="hero-icon" src="GDecrypted/Assets/Assets.xcassets/AppIcon.appiconset/Light.png" alt="GDecrypted icon">
@@ -611,7 +608,6 @@
   </div>
 </div>
 
-<!-- PREREQUISITES -->
 <section id="prereqs">
   <div class="section-label">Before you begin</div>
   <h2 class="section-title">Prerequisites</h2>
@@ -637,7 +633,6 @@
 
 <div class="divider"></div>
 
-<!-- HOW TO -->
 <section id="how-to">
   <div class="section-label">Step-by-step</div>
   <h2 class="section-title">How to downgrade an app</h2>
@@ -669,7 +664,7 @@
       <div class="step-num">04</div>
       <div class="step-body">
         <h3>Enter your 2FA code</h3>
-        <p>You'll likely receive a 2FA popup on one of your Apple devices. Tap <strong>Allow</strong>, note the six-digit code, and type it into GDecrypted. If no popup appears, try entering six random digits instead — this often works if you've used GDecrypted or MuffinStoreJailed before. Tap <strong>Log In</strong>.</p>
+        <p>Approve your sign-in on a trusted Apple device and enter the six-digit verification code in GDecrypted.</p>
         <span class="tip">💡 No popup? Try any 6 digits — it may still work.</span>
       </div>
     </div>
@@ -692,7 +687,6 @@
 
 <div class="divider"></div>
 
-<!-- TROUBLESHOOTING -->
 <section id="troubleshooting">
   <div class="section-label">Troubleshooting</div>
   <h2 class="section-title">Something not working?</h2>
@@ -700,15 +694,15 @@
   <div class="faq">
     <details>
       <summary>App crashes when trying to log in</summary>
-      <div class="faq-body">You likely entered the wrong 2FA code. Force-close GDecrypted from the app switcher and try logging in again with the correct code.</div>
+      <div class="faq-body">Reopen GDecrypted and start a new sign-in. If the crash repeats, note your iOS and app versions when reporting it.</div>
     </details>
     <details>
       <summary>App doesn't progress when clicking "Log In"</summary>
-      <div class="faq-body">Your Apple ID or password is probably incorrect. Force-close GDecrypted from the app switcher and double-check your credentials before trying again.</div>
+      <div class="faq-body">Check your connection and look for a pending sign-in request on your trusted device.</div>
     </details>
     <details>
-      <summary>I don't receive a 2FA code after clicking "Authenticate"</summary>
-      <div class="faq-body">Type any six random numbers into the field and proceed anyway. If you've previously signed into MuffinStoreJailed or GDecrypted — even on a different device — this likely still works because your session is cached.</div>
+      <summary>I didn't receive a verification code</summary>
+      <div class="faq-body">Check your trusted devices for a sign-in request. If no code arrives, request a new one.</div>
     </details>
     <details>
       <summary>The app crashes when I try to downgrade</summary>
@@ -716,14 +710,13 @@
     </details>
     <details>
       <summary>"Safari can't open the page" error appears</summary>
-      <div class="faq-body">Go to <strong>Settings → Apps → Safari</strong>, then under <strong>Privacy &amp; Security</strong>, disable <strong>"Not Secure Connection Warning."</strong> Also check that you don't have any active VPN or custom DNS settings that might be interfering with the connection.</div>
+      <div class="faq-body">Keep GDecrypted open and retry the installation. Leave Safari security warnings enabled.</div>
     </details>
   </div>
 </section>
 
 <div class="divider"></div>
 
-<!-- CREDITS -->
 <section id="credits">
   <div class="section-label">Standing on shoulders</div>
   <h2 class="section-title">Credits &amp; open source</h2>
@@ -748,7 +741,6 @@
 
 <div class="divider"></div>
 
-<!-- COMMUNITY -->
 <section id="community">
   <div class="section-label">Get involved</div>
   <h2 class="section-title">Join the community</h2>
@@ -787,9 +779,8 @@
 
 <div class="divider"></div>
 
-<!-- FOOTER -->
 <footer>
-  <p>GDecrypted is based on the original Crumb codebase. GDecrypted is an independent project. Not affiliated with Apple Inc. &nbsp;·&nbsp;
+  <p>GDecrypted is an independent project based on Crumb. Not affiliated with Apple Inc. &nbsp;·&nbsp;
   <a href="https://github.com/404turkh/GDecrypted" target="_blank">GitHub</a>
   &nbsp;·&nbsp; Use at your own risk.</p>
 </footer>

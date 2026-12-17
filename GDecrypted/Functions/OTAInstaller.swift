@@ -4,7 +4,7 @@ import SafariServices
 import Telegraph
 import MapleSAP
 
-// Original GDecrypted OTA mechanism, confined to loopback and one verified IPA.
+// Serve one verified IPA over loopback.
 // Opening Safari, or serving bytes, never proves that iOS installed the app.
 @MainActor
 final class OTAInstaller: ObservableObject {
@@ -27,7 +27,7 @@ final class OTAInstaller: ObservableObject {
             let token = UUID().uuidString
             let path = "/" + token
             let fetch = "http://127.0.0.1:9090\(path)/ipa/signed.ipa"
-            // Same HTTPS generator as upstream. Sends app metadata + loopback
+            // The manifest service receives app metadata and the loopback
             // address only; never Apple account/session data or uploaded IPA bytes.
             var manifest = URLComponents(string: "https://api.palera.in/genPlist")!
             manifest.queryItems = [URLQueryItem(name: "bundleid", value: record.bundleID),

@@ -1,9 +1,4 @@
-//
-//  Favourites.swift
-//  GDecrypted
-//
-//  Created by nxtcoreee3 on 6/27/26.
-//
+// Created by nxtcoreee3 on 6/27/26.
 
 import Foundation
 

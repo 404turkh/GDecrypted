@@ -1,4 +1,4 @@
-// Modern Swift Store facade. The local Go library supplies only streaming IPA
+// The local Go library handles streaming IPA
 // inspection and packaging; SAP and KBSync use iPadN WebKit/WASM.
 import Foundation
 import MapleSAP

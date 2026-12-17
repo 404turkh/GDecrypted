@@ -28,7 +28,6 @@ enum IPAExportPrivacy {
     }
 }
 
-
 extension DownloadRecord {
     // A persisted decrypted flag is not proof of a safe export.
     // Verify the actual ZIP archive for legacy helper outputs as well.
