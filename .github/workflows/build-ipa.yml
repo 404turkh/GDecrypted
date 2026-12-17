@@ -57,10 +57,10 @@ jobs:
           CONFIGURATION: ${{ matrix.configuration }}
         run: |
           set -o pipefail
-          python3 scripts/verify-crumb-branding.py
+          python3 scripts/verify-gdecrypted-branding.py
           mkdir -p artifacts
           xcodebuild -version | tee artifacts/toolchain.txt
-          xcodebuild -project Crumb.xcodeproj -scheme Crumb \
+          xcodebuild -project GDecrypted.xcodeproj -scheme GDecrypted \
             -configuration "$CONFIGURATION" -sdk iphoneos \
             -destination 'generic/platform=iOS' -derivedDataPath build/DerivedData \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' \
