@@ -1,0 +1,51 @@
+name: Extract Crumb source
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/extract-crumb.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Extract and verify archive
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, shutil, sys
+          archive = pathlib.Path('Crumb-main.zip')
+          if not archive.exists():
+              sys.exit('Crumb-main.zip not found')
+          with zipfile.ZipFile(archive) as z:
+              members = z.infolist()
+              if not members: sys.exit('Archive empty')
+              roots = {pathlib.PurePosixPath(m.filename).parts[0] for m in members if m.filename}
+              if len(roots) != 1: sys.exit('Unexpected ZIP layout')
+              root = next(iter(roots))
+              for m in members:
+                  p = pathlib.PurePosixPath(m.filename)
+                  if p.is_absolute() or '..' in p.parts: sys.exit('Unsafe ZIP entry')
+                  if m.is_dir(): continue
+                  if len(p.parts) < 2 or p.parts[0] != root: sys.exit('Unexpected entry')
+                  target = pathlib.Path(*p.parts[1:])
+                  if target.parts[0] == '.git' or target.as_posix() in ('.github/workflows/extract-crumb.yml', 'README.md'):
+                      continue
+                  if target.exists(): sys.exit(f'Existing file: {target}')
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(m) as source, target.open('wb') as dest:
+                      shutil.copyfileobj(source, dest)
+          print('Extracted', len(members), 'archive entries')
+          PY
+      - name: Commit extracted sources
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- ':!Crumb-main.zip'
+          if ! git diff --cached --quiet; then
+            git commit -m "Import Crumb source files from uploaded archive"
+            git push
+          fi
