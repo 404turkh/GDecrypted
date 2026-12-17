@@ -40,7 +40,7 @@ source_suffixes = {'.swift','.h','.m','.c','.go','.rs','.md','.py','.sh',
                    '.plist','.pbxproj','.xcscheme','.strings','.toml',
                    '.lock','.mod','.yml','.json','.txt','.svg'}
 for name in filter(None, paths):
-    if name.startswith(('NativeDevice/vendor/', 'third_party/')) or name in legal_docs:
+    if name.startswith(('Vendor/', 'MapleSyrup/NativeIPA/vendor/', 'NativeDevice/vendor/', 'third_party/')) or name in legal_docs:
         continue
     lower_name = name.lower()
     assert not any(p in lower_name for p in prior_names), f'Old brand in path: {name}'
