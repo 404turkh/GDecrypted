@@ -1,0 +1,92 @@
+name: Build IPA
+on:
+  push:
+    # Feature commits build via pull_request; avoid push/PR macOS cancellation races.
+    branches: [main, 'release/**', 'fix/**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: 'Optional source revision'
+        required: false
+        default: ''
+      release_tag:
+        description: 'Optional existing draft tag to refresh with IPAs and corresponding sources'
+        required: false
+        default: ''
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  ipa:
+    name: Build ${{ matrix.configuration }} IPA
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [Debug, Release]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref || github.ref }}
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '26.0'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.1'
+          cache: false
+      - uses: dtolnay/rust-toolchain@1.99.1
+        with:
+          targets: aarch64-apple-ios
+      - name: Assemble pinned and SHA-256-verified iPadN SAP runtime
+        run: python3 scripts/prepare-ipadn-sap-runtime.py
+      - uses: actions/cache/restore@v4
+        id: device-cache
+        with:
+          path: |
+            NativeDevice/target
+            build/Native
+          key: native-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('NativeDevice/Cargo.lock', 'NativeDevice/vendor/**', 'MapleSyrup/NativeIPA/**', 'scripts/build-ipa-native.sh') }}
+          restore-keys: native-${{ runner.os }}-${{ runner.arch }}-
+      - name: Build and package unsigned IPA
+        env:
+          CONFIGURATION: ${{ matrix.configuration }}
+        run: |
+          set -o pipefail
+          python3 scripts/verify-crumb-branding.py
+          mkdir -p artifacts
+          xcodebuild -version | tee artifacts/toolchain.txt
+          xcodebuild -project Crumb.xcodeproj -scheme Crumb \
+            -configuration "$CONFIGURATION" -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' \
+            build 2>&1 | tee artifacts/build.log
+          mkdir -p build/package/Payload
+          ditto "build/DerivedData/Build/Products/$CONFIGURATION-iphoneos/GDecrypted.app" \
+            build/package/Payload/GDecrypted.app
+          cd build/package
+          zip -qry "../../artifacts/GDecrypted-$CONFIGURATION.ipa" Payload
+          cd ../..
+          python3 scripts/verify-ipa.py "artifacts/GDecrypted-$CONFIGURATION.ipa" | tee "artifacts/verification-$CONFIGURATION.json"
+          tar --exclude=target -czf artifacts/gdecrypted-device-corresponding-source.tar.gz NativeDevice scripts/build-device-native.sh
+          if [ -f build/Native/ipatool-ipa-corresponding-source.tar.gz ]; then
+            cp build/Native/ipatool-ipa-corresponding-source.tar.gz artifacts/
+            cp build/Native/IPATOOL-LICENSE artifacts/
+          fi
+      - uses: actions/cache/save@v4
+        if: always() && steps.device-cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            NativeDevice/target
+            build/Native
+          key: native-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('NativeDevice/Cargo.lock', 'NativeDevice/vendor/**', 'MapleSyrup/NativeIPA/**', 'scripts/build-ipa-native.sh') }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: GDecrypted-${{ matrix.configuration }}-${{ github.run_id }}
+          path: artifacts/
+          if-no-files-found: error
