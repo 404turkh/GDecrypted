@@ -26,7 +26,7 @@ The on-device FairPlay engine in `GDecrypted/Device/FairPlayCore.c` and
 Upstream file hashes at import: C blob `e68bbbc3d22f21ce53df936a5df36e31a245669c`,
 header blob `aaa012b8e22216999c82b5d2c82e4dcc131c8d12`.
 License text: `third_party/iPadN-GPL-2.0.txt`.
-The `GroupFairPlay.m` adapter connects this engine to the existing Crumb pipeline.
+The `GroupFairPlay.m` adapter connects this engine to GDecrypted's pipeline (adapted from original Crumb).
 Publication of binary releases remains subject to review of the combined
 GPL and unrelated third-party redistribution permissions described below.
 
@@ -88,7 +88,7 @@ bundle them in a redistributed IPA. No such binaries have been copied here.
 - Legacy locked dependency jkcoxson/idevice: MIT, pinned to 89702099f4d7552f704f93b4526756abda319ceb; the pairing and transport implementation has been removed.
 - apple-codesign-quick 0.1.0 (Dadoum/apple-crates): LGPL-2.1-or-later.
   Corresponding modified source is in NativeDevice/vendor/apple-codesign-quick,
-  including COPYING.LESSER and CRUMB_CHANGES.md. The change prevents re-signing
+  including COPYING.LESSER and GDECRYPTED_CHANGES.md. The change prevents re-signing
   of EmbeddedPayload dylibs. NativeDevice/Cargo.lock and build scripts permit
   rebuilding/relinking; CI provides the corresponding source archive.
 - p12-keystore and other native dependencies retain their manifest licenses and

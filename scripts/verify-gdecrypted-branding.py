@@ -31,4 +31,21 @@ for ref in scheme.findall('.//BuildableReference'):
     assert ref.get('BlueprintName') == 'GDecrypted'
     assert ref.get('ReferencedContainer') == 'container:GDecrypted.xcodeproj'
     assert ref.get('BlueprintIdentifier') in project
+# Check first-party product source and filenames; preserve historical project
+# references in attribution files and third-party modified-source notices.
+prior_names = ('cr' + 'umb', 'cert' + 'lium')
+legal_docs = notices | {'README.md', 'index.html', 'CREDITS.md', 'THIRD_PARTY_NOTICES.md'}
+source_suffixes = {'.swift','.h','.m','.c','.go','.rs','.md','.py','.sh',
+                   '.plist','.pbxproj','.xcscheme','.strings','.toml',
+                   '.lock','.mod','.yml','.json','.txt','.svg'}
+for name in filter(None, paths):
+    if name.startswith(('NativeDevice/vendor/', 'third_party/')) or name in legal_docs:
+        continue
+    lower_name = name.lower()
+    assert not any(p in lower_name for p in prior_names), f'Old brand in path: {name}'
+    if pathlib.Path(name).suffix.lower() not in source_suffixes: continue
+    try: content = (root / name).read_text(encoding='utf-8')
+    except UnicodeDecodeError: continue
+    assert not any(p in content.lower() for p in prior_names), f'Old brand in source: {name}'
+assert project.count('PRODUCT_BUNDLE_IDENTIFIER = com.5gokturk.gdecrypted;') == 2
 print('GDecrypted branding, project paths and shared scheme verified')

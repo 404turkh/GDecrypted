@@ -1,7 +1,8 @@
 # Attribution and redistribution status
 
 ## iPadN / mengangs and contributors
-Crumb includes adapted GPL-2.0-or-later FairPlayCore, WebKit/WASM SAP
+GDecrypted retains the GPL-2.0-or-later FairPlayCore and WebKit/WASM SAP
+adaptations originally integrated by Crumb, including
 signing and Apple Store device provisioning logic from
 https://github.com/mengangs/ipadn at upstream commit
 70f2ac36e7f87cacf82a45b58e6fa27ed23ecb80.
@@ -66,8 +67,8 @@ bundle them in a redistributed IPA. No such binaries have been copied here.
 Legacy native dependency retained in the locked build graph: jkcoxson/idevice (MIT).
 On-device signing: apple-codesign-quick 0.1.0, LGPL-2.1-or-later;
 modified to seal EmbeddedPayload as resources without re-signing its dylibs.
-Corresponding source, license and rebuild scripts: boierito/Crumb,
-NativeDevice/vendor/apple-codesign-quick. See THIRD_PARTY_NOTICES.md.
+Original Crumb upstream: boierito/Crumb. Corresponding source and
+rebuild scripts: GDecrypted/NativeDevice/vendor/apple-codesign-quick. See THIRD_PARTY_NOTICES.md.
 
 
 ZIPFoundation 0.9.20 (https://github.com/weichsel/ZIPFoundation)
