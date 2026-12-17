@@ -1,0 +1,18 @@
+build/
+artifacts/
+*.ipa
+.build/
+.swiftpm/
+.DS_Store
+__pycache__/
+*.pyc
+
+NativeDevice/target/
+NativeDevice/vendor/apple-codesign-quick/target/
+
+# Local Xcode UI state is not part of the shared project.
+xcuserdata/
+*.xcuserstate
+
+# Cargo registry extraction marker (not source).
+.cargo-ok
