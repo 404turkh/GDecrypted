@@ -18,7 +18,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git rm scripts/normalize-gdecrypted-branding.py
+          git rm -f scripts/normalize-gdecrypted-branding.py
           git add -A -- ':!.github/workflows/**'
           git diff --cached --check
           git commit -m "Normalize GDecrypted first-party paths and identifiers"
