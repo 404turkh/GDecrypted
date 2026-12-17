@@ -288,3 +288,11 @@
 "Size" = "Size";
 "Details" = "Details";
 "Version" = "Version";
+"Library" = "Library";
+"Signed apps" = "Signed apps";
+"Name, version or bundle ID" = "Name, version or bundle ID";
+"No signed apps" = "No signed apps";
+"No downloads" = "No downloads";
+"Try another search." = "Try another search.";
+"Signing details appear here." = "Signing details appear here.";
+"Downloaded apps appear here." = "Downloaded apps appear here.";

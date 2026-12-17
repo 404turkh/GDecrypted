@@ -104,6 +104,7 @@ struct AppSearchView: View {
                         if embedded {
                             focused = false
                             remember(query)
+                            ArtworkIndex.save(app)
                             preview = app
                         } else { choose(app.trackViewUrl) }
                     } label: {
@@ -251,5 +252,31 @@ private struct CatalogRegionView: View {
                 if code == appData.catalogRegion { Image(systemName: "checkmark") }
             }
         }
+    }
+}
+
+// Only retain public artwork paths, never signed download links or search terms.
+enum ArtworkIndex {
+    private static let key = "catalog.artwork.v1"
+    private static var paths: [String: String] {
+        UserDefaults.standard.dictionary(forKey: key) as? [String: String] ?? [:]
+    }
+
+    static func url(for bundle: String) -> URL? {
+        guard let path = paths[bundle] else { return nil }
+        return URL(string: path)
+    }
+
+    static func save(_ item: ITunesApp) {
+        guard let bundle = item.bundleId, !bundle.isEmpty,
+              let url = URL(string: item.artworkUrl100), url.scheme == "https",
+              url.host?.lowercased().hasSuffix(".mzstatic.com") == true,
+              url.user == nil, url.password == nil, url.query == nil, url.fragment == nil else { return }
+        var next = paths
+        if next.count >= 250, next[bundle] == nil, let victim = next.keys.first {
+            next.removeValue(forKey: victim)
+        }
+        next[bundle] = url.absoluteString
+        UserDefaults.standard.set(next, forKey: key)
     }
 }

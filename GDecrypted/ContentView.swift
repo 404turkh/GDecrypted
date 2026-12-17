@@ -22,7 +22,7 @@ struct ContentView: View {
                         Label("Search", systemImage: "magnifyingglass").tag(AppTab.search)
                     }
                     Section {
-                        Label("Downloads", systemImage: "arrow.down.circle")
+                        Label("Library", systemImage: "square.stack")
                             .badge(appData.completedDownloads.count).tag(AppTab.downloads)
                         Label("Favourites", systemImage: "star")
                             .badge(appData.favourites.count).tag(AppTab.favourites)
@@ -59,7 +59,7 @@ struct ContentView: View {
             AppSearchView(embedded: true, dashboard: true)
                 .tabItem { Label("Home", systemImage: "house.fill") }.tag(AppTab.home)
             DownloadedAppsView(embedded: true)
-                .tabItem { Label("Downloads", systemImage: "arrow.down.circle.fill") }.tag(AppTab.downloads)
+                .tabItem { Label("Library", systemImage: "square.stack.fill") }.tag(AppTab.downloads)
             FavouritesView(embedded: true)
                 .tabItem { Label("Favourites", systemImage: "star.fill") }.tag(AppTab.favourites)
             account

@@ -14,7 +14,31 @@ struct DownloadedAppsView: View {
     @State private var confirmDeleteAll = false
     @State private var confirmDeletion = false
     @State private var deletionError = ""
+    private enum Shelf: Hashable { case downloads, signed }
+    @State private var shelf: Shelf = .downloads
+    @State private var query = ""
+
+    private var matches: [DownloadRecord] {
+        let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        return appData.completedDownloads.filter { record in
+            if shelf == .signed && record.lastSigning == nil { return false }
+            let fields = [record.appName, record.bundleID, record.version,
+                          record.lastSigning?.bundleID ?? "", record.lastSigning?.profileName ?? ""]
+            return term.isEmpty || fields.contains { $0.localizedCaseInsensitiveContains(term) }
+        }.sorted { lhs, rhs in
+            if shelf == .signed {
+                return (lhs.lastSigning?.date ?? .distantPast) > (rhs.lastSigning?.date ?? .distantPast)
+            }
+            return lhs.date > rhs.date
+        }
+    }
+
     var body: some View {
+        let records = matches
+        return library(records)
+    }
+
+    private func library(_ records: [DownloadRecord]) -> some View {
         NavigationStack {
             List {
                 if appData.isDowngrading {
@@ -65,17 +89,35 @@ struct DownloadedAppsView: View {
                         if let progress = device.progress { ProgressView(value:progress) }
                     }
                 }
-                Section("Encrypted") {
-                    let records = appData.completedDownloads.filter { !$0.isDecrypted }
-                    if records.isEmpty { Label("No encrypted apps", systemImage: "lock.fill").foregroundStyle(.secondary).padding(.vertical, 8) }
-                    ForEach(records) { record in downloadRow(record) }
+                Section {
+                    Picker("Library", selection: $shelf) {
+                        Text("Downloads").tag(Shelf.downloads)
+                        Text("Signed apps").tag(Shelf.signed)
+                    }
+                    .pickerStyle(.segmented)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
                 }
-                Section("Decrypted") {
-                    let records = appData.completedDownloads.filter { $0.isDecrypted }
-                    if records.isEmpty { Label("No decrypted apps", systemImage: "lock.open.fill").foregroundStyle(.secondary).padding(.vertical, 8) }
-                    ForEach(records) { record in downloadRow(record) }
+                Section {
+                    if records.isEmpty {
+                        emptyShelf
+                    } else {
+                        ForEach(records) { record in
+                            if shelf == .signed {
+                                signedRow(record)
+                            } else {
+                                downloadRow(record)
+                            }
+                        }
+                    }
+                } header: {
+                    HStack {
+                        Text((shelf == .signed ? "Last signature" : "Downloads").localized)
+                        Spacer()
+                        Text(verbatim: String(records.count)).monospacedDigit()
+                    }.textCase(nil).font(.subheadline.weight(.semibold))
                 }
-                if !appData.completedDownloads.isEmpty || appData.downloadedIPAURL != nil {
+                if shelf == .downloads && query.isEmpty && (!appData.completedDownloads.isEmpty || appData.downloadedIPAURL != nil) {
                     Section {
                         Button("Delete all downloads", role: .destructive) { confirmDeleteAll = true }
                             .disabled(appData.isDowngrading)
@@ -83,10 +125,20 @@ struct DownloadedAppsView: View {
                 }
             }
             .glassCanvas()
-            .navigationTitle("Downloads")
+            .navigationTitle("Library")
+            .searchable(text: $query, prompt: "Name, version or bundle ID")
+            .onChange(of: device.busy) { busy in
+                if !busy { appData.restoreDownloadedIPA() }
+            }
+            .onChange(of: shelf) { _ in
+                UISelectionFeedbackGenerator().selectionChanged()
+            }
+            .onChange(of: appData.isDowngrading) { running in
+                if running { shelf = .downloads; query = "" }
+            }
             .navigationBarTitleDisplayMode(embedded ? .large : .inline)
             .listStyle(.insetGrouped)
-             .toolbar {
+            .toolbar {
                 if !embedded { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
             }
 
@@ -135,6 +187,35 @@ struct DownloadedAppsView: View {
             .onAppear { appData.restoreDownloadedIPA() }
         }
     }
+    private var emptyShelf: some View {
+        let signed = shelf == .signed
+        return LibraryPlaceholder(
+            icon: !query.isEmpty ? "magnifyingglass" : (signed ? "checkmark.seal" : "tray"),
+            title: (!query.isEmpty ? "No apps found" : (signed ? "No signed apps" : "No downloads")).localized,
+            detail: (!query.isEmpty ? "Try another search." : (signed ? "Signing details appear here." : "Downloaded apps appear here.")).localized
+        )
+    }
+
+    @ViewBuilder private func signedRow(_ record: DownloadRecord) -> some View {
+        if let summary = record.lastSigning {
+            Button { signingDetails = record } label: {
+                HStack(spacing: 9) {
+                    LibraryArtwork(record: record, signed: true)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(record.appName).font(.headline).lineLimit(2)
+                        Text(summary.bundleID).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                        Label {
+                            Text(summary.date, style: .date)
+                        } icon: { Image(systemName: "clock") }
+                        .font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 4)
+                    Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.secondary)
+                }.padding(.vertical, 6)
+            }.buttonStyle(GlassRowStyle())
+        }
+    }
+
     private func downloadRow(_ record: DownloadRecord) -> some View {
         let stacked = widthClass == .compact || typeSize.isAccessibilitySize
         let layout = stacked
@@ -142,10 +223,15 @@ struct DownloadedAppsView: View {
             : AnyLayout(HStackLayout(spacing: 12))
         return layout {
             HStack(spacing: 12) {
-                SymbolTile(name: record.isDecrypted ? "lock.open" : "lock")
+                LibraryArtwork(record: record, signed: false)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(record.appName).font(.headline).lineLimit(2)
-                    Text(record.version).font(.subheadline).foregroundStyle(.secondary)
+                    Text(record.bundleID).font(.subheadline).lineLimit(1).foregroundStyle(.secondary)
+                    HStack(spacing: 6) {
+                        Text(record.version).monospacedDigit()
+                        Label((record.isDecrypted ? "Decrypted" : "Encrypted").localized,
+                              systemImage: record.isDecrypted ? "lock.open" : "lock")
+                    }.font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer(minLength: 0)
             }
@@ -178,5 +264,27 @@ struct DownloadedAppsView: View {
     }
     private func requestDeletion(_ record: DownloadRecord) {
         deletion = record; confirmDeletion = true
+    }
+}
+
+private struct LibraryArtwork: View {
+    let record: DownloadRecord
+    let signed: Bool
+    var body: some View {
+        AsyncImage(url: ArtworkIndex.url(for: record.bundleID)) { image in
+            image.resizable().scaledToFit()
+        } placeholder: {
+            Image(systemName: "app.fill").font(.title).foregroundStyle(Color.accentColor)
+                .frame(width: 57, height: 57).background(Color.accentColor.opacity(0.10))
+        }
+        .frame(width: 57, height: 57)
+        .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+        .overlay(alignment: .bottomTrailing) {
+            if signed {
+                Image(systemName: "checkmark.seal.fill").foregroundStyle(.white, Color.accentColor)
+                    .symbolRenderingMode(.palette).background(Circle().fill(Color(uiColor: .secondarySystemGroupedBackground)))
+            }
+        }
+        .accessibilityHidden(true)
     }
 }

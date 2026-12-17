@@ -27,17 +27,17 @@ struct IPAActionStyle: ButtonStyle {
         let blue = Color.accentColor
         let pressed = configuration.isPressed
         return configuration.label
-            .font(.subheadline.weight(.semibold))
+            .font(.callout.weight(.semibold))
             .multilineTextAlignment(.center)
             .padding(.horizontal, 16)
             .padding(.vertical, 7)
             .frame(minHeight: 34)
-            .foregroundStyle(primary ? Color.white : (contrast == .increased ? Color.primary : blue))
+            .foregroundStyle(primary ? Color(red: 0.02, green: 0.10, blue: 0.22) : (contrast == .increased ? Color.primary : blue))
             .background(primary ? blue : blue.opacity(pressed ? 0.23 : 0.11), in: Capsule())
             .frame(minHeight: 44)
             .contentShape(Rectangle())
             .opacity(enabled ? (pressed ? 0.78 : 1) : 0.45)
-            .scaleEffect(pressed && !reduceMotion ? 0.96 : 1)
+            .scaleEffect(pressed && !reduceMotion ? 0.98 : 1)
             .animation(reduceMotion ? nil : .easeOut(duration: 0.14), value: pressed)
     }
 }
@@ -53,6 +53,7 @@ struct GlassRowStyle: ButtonStyle {
             .background(Color.accentColor.opacity(configuration.isPressed ? 0.12 : 0),
                         in: RoundedRectangle(cornerRadius: 16, style: .continuous))
 
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1)
             .opacity(enabled ? 1 : 0.5)
             .animation(reduceMotion ? nil : .easeOut(duration: 0.14),
                        value: configuration.isPressed)
