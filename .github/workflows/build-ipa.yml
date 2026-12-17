@@ -2,6 +2,16 @@ name: Build IPA
 # Manual build only: no push, pull_request, tag, or schedule triggers.
 on:
   workflow_dispatch:
+    inputs:
+      configuration:
+        description: "IPA türü"
+        required: false
+        type: choice
+        default: Both
+        options:
+          - Both
+          - Release
+          - Debug
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
@@ -15,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        configuration: [Debug, Release]
+        configuration: ${{ fromJSON(inputs.configuration == 'Release' && '["Release"]' || inputs.configuration == 'Debug' && '["Debug"]' || '["Debug","Release"]') }}
     steps:
       - uses: actions/checkout@v4
         with:
