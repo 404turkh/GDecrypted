@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import PartyUI
 
 struct DownloadedAppsView: View {
@@ -10,6 +11,8 @@ struct DownloadedAppsView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @StateObject private var device = DeviceWorkflow.shared
     @State private var deletion: DownloadRecord?
+    @State private var infoRecord: DownloadRecord?
+    @State private var exportRecord: DownloadRecord?
     @State private var signingDetails: DownloadRecord?
     @State private var confirmDeleteAll = false
     @State private var batch: [DownloadRecord] = []
@@ -149,6 +152,16 @@ struct DownloadedAppsView: View {
                 if !embedded { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
             }
 
+            .sheet(item: $infoRecord) { record in
+                LibraryInfoSheet(record: record)
+            }
+            .sheet(item: $exportRecord) { record in
+                if let url = record.exportableFileURL {
+                    LibraryExportSheet(url: url)
+                } else {
+                    Text("Could not finish")
+                }
+            }
             .sheet(item:$signingDetails) { record in
                 NavigationStack {
                     if let summary = record.lastSigning { SigningDetailsView(summary:summary).toolbar { ToolbarItem(placement:.confirmationAction) { Button("Done") { signingDetails = nil } } } }
@@ -212,36 +225,10 @@ struct DownloadedAppsView: View {
     }
 
     private func downloadRow(_ record: DownloadRecord) -> some View {
-        Menu {
-            Button("Install") { device.install(record) }.disabled(device.busy)
-            if let url = record.exportableFileURL {
-                ShareLink(item: url) { Label("Export", image: "GDShare") }
-            }
-            if record.isDecrypted {
-                Button("Signing options") { device.install(record,review:true) }
-                if record.lastSigning != nil { Button("Signing details") { signingDetails = record } }
-            }
-            if !record.isDecrypted {
-                Button("Decrypt") { device.decrypt(record) }
-                Button("Decrypt and install") { device.decrypt(record,install:true) }
-            }
-            Button("Delete",role:.destructive) { requestDeletion(record) }
-        } label: {
-            HStack(spacing: 10) {
-                LibraryArtwork(record: record)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(record.appName).font(.headline).foregroundStyle(.primary)
-                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
-                    Text(verbatim: record.version + " · " + record.bundleID)
-                        .font(.subheadline).foregroundStyle(AppPalette.muted)
-                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
-                }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.secondary)
-            }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Options for \(record.appName)")
+        LibraryActionRow(record: record, info: { infoRecord = record },
+                         export: { exportRecord = record },
+                         signing: { signingDetails = record },
+                         delete: { requestDeletion(record) })
     }
 
     private func requestDeletion(_ record: DownloadRecord) {
@@ -262,4 +249,97 @@ private struct LibraryArtwork: View {
         .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
         .accessibilityHidden(true)
     }
+}
+
+private struct LibraryActionRow: View {
+    let record: DownloadRecord
+    let info: () -> Void
+    let export: () -> Void
+    let signing: () -> Void
+    let delete: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ObservedObject private var device = DeviceWorkflow.shared
+    @State private var showingActions = false
+
+    var body: some View {
+        Button { showingActions = true } label: {
+            HStack(spacing: 10) {
+                LibraryArtwork(record: record)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(record.appName).font(.headline).foregroundStyle(.primary)
+                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                    Text(verbatim: record.version + " · " + record.bundleID)
+                        .font(.subheadline).foregroundStyle(AppPalette.muted)
+                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.secondary)
+            }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+        }
+        .buttonStyle(GlassRowStyle())
+        .accessibilityLabel("Options for \(record.appName)")
+        .confirmationDialog(Text(verbatim: record.appName), isPresented: $showingActions,
+                            titleVisibility: .visible) {
+            Button("Install") { device.install(record) }.disabled(device.busy)
+            if record.isDecrypted {
+                Button("Signing options") { device.install(record, review: true) }.disabled(device.busy)
+            }
+            if record.exportableFileURL != nil {
+                Button("Export", action: export)
+            }
+            if !record.isDecrypted {
+                Button("Decrypt") { device.decrypt(record) }.disabled(device.busy)
+                Button("Decrypt and install") { device.decrypt(record, install: true) }.disabled(device.busy)
+            }
+            if record.lastSigning != nil {
+                Button("Signing details", action: signing)
+            }
+            Button("App Info", action: info)
+            Button("Delete", role: .destructive, action: delete).disabled(device.busy)
+            Button("Cancel", role: .cancel) {}
+        }
+    }
+}
+
+private struct LibraryInfoSheet: View {
+    let record: DownloadRecord
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    HStack(spacing: 12) {
+                        LibraryArtwork(record: record)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(record.appName).font(.headline)
+                            Text((record.isDecrypted ? "Decrypted IPA" : "Normal IPA").localized)
+                                .font(.subheadline).foregroundStyle(.secondary)
+                        }
+                    }
+                    LabeledContent("Version", value: record.version)
+                    if let build = record.build, !build.isEmpty { Text("Build: \(build)") }
+                    LabeledContent("Bundle ID", value: record.bundleID).textSelection(.enabled)
+                    LabeledContent("Version ID", value: record.externalVersionID).textSelection(.enabled)
+                    LabeledContent("Download") { Text(record.date, style: .date) }
+                }
+            }
+            .glassCanvas()
+            .navigationTitle("App Info")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        }
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
+    }
+}
+
+private struct LibraryExportSheet: UIViewControllerRepresentable {
+    let url: URL
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: [url], applicationActivities: nil)
+    }
+
+    func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
 }
