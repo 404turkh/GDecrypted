@@ -4,13 +4,13 @@
 
 <h1 align="center">GDecrypted</h1>
 <p align="center"><strong>Version 1.0</strong> · iPhone &amp; iPad · 19 languages</p>
-<p align="center"><a href="#licenses">Licenses</a> · <a href="#permissions-to-verify">Permissions to verify</a> · <a href="THIRD_PARTY_NOTICES.md">Source credits</a></p>
+<p align="center"><a href="CODE_OF_CONDUCT.md">Code of conduct</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="#licenses">Licenses</a> · <a href="#permissions-to-verify">Permissions to verify</a> · <a href="THIRD_PARTY_NOTICES.md">Source credits</a></p>
 
 GDecrypted lets you search the App Store, compare available versions and organize IPA files in a local library. You can save favorites and choose a language in Settings.
 
 ## Licenses
 
-Each component retains its own license. No single license covers the entire repository.
+The license tabs cover individual dependencies. [GPL-2.0](LICENSE_IPADN) applies to the iPadN code and [LGPL-2.1](LICENSE_APPLE_CODESIGN_QUICK) applies to apple-codesign-quick, each with the option to use later versions. No single license covers the entire repository.
 
 | Component | Terms |
 | --- | --- |
