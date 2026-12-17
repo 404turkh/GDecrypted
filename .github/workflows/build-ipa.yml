@@ -2,15 +2,7 @@ name: Build IPA
 # Manual build only: no push, pull_request, tag, or schedule triggers.
 on:
   workflow_dispatch:
-    inputs:
-      source_ref:
-        description: 'Optional source revision'
-        required: false
-        default: ''
-      release_tag:
-        description: 'Optional existing draft tag to refresh with IPAs and corresponding sources'
-        required: false
-        default: ''
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
@@ -27,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.source_ref || github.ref }}
+          ref: ${{ github.sha }}
       - uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: '26.0'
