@@ -81,7 +81,7 @@ jobs:
             build/Native
           key: native-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('NativeDevice/Cargo.lock', 'NativeDevice/vendor/**', 'MapleSyrup/NativeIPA/**', 'scripts/build-ipa-native.sh') }}
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: success()
         with:
           name: GDecrypted-${{ matrix.configuration }}-${{ github.run_id }}
           path: artifacts/
