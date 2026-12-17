@@ -1,8 +1,8 @@
 import SwiftUI
 import Combine
-import Combine
 
-enum Language: String, CaseIterable, Identifiable {
+nonisolated enum Language: String, CaseIterable, Identifiable {
+    case turkish = "tr"
     case english = "en"
     case spanish = "es"
     case french = "fr"
@@ -14,6 +14,7 @@ enum Language: String, CaseIterable, Identifiable {
     
     var displayName: String {
         switch self {
+        case .turkish: return "Türkçe"
         case .english: return "English"
         case .spanish: return "Español"
         case .french: return "Français"
@@ -36,29 +37,26 @@ class LocalizationManager: ObservableObject {
     }
     
     init() {
-        let savedLanguage = UserDefaults.standard.string(forKey: "appLanguage") ?? "en"
-        self.currentLanguage = Language(rawValue: savedLanguage) ?? .english
+        currentLanguage = LanguagePreference.selected
     }
-    
-    nonisolated func localizedString(_ key: String) -> String {
-        let langCode = UserDefaults.standard.string(forKey: "appLanguage") ?? "en"
-        if let path = Bundle.main.path(forResource: langCode, ofType: "lproj"),
-           let bundle = Bundle(path: path) {
-            return NSLocalizedString(key, bundle: bundle, comment: "")
-        } else {
-            return NSLocalizedString(key, comment: "")
-        }
+
+    nonisolated func localizedString(_ key: String) -> String { key.localized }
+}
+
+nonisolated enum LanguagePreference {
+    static var selected: Language {
+        if let code = UserDefaults.standard.string(forKey: "appLanguage"),
+           let saved = Language(rawValue: code) { return saved }
+        let first = Locale.preferredLanguages.first ?? "en"
+        return Locale(identifier: first).language.languageCode?.identifier == "tr" ? .turkish : .english
     }
 }
 
 extension String {
     nonisolated var localized: String {
-        let langCode = UserDefaults.standard.string(forKey: "appLanguage") ?? "en"
-        if let path = Bundle.main.path(forResource: langCode, ofType: "lproj"),
-           let bundle = Bundle(path: path) {
-            return NSLocalizedString(self, bundle: bundle, comment: "")
-        } else {
-            return NSLocalizedString(self, comment: "")
-        }
+        let code = LanguagePreference.selected.rawValue
+        guard let path = Bundle.main.path(forResource: code, ofType: "lproj"),
+              let bundle = Bundle(path: path) else { return self }
+        return bundle.localizedString(forKey: self, value: self, table: nil)
     }
 }

@@ -1,119 +1,81 @@
 import SwiftUI
-import PartyUI
 
 struct SettingsView: View {
     var embedded = false
-    @EnvironmentObject var appData: AppData
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.openURL) private var openURL
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    
+
     @AppStorage("autoCleanApp") var autoCleanApp: Bool = true
-    @StateObject private var localizationManager = LocalizationManager.shared
-    
-    private var appVersionString: String {
-        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
-        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
-        return "\(version) (\(build))"
-    }
-    
+    @ObservedObject private var localizationManager = LocalizationManager.shared
+
     var body: some View {
         NavigationStack {
             List {
-                Section(header: HeaderLabel(text: "About".localized, icon: "info.circle")) {
-                    VStack(alignment: .leading, spacing: 10) {
+                Section {
+                    VStack(spacing: 16) {
                         AppInfoCell()
-                        Text("Developed by 5gokturk")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                        let linksLayout = dynamicTypeSize.isAccessibilitySize
+                        let links = dynamicTypeSize.isAccessibilitySize
                             ? AnyLayout(VStackLayout(spacing: 10))
                             : AnyLayout(HStackLayout(spacing: 10))
-                        linksLayout {
-                            Button { openURL(URL(string: "https://github.com/404turkh")!) } label: {
-                                Label("5gokturk", systemImage: "person.crop.circle")
+                        links {
+                            Link(destination: URL(string: "https://github.com/404turkh")!) {
+                                Label("5gokturk", systemImage: "person.crop.circle.fill")
+                                    .frame(maxWidth: .infinity, minHeight: 32)
                             }
-                            .buttonStyle(CommunityButtonStyle())
-                            Button { openURL(URL(string: "https://github.com/404turkh/GDecrypted")!) } label: {
-                                HStack(spacing: 8) {
-                                    Image("github").renderingMode(.template).resizable().scaledToFit().frame(width: 20, height: 20)
-                                    Text("GitHub")
-                                }
+                            Link(destination: URL(string: "https://github.com/404turkh/GDecrypted")!) {
+                                Label("GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
+                                    .frame(maxWidth: .infinity, minHeight: 32)
                             }
-                            .buttonStyle(CommunityButtonStyle())
                         }
-
+                        .font(.subheadline.weight(.semibold))
+                        .glassControl()
                     }
+                    .padding(.vertical, 6)
                 }
-                
-                Section(header: HeaderLabel(text: "Settings".localized, icon: "gearshape")) {
-                    Toggle(isOn: $autoCleanApp) {
-                        Text("Auto-Clean App".localized)
-                        Text("Auto-Clean Description".localized)
-                    }
-                }
-                
-                Section { NavigationLink("Decrypter") { DeviceSetupView() } }
-
-                #if DEBUG
-                Section(header: HeaderLabel(text: "Diagnostics", icon: "ant")) {
-                    NavigationLink("Debug console") { GDecryptedDebugConsole() }
-                }
-                #endif
-
-                Section(header: HeaderLabel(text: "Language".localized, icon: "globe"), footer:
-                    Button(action: {
-                        openURL(URL(string: "https://github.com/404turkh/GDecrypted/issues")!)
-                    }) {
-                        Text("Help translate GDecrypted")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                    .buttonStyle(.plain)
-                ) {
-                    Picker("Language".localized, selection: $localizationManager.currentLanguage) {
+                Section {
+                    Picker(selection: $localizationManager.currentLanguage) {
                         ForEach(Language.allCases) { language in
-                            Text(language.displayName).tag(language)
+                            Text(verbatim: language.displayName).tag(language)
                         }
+                    } label: {
+                        Label { Text("Language".localized) } icon: { SymbolTile(name: "globe", color: .indigo) }
                     }
-                    .pickerStyle(.menu)
+                    .pickerStyle(.navigationLink)
+                    Toggle(isOn: $autoCleanApp) {
+                        Label { Text("Auto-Clean App".localized) } icon: { SymbolTile(name: "sparkles") }
+                    }
+                } footer: {
+                    Text("Auto-Clean Description".localized)
                 }
-                
-                Section(header: HeaderLabel(text: "Credits".localized, icon: "star")) {
-                    LinkCreditCell(image: Image("mineek"), name: "mineek", description: "Original creator of MuffinStore Jailed.".localized, url: "https://github.com/mineek")
-                    LinkCreditCell(image: Image("lunginspector"), name: "lunginspector", description: "Original creator of PancakeStore.".localized, url: "https://github.com/lunginspector")
-                    LinkCreditCell(image: Image("skadz"), name: "skadz", description: "Original creator of PancakeStore.".localized, url: "https://github.com/skadz108")
-                    LinkCreditCell(image: Image("nxtcoreee3"), name: "nxtcoreee3", description: "UI changes and feature improvements.".localized, url: "https://github.com/nxtcoreee3")
-                    LinkCreditCell(image: Image(systemName: "person.crop.circle"), name: "boierito", description: "Revival coordination and iOS 27 device testing.", url: "https://github.com/boierito")
-                    LinkCreditCell(image: Image(systemName: "shippingbox"), name: "majd / ipatool", description: "MIT-licensed reference for SAP, Apple authentication and App Store downloads.", url: "https://github.com/majd/ipatool")
-                    LinkCreditCell(image: Image(systemName: "cpu"), name: "iPadN / mengangs", description: "FairPlayCore, App Groups, WebKit/WASM SAP runtime and Apple Store device-proof integration (GPL-2.0-or-later).", url: "https://github.com/mengangs/ipadn")
+                Section {
+                    NavigationLink {
+                        DeviceSetupView()
+                    } label: {
+                        Label { Text("Decrypter") } icon: { SymbolTile(name: "lock.open.fill", color: .blue) }
+                    }
+                    #if DEBUG
+                    NavigationLink {
+                        GDecryptedDebugConsole()
+                    } label: {
+                        Label { Text("Debug console") } icon: { SymbolTile(name: "terminal.fill", color: .gray) }
+                    }
+                    #endif
+                }
+                Section {
+                    Link(destination: URL(string: "https://github.com/404turkh/GDecrypted/issues")!) {
+                        Label("Help translate GDecrypted", systemImage: "character.bubble")
+                    }
                 }
             }
+            .glassCanvas()
             .navigationTitle("Settings".localized)
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                if !embedded { ToolbarItem(placement: .topBarTrailing) {
-                    Button(action: {
-                        dismiss()
-                    }) {
-                        Image(systemName: "xmark")
-                    }
-                } }
+                if !embedded {
+                    ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
+                }
             }
         }
-    }
-}
-
-private struct CommunityButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.headline)
-            .lineLimit(1)
-            .padding(.horizontal, 12)
-            .frame(maxWidth: .infinity, minHeight: 50)
-            .foregroundStyle(Color.accentColor)
-            .background(Color.accentColor.opacity(configuration.isPressed ? 0.20 : 0.10), in: RoundedRectangle(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color.accentColor.opacity(0.22), lineWidth: 1))
-            .contentShape(RoundedRectangle(cornerRadius: 14))
     }
 }
 
@@ -134,6 +96,7 @@ private struct GDecryptedDebugConsole: View {
             }
             Section { Text("Only local, bounded event codes and stages are recorded. No passwords, verification codes, tokens, cookies or account identifiers are included.") }
         }
+        .glassCanvas()
         .navigationTitle("Debug console")
     }
 }

@@ -37,18 +37,24 @@ struct AppSearchView: View {
             List {
                 Section {
                     HStack {
-                        Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                        Image(systemName: "magnifyingglass").foregroundStyle(.tint).font(.body.weight(.semibold))
                         TextField("App name, link, ID or bundle ID", text: $query)
                             .autocorrectionDisabled().textInputAutocapitalization(.never)
                             .submitLabel(directInput ? .go : .search)
                             .onSubmit { if directInput { choose(query) } }
                         if !query.isEmpty {
-                            Button { query = "" } label: { Image(systemName: "xmark.circle.fill") }
+                            Button { query = "" } label: { Image(systemName: "xmark.circle.fill").frame(width: 44, height: 44) }
                                 .buttonStyle(.borderless).accessibilityLabel("Clear search")
                         }
                     }
+                    .frame(minHeight: 48)
+                    .padding(.horizontal, 16)
+                    .searchSurface()
+                    .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+                    .listRowBackground(Color.clear)
                     if directInput {
                         Button { choose(query) } label: { Label("Choose version", systemImage: "arrow.down.app") }
+                            .glassControl(prominent: true)
                             .disabled(appData.isDowngrading || appData.storeRequestCount > 0)
                     }
                 } footer: {
@@ -60,16 +66,16 @@ struct AppSearchView: View {
                     HStack(spacing: 12) { ProgressView(); Text("Searching App Store…").foregroundStyle(.secondary) }
                 } else if !searchError.isEmpty {
                     Section {
-                        Text(searchError).foregroundStyle(.secondary)
+                        Text(searchError.localized).foregroundStyle(.secondary)
                         Button("Try again") { triggerSearch() }
                     }
                 } else if results.isEmpty && !directInput {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Label(query.isEmpty ? "Search App Store" : "No apps found", systemImage: "magnifyingglass")
-                            .font(.headline)
-                        Text(query.isEmpty ? "Find an app, then choose the version to download or install." : "Try another name or region.")
-                            .font(.subheadline).foregroundStyle(.secondary)
-                    }.padding(.vertical, 8)
+                    LibraryPlaceholder(
+                        icon: query.isEmpty ? "square.grid.2x2.fill" : "magnifyingglass",
+                        title: (query.isEmpty ? "Search App Store" : "No apps found").localized,
+                        detail: (query.isEmpty ? "Find an app, then choose the version to download or install." : "Try another name or region.").localized
+                    )
+                    .listRowBackground(Color.clear)
                 }
                 ForEach(results) { app in
                     Button { choose(app.trackViewUrl) } label: {
@@ -77,21 +83,21 @@ struct AppSearchView: View {
                             AsyncImage(url: URL(string: app.artworkUrl100)) { image in
                                 image.resizable().aspectRatio(contentMode: .fit)
                             } placeholder: { Image(systemName: "app").foregroundStyle(.secondary) }
-                            .frame(width: 50, height: 50).clipShape(RoundedRectangle(cornerRadius: 10))
+                            .frame(width: 54, height: 54).clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(app.trackName).font(.headline).foregroundStyle(.primary)
                                 Text(app.artistName).font(.subheadline).foregroundStyle(.secondary)
                                 if let genre = app.primaryGenreName { Text(genre).font(.caption).foregroundStyle(.secondary) }
                             }
                             Spacer(minLength: 0)
-                            Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                            Image(systemName: "chevron.right.circle.fill").font(.title3).symbolRenderingMode(.hierarchical).foregroundStyle(.tint)
                         }
                         .padding(.vertical, 8)
                         .padding(.horizontal, 16)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(GlassRowStyle())
                     .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
                     .disabled(appData.isDowngrading || appData.storeRequestCount > 0)
                 }
@@ -103,13 +109,15 @@ struct AppSearchView: View {
                     }
                 }
             }
+            .glassCanvas()
+            .scrollDismissesKeyboard(.immediately)
             .navigationTitle("Search")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if !embedded { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showRegion = true } label: {
-                        Label(appData.catalogCountry.uppercased(), systemImage: "globe")
+                        Label(appData.catalogCountry.uppercased(), systemImage: "globe").labelStyle(.titleAndIcon)
                     }
                     .accessibilityLabel("Catalog region: \(regionName(appData.catalogCountry))")
                 }
@@ -156,7 +164,7 @@ struct AppSearchView: View {
 }
 
 private func regionName(_ code: String) -> String {
-    Locale.current.localizedString(forRegionCode: code.uppercased()) ?? code.uppercased()
+    Locale(identifier: LanguagePreference.selected.rawValue).localizedString(forRegionCode: code.uppercased()) ?? code.uppercased()
 }
 
 private struct CatalogRegionView: View {
@@ -171,7 +179,7 @@ private struct CatalogRegionView: View {
         NavigationStack {
             List {
                 Section {
-                    row("", name: "Use account region (\(appData.accountCountry.uppercased()))")
+                    row("", name: "Use account region".localized + " (\(appData.accountCountry.uppercased()))")
                 } footer: {
                     Text("Search and resolve versions in this catalog. You can try downloading with your current account; Apple decides license availability. This does not change your Apple account region.")
                 }
@@ -179,6 +187,7 @@ private struct CatalogRegionView: View {
                     ForEach(countries, id: \.self) { country in row(country, name: regionName(country)) }
                 }
             }
+            .glassCanvas()
             .searchable(text: $query, prompt: "Country or region")
             .navigationTitle("Catalog region").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }

@@ -11,13 +11,9 @@ struct FavouritesView: View {
             List {
                 Section(header: HeaderLabel(text: "Favourites".localized, icon: "star.fill")) {
                     if appData.favourites.isEmpty {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("No Favourites Yet".localized)
-                                .font(.headline)
-                            Text("No Favourites Description".localized)
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                        }
+                        LibraryPlaceholder(icon: "star.fill", title: "No Favourites Yet".localized,
+                                           detail: "No Favourites Description".localized)
+                            .listRowBackground(Color.clear)
                     } else {
                         ForEach(appData.favourites) { favourite in
                             Button {
@@ -25,7 +21,7 @@ struct FavouritesView: View {
                                 if embedded { appData.openAppSelection(favourite.appLink, country: favourite.catalogCountry ?? appData.accountCountry) }
                                 else { appData.appLink = favourite.appLink; dismiss() }
                             } label: { FavouriteAppCell(favourite: favourite) }
-                            .buttonStyle(.plain)
+                            .buttonStyle(GlassRowStyle())
                         }
                         .onDelete { indexSet in
                             for index in indexSet {
@@ -36,6 +32,8 @@ struct FavouritesView: View {
                     }
                 }
             }
+            .glassCanvas()
+            .navigationBarTitleDisplayMode(.inline)
             .navigationTitle("Favourites".localized)
             .toolbar {
                 if !embedded { ToolbarItem(placement: .topBarTrailing) {
@@ -53,26 +51,17 @@ struct FavouritesView: View {
 struct FavouriteAppCell: View {
     let favourite: FavouriteApp
     
-    private static let dateFormatter: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.dateStyle = .medium
-        formatter.timeStyle = .short
-        return formatter
-    }()
-    
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top) {
-                Image(systemName: "star.fill")
-                    .frame(width: 22, height: 22, alignment: .center)
-                    .foregroundStyle(.mint)
+                SymbolTile(name: "star.fill")
                 VStack(alignment: .leading, spacing: 4) {
                     Text(favourite.appName)
                         .font(.headline)
                     Text(favourite.bundleId)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                    Text(Self.dateFormatter.string(from: favourite.dateAdded))
+                    Text(favourite.dateAdded, format: .dateTime.day().month(.abbreviated).year().hour().minute())
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }

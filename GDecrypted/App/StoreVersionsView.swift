@@ -73,9 +73,10 @@ struct StoreVersionsView: View {
                             Spacer()
                             Button { toggleFavourite(app) } label: {
                                 Image(systemName: appData.favourites.contains { $0.bundleId == app.bundleID } ? "star.fill" : "star")
+                                    .frame(width: 44, height: 44)
                             }
                             .buttonStyle(.borderless)
-                            .accessibilityLabel(appData.favourites.contains { $0.bundleId == app.bundleID } ? "Remove from favourites" : "Add to favourites")
+                            .accessibilityLabel((appData.favourites.contains { $0.bundleId == app.bundleID } ? "Remove from favourites" : "Add to favourites").localized)
                         }
                     }
                 }
@@ -83,13 +84,13 @@ struct StoreVersionsView: View {
                     Section {
                         HStack(spacing: 12) {
                             ProgressView()
-                            Text(appData.applicationStatus == "Obtaining free app…" ? "Obtaining free app…" : "Finding available versions…")
+                            Text((appData.applicationStatus == "Obtaining free app…" ? "Obtaining free app…" : "Finding available versions…").localized)
                                 .font(.subheadline).foregroundStyle(.secondary)
                         }
                     }
                 } else if !error.isEmpty {
                     Section {
-                        Label(error, systemImage: "exclamationmark.circle")
+                        Label(error.localized, systemImage: "exclamationmark.circle")
                             .font(.subheadline).foregroundStyle(.secondary).textSelection(.enabled)
                         Button("Try again") { loadAttempt += 1 }
                     }
@@ -102,7 +103,9 @@ struct StoreVersionsView: View {
                                         Text(labels.info[id]?.version ?? (id == latest ? "Latest version" : "Older version").localized)
                                             .foregroundStyle(.primary)
                                         if id == latest {
-                                            Text("Latest").font(.caption).foregroundStyle(.secondary)
+                                            Text("Latest").font(.caption.weight(.medium)).foregroundStyle(.tint)
+                                                .padding(.horizontal, 8).padding(.vertical, 3)
+                                                .background(Color.accentColor.opacity(0.10), in: Capsule())
 
                                         }
                                     }
@@ -114,7 +117,7 @@ struct StoreVersionsView: View {
                                 .frame(minHeight: 44)
                                 .contentShape(Rectangle())
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(GlassRowStyle())
                             .onAppear { if let tool = appData.ipaTool { labels.request(id, app: app, tool: tool) } }
                             .onDisappear { if selected?.id != id { labels.hide(id) } }
                         }
@@ -124,6 +127,7 @@ struct StoreVersionsView: View {
 
                 }
             }
+            .glassCanvas()
             .navigationTitle("Choose version")
             .navigationBarTitleDisplayMode(.inline)
             .listStyle(.insetGrouped)
@@ -132,11 +136,11 @@ struct StoreVersionsView: View {
                 NavigationStack {
                     Form {
                         Section {
-                            Text(app?.name ?? "App").font(.headline)
+                            Text(app?.name ?? "App".localized).font(.headline)
                             if let info = labels.info[choice.id] {
                                 Text("Version: \(info.version)")
                                 if let build = info.build { Text("Build: \(build)") }
-                            } else if let failure = labels.failures[choice.id] { Text(failure).font(.caption) }
+                            } else if let failure = labels.failures[choice.id] { Text(failure.localized).font(.caption) }
                             else { HStack(spacing: 12) { ProgressView(); Text("Checking version…").foregroundStyle(.secondary) } }
 
                         }
@@ -153,11 +157,14 @@ struct StoreVersionsView: View {
                         }
 
                     }
+                    .glassCanvas()
                     .navigationTitle("Download")
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { selected = nil } } }
                 }
                 .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
+                .presentationCornerRadius(32)
             }
             .onDisappear { if selected == nil { labels.stop() } }
             .task(id: loadAttempt) {

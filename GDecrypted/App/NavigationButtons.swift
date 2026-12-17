@@ -10,15 +10,18 @@ struct NavigationButtons: View {
             Haptic.shared.play(.soft)
             appData.startAppleLogin()
         }) {
-            if appData.isAuthenticating {
-                ButtonLabel(text: "Signing in…", icon: "hourglass")
-            } else if appData.hasSent2FACode {
-                ButtonLabel(text: appData.signInForm.isRetryingVerification ? "Retry verification" : "Verify code", icon: "checkmark.shield")
-            } else {
-                ButtonLabel(text: "Sign in", icon: "key")
+            Group {
+                if appData.isAuthenticating {
+                    Label("Signing in…", systemImage: "hourglass")
+                } else if appData.hasSent2FACode {
+                    Label((appData.signInForm.isRetryingVerification ? "Retry verification" : "Verify code").localized, systemImage: "checkmark.shield.fill")
+                } else {
+                    Label("Sign in", systemImage: "key.fill")
+                }
             }
+            .font(.headline).frame(maxWidth: .infinity, minHeight: 34)
         }
-        .buttonStyle(FancyButtonStyle())
+        .glassControl(prominent: true)
         .disabled(!appData.canSubmitAppleLogin || appData.isAuthenticating)
     }
 }

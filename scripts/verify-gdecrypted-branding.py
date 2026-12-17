@@ -17,7 +17,7 @@ for name in filter(None, paths):
     except UnicodeError:
         assert old.encode() not in data.lower(), f'Obsolete product metadata: {name}'
         continue
-    if name == 'README.md': text = text.split('## Origins and credits')[0]
+    if name == 'README.md': text = text.split('## Origins and credits')[0].split('## Licenses & Third-Party Credits')[0]
     if name == 'index.html':
         start = text.index('<section id="credits">')
         end = text.index('<!-- COMMUNITY -->',start)

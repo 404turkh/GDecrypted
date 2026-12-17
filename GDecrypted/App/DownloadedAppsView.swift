@@ -21,9 +21,9 @@ struct DownloadedAppsView: View {
                             HStack(alignment: .top, spacing: 12) {
                                 Image(systemName: "arrow.down.app").font(.title2).foregroundStyle(.tint)
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text(appData.activeDownloadName.isEmpty ? "Downloading app" : appData.activeDownloadName)
+                                    Text(appData.activeDownloadName.isEmpty ? "Downloading app".localized : appData.activeDownloadName)
                                         .font(.headline)
-                                    Text(appData.downloadPhaseLabel).font(.subheadline).foregroundStyle(.secondary)
+                                    Text(appData.downloadPhaseLabel.localized).font(.subheadline).foregroundStyle(.secondary)
                                 }
                                 Spacer(minLength: 0)
                                 Button { appData.storeTask?.cancel() } label: {
@@ -35,7 +35,7 @@ struct DownloadedAppsView: View {
                             if appData.showsDowngradeProgress {
                                 ProgressView(value: appData.downgradeProgress)
                                 HStack {
-                                    Text(appData.downloadProgressText)
+                                    Text(appData.downloadProgressText.localized)
                                     Spacer()
                                     Text("\(Int(appData.downgradeProgress * 100))%")
                                         .monospacedDigit()
@@ -65,12 +65,12 @@ struct DownloadedAppsView: View {
                 }
                 Section("Encrypted") {
                     let records = appData.completedDownloads.filter { !$0.isDecrypted }
-                    if records.isEmpty { Text("No encrypted apps").foregroundStyle(.secondary) }
+                    if records.isEmpty { Label("No encrypted apps", systemImage: "lock.fill").foregroundStyle(.secondary).padding(.vertical, 8) }
                     ForEach(records) { record in downloadRow(record) }
                 }
                 Section("Decrypted") {
                     let records = appData.completedDownloads.filter { $0.isDecrypted }
-                    if records.isEmpty { Text("No decrypted apps").foregroundStyle(.secondary) }
+                    if records.isEmpty { Label("No decrypted apps", systemImage: "lock.open.fill").foregroundStyle(.secondary).padding(.vertical, 8) }
                     ForEach(records) { record in downloadRow(record) }
                 }
                 if !appData.completedDownloads.isEmpty || appData.downloadedIPAURL != nil {
@@ -80,6 +80,7 @@ struct DownloadedAppsView: View {
                     }
                 }
             }
+            .glassCanvas()
             .navigationTitle("Downloads")
             .navigationBarTitleDisplayMode(.inline)
             .listStyle(.insetGrouped)
@@ -102,7 +103,7 @@ struct DownloadedAppsView: View {
                         }
                         catch {
                             appData.restoreDownloadedIPA()
-                            deletionError = "Could not delete the download (code \((error as NSError).code))."
+                            deletionError = String(format: "Could not delete the download (code %lld).".localized, Int64((error as NSError).code))
                         }
                         deletion = nil
                     }
@@ -118,7 +119,7 @@ struct DownloadedAppsView: View {
                             try appData.deleteAllDownloads()
                         }
                     } catch {
-                        deletionError = "Could not delete all downloads (code \((error as NSError).code))."
+                        deletionError = String(format: "Could not delete all downloads (code %lld).".localized, Int64((error as NSError).code))
                     }
                 }
                 Button("Cancel", role: .cancel) { }
@@ -136,8 +137,8 @@ struct DownloadedAppsView: View {
         VStack(alignment:.leading,spacing:12) {
             HStack(spacing:12) {
                 Image(systemName:record.isDecrypted ? "lock.open.fill" : "app.fill")
-                    .font(.title3).foregroundStyle(.tint)
-                    .frame(width:42,height:42).background(Color.accentColor.opacity(0.1),in:RoundedRectangle(cornerRadius:10))
+                    .font(.title3).foregroundStyle(.white)
+                    .frame(width:44,height:44).background(Color.indigo.gradient,in:RoundedRectangle(cornerRadius:13, style:.continuous))
                 VStack(alignment:.leading,spacing:3) {
                     Text(record.appName).font(.headline)
                     Text(record.version).font(.subheadline).foregroundStyle(.secondary)
@@ -153,7 +154,7 @@ struct DownloadedAppsView: View {
                         Button("Decrypt and install") { device.decrypt(record,install:true) }
                     }
                     Button("Delete",role:.destructive) { requestDeletion(record) }
-                } label: { Image(systemName:"ellipsis").frame(width:44,height:44) }
+                } label: { Image(systemName:"ellipsis.circle.fill").symbolRenderingMode(.hierarchical).font(.title2).frame(width:44,height:44) }
                     .accessibilityLabel("Options for \(record.appName)")
             }
             HStack(spacing:12) {
@@ -164,7 +165,7 @@ struct DownloadedAppsView: View {
                 if let url = record.exportableFileURL {
                     ShareLink(item:url) { Label("Export",systemImage:"square.and.arrow.up").frame(maxWidth:.infinity) }
                 }
-            }.buttonStyle(.bordered).controlSize(.regular)
+            }.glassControl().controlSize(.large)
         }
         .padding(.vertical,8)
         .swipeActions(allowsFullSwipe:false) {

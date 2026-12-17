@@ -8,6 +8,7 @@ struct SigningSettingsView: View {
         Form {
             SigningIdentitySection()
         }
+        .glassCanvas()
         .navigationTitle("Signing identity")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { device.setupVisible = true }
@@ -162,6 +163,7 @@ struct SigningReviewView: View {
                 }
             }
             .disabled(device.busy)
+            .glassCanvas()
             .navigationTitle("Sign app")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -206,6 +208,7 @@ struct SigningDetailsView: View {
                 }
             }
         }
+        .glassCanvas()
         .navigationTitle("Signing details")
     }
 }

@@ -1,54 +1,35 @@
 import SwiftUI
-import PartyUI
 
 public struct AppInfoCell: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    private var version: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
+    }
+
     public init() {}
+
     public var body: some View {
-        HStack(spacing: 14) {
-            LocalAppIconCell()
-            VStack(alignment: .leading) {
-                Text(AppInfo.appName)
-                    .font(.system(.title3, weight: .semibold))
-                Text("Version \(AppInfo.appVersion) (\(AppInfo.appBuild))")
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14))
+            : AnyLayout(HStackLayout(spacing: 18))
+        layout {
+            Image("BrandMark")
+                .resizable().scaledToFit()
+                .frame(width: 84, height: 84)
+                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .shadow(color: .purple.opacity(0.22), radius: 12, y: 5)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 7) {
+                Text(verbatim: "GDecrypted")
+                    .font(.system(.title2, design: .rounded, weight: .bold))
+                    .minimumScaleFactor(0.78)
+                Text("Version \(version)")
+                    .font(.subheadline.weight(.medium)).monospacedDigit()
+                    .foregroundStyle(.secondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
-}
-
-struct LocalAppIconCell: View {
-    var image: Image
-    init(image: Image = Image(uiImage: AppInfo.appIcon ?? UIImage())) {
-        self.image = image
-    }
-    var body: some View {
-        if #available(iOS 19.0, *) {
-            image
-                .resizable()
-                .scaledToFit()
-                .frame(width: 64, height: 64)
-                .background(LocalPlaceholderAppIconCell())
-                .clipShape(.rect(cornerRadius: 18))
-        } else {
-            image
-                .resizable()
-                .scaledToFit()
-                .frame(width: 64, height: 64)
-                .background(LocalPlaceholderAppIconCell())
-                .clipShape(.rect(cornerRadius: 14))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 14)
-                        .stroke(Color.secondary.opacity(0.2), lineWidth: 1.5)
-                }
-        }
-    }
-}
-
-struct LocalPlaceholderAppIconCell: View {
-    var body: some View {
-        Image(systemName: "questionmark.square")
-            .foregroundStyle(.secondary)
-            .frame(width: 64, height: 64)
-            .background(Color(.systemGray5))
+        .padding(.vertical, 12)
+        .accessibilityElement(children: .combine)
     }
 }

@@ -102,7 +102,7 @@ struct OTAInstallationView: View {
                             Text(record.appName).font(.headline)
                             Text(record.version).foregroundStyle(.secondary)
                         }
-                        if !installer.status.isEmpty { Text(installer.status) }
+                        if !installer.status.isEmpty { Text(installer.status.localized) }
                         Button("Install") {
                             requestInstallation()
                         }
@@ -110,6 +110,7 @@ struct OTAInstallationView: View {
                     }
                 }
             }
+            .glassCanvas()
             .navigationTitle("Install app")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -117,7 +118,7 @@ struct OTAInstallationView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     if let url = source ?? record.exportableFileURL, IPAExportPrivacy.isSafeToShare(url) {
                         ShareLink(item:url) { Image(systemName:"square.and.arrow.up") }
-                            .accessibilityLabel(source == nil ? "Export IPA" : "Export signed IPA")
+                            .accessibilityLabel((source == nil ? "Export IPA" : "Export signed IPA").localized)
                     }
                 }
             }
@@ -127,7 +128,7 @@ struct OTAInstallationView: View {
     }
     private func requestInstallation() {
         do { try installer.start(record,source:source); started = true }
-        catch { installer.status = "Could not start local installation server (code \((error as NSError).code))." }
+        catch { installer.status = String(format: "Could not start local installation server (code %lld).".localized, Int64((error as NSError).code)) }
     }
 }
 private struct InstallationSafari: UIViewControllerRepresentable {

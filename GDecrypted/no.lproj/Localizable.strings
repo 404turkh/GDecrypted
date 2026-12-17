@@ -9,14 +9,10 @@
 "Clean Documents" = "Rens dokumenter";
 "Export History" = "Eksporter historikk";
 "Import History" = "Importer historikk";
-"Credits" = "Krediteringer";
 "Language" = "Språk";
 "Discord" = "Discord";
 "GitHub" = "GitHub";
 "Website" = "Nettsted";
-"Original creator of MuffinStore Jailed." = "Opprinnelig skaper av MuffinStore Jailed.";
-"Original creator of PancakeStore." = "Opprinnelig skaper av PancakeStore.";
-"UI changes and feature improvements." = "UI-endringer og funksjonsforbedringer.";
 
 /* Content View */
 "Logs" = "Logger";
@@ -39,7 +35,6 @@
 "Ready to Downgrade!" = "Klar til å nedgradere!";
 "History" = "Historikk";
 "Not logged in!" = "Ikke logget inn!";
-"Originally created by [mineek](https://github.com/mineek) with QoL improvements and backend fixes made by [jailbreak.party](https://github.com/jailbreakdotparty) with further upgrades by [nxtcoreee3](https://github.com/nxtcoreee3)." = "Opprinnelig laget av [mineek](https://github.com/mineek) med forbedringer og rettelser av [jailbreak.party](https://github.com/jailbreakdotparty) og videre oppgraderinger av [nxtcoreee3](https://github.com/nxtcoreee3).";
 "To downgrade an app, it must have been purchased on your account at some point in the past (when the app has a cloud icon next to it). It must also not be installed on your device currently, but you can offload it." = "For å nedgradere en app må den ha vært kjøpt på kontoen din tidligere. Den må heller ikke være installert på enheten din for øyeblikket, men du kan fjerne den (offload).";
 
 /* Search View */

@@ -16,7 +16,6 @@
 "Clean Documents" = "Nettoyer les documents";
 "Copy Output" = "Copier la sortie";
 "Copy Value" = "Copier la valeur";
-"Credits" = "Crédits";
 "Data" = "Données";
 "Discord" = "Discord";
 "Done" = "Terminé";
@@ -59,9 +58,6 @@
 "Not logged in!" = "Pas connecté!";
 "OK" = "OK";
 "Open App" = "Ouvrir l'application";
-"Original creator of MuffinStore Jailed." = "Créateur originel de MuffinStore Jailed.";
-"Original creator of PancakeStore." = "Créateur originel de PancakeStore.";
-"Originally created by mineek with QoL improvements and backend fixes made by jailbreak.party with further upgrades by nxtcoreee3." = "Crée originellement par mineek avec QoL améliorations et corrections de backend faites par jailbreak.party avec des améliorations de nxtcoreee3. ";
 "Packing installable IPA" = "Empaquetage d'un fichier IPA installable";
 "Password" = "Mot de passe";
 "Preparing install manifest" = "Préparation du manifeste d'installation";
@@ -82,7 +78,6 @@
 "Target App Version" = "Version de l’application choisie";
 "To downgrade an app, it must have been purchased on your account at some point in the past (when the app has a cloud icon next to it). It must also not be installed on your device currently, but you can offload it." = "Pour rétrograder une application, celle-ci doit avoir été achetée sur votre compte avant (elle doit afficher une icône de nuage à côté de son nom). Elle ne doit pas non plus être actuellement installée sur votre appareil, bien que vous puissiez la décharger.";
 "Type to search apps" = "Taper pour chercher les applications";
-"UI changes and feature improvements." = "Changement de l’interface utilisateur et amélioration des fonctionnalités";
 "Verification Code" = "Code de vérification";
 "Version ID" = "Identifiant de la version";
 "Website" = "Site web";

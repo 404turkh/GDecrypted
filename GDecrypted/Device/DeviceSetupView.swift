@@ -8,6 +8,7 @@ struct DeviceSetupView: View {
             }
             SigningIdentitySection()
         }
+        .glassCanvas()
         .navigationTitle("Decrypter")
         .navigationBarTitleDisplayMode(.inline)
     }

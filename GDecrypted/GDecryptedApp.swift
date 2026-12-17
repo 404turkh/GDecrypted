@@ -20,6 +20,7 @@ struct GDecryptedApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .tint(Color.accentColor)
                 .overlay(alignment: .bottomTrailing) {
                     if sap.isPresented, let webView = sap.webView {
                         GDecryptedSAPWebView(webView: webView)

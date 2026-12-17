@@ -21,6 +21,7 @@ struct DownloadReadyView: View {
                     }
                 }
             }
+            .glassCanvas()
             .navigationTitle("Download complete")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } } }

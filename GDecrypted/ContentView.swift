@@ -12,13 +12,16 @@ struct ContentView: View {
             AppSearchView(embedded: true)
                 .tabItem { Label("Search", systemImage: "magnifyingglass") }.tag(AppTab.search)
             DownloadedAppsView(embedded: true)
-                .tabItem { Label("Downloads", systemImage: "square.and.arrow.down") }.tag(AppTab.downloads)
+                .tabItem { Label("Downloads", systemImage: "arrow.down.circle.fill") }.tag(AppTab.downloads)
             FavouritesView(embedded: true)
-                .tabItem { Label("Favourites".localized, systemImage: "star") }.tag(AppTab.favourites)
+                .tabItem { Label("Favourites", systemImage: "star.fill") }.tag(AppTab.favourites)
             account
-                .tabItem { Label("Account", systemImage: "person.crop.circle") }.tag(AppTab.account)
+                .tabItem { Label("Account", systemImage: "person.crop.circle.fill") }.tag(AppTab.account)
             SettingsView(embedded: true)
-                .tabItem { Label("Settings".localized, systemImage: "gearshape") }.tag(AppTab.settings)
+                .tabItem { Label("Settings", systemImage: "gearshape.fill") }.tag(AppTab.settings)
+        }
+        .onChange(of: appData.selectedTab) { _ in
+            UISelectionFeedbackGenerator().selectionChanged()
         }
         .alert("Could not finish", isPresented:Binding(get:{ !device.setupVisible && !device.installationSetupNeeded && device.signingReview == nil && !device.errorMessage.isEmpty },set:{ if !$0 { device.errorMessage = "" } })) {
             Button("OK") { device.errorMessage = "" }
@@ -61,6 +64,7 @@ struct ContentView: View {
                     Section { NavigationButtons() }
                 }
             }
+            .glassCanvas()
             .navigationTitle("Apple account")
             .navigationBarTitleDisplayMode(.inline)
             .alert("Sign out of Apple account?", isPresented: $confirmLogout) {
@@ -108,16 +112,17 @@ struct ContentView: View {
                             appData.showPassword.toggle()
                         }) {
                             Image(systemName: appData.showPassword ? "eye" : "eye.slash")
-                                .frame(width: 22, height: 22, alignment: .center)
+                                .frame(width: 44, height: 44, alignment: .center)
                         }
-                        .buttonStyle(TranslucentButtonStyle(useFullWidth: false))
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel((appData.showPassword ? "Hide password" : "Show password").localized)
                     }
                 }
                 if appData.isAuthenticating {
                     HStack(spacing: 12) {
                         ProgressView()
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(appData.applicationStatus).font(.subheadline)
+                            Text(appData.applicationStatus.localized).font(.subheadline)
                         }
                         Spacer(minLength: 0)
                         Button("Cancel") { appData.cancelAppleLogin() }
@@ -126,7 +131,7 @@ struct ContentView: View {
                     .accessibilityElement(children: .contain)
                 }
                 if !appData.authenticationError.isEmpty {
-                    Text(appData.authenticationError).font(.subheadline).foregroundStyle(.red).textSelection(.enabled)
+                    Text(appData.authenticationError.localized).font(.subheadline).foregroundStyle(.red).textSelection(.enabled)
                 }
             }
             if appData.hasSent2FACode {
@@ -138,16 +143,16 @@ struct ContentView: View {
                         .disabled(appData.isAuthenticating)
                     VStack(spacing: 10) {
                         Button { appData.requestNewVerificationCode() } label: {
-                            Label(appData.isCodeResendCoolingDown ? "Wait before requesting another code" : "Request new code", systemImage: "arrow.clockwise")
+                            Label((appData.isCodeResendCoolingDown ? "Wait before requesting another code" : "Request new code").localized, systemImage: "arrow.clockwise")
                                 .frame(maxWidth: .infinity, minHeight: 28)
                         }
-                        .buttonStyle(.borderedProminent)
+                        .glassControl(prominent: true)
                         .disabled(appData.isAuthenticating || appData.isCodeResendCoolingDown || !appData.signInForm.canRequestNewCode)
                         Button { appData.changeAppleAccount() } label: {
                             Label("Change Apple ID", systemImage: "person.crop.circle")
                                 .frame(maxWidth: .infinity, minHeight: 28)
                         }
-                        .buttonStyle(.bordered)
+                        .glassControl()
                         .disabled(appData.isAuthenticating)
                     }
                 } header: {
