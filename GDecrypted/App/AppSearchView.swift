@@ -67,7 +67,7 @@ struct AppSearchView: View {
                                 .buttonStyle(.borderless).accessibilityLabel("Clear search")
                         }
                     }
-                    .frame(minHeight: 48)
+                    .frame(minHeight: 44)
                     .padding(.horizontal, 16)
                     .searchSurface()
                     .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
@@ -148,7 +148,7 @@ struct AppSearchView: View {
             }
             .glassCanvas()
             .scrollDismissesKeyboard(.immediately)
-            .navigationTitle((dashboard && query.isEmpty ? "Home" : "Search").localized)
+            .navigationTitle((dashboard && query.isEmpty ? "Home" : "App Store").localized)
             .navigationBarTitleDisplayMode(embedded ? .large : .inline)
             .toolbar {
                 if !embedded { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }

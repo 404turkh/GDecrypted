@@ -110,7 +110,7 @@
 "Save signing" = "İmza bilgilerini kaydet";
 "Encrypted" = "Şifreli";
 "Decrypted" = "Şifresi çözülmüş";
-"No encrypted apps" = "Şifreli uygulama yok";
+"No encrypted apps" = "Henüz normal IPA yok";
 "No decrypted apps" = "Şifresi çözülmüş uygulama yok";
 "Downloads" = "İndirilenler";
 "Install" = "Yükle";
@@ -266,7 +266,7 @@
 "Size" = "Boyut";
 "Details" = "Ayrıntılar";
 "Version" = "Sürüm";
-"Library" = "Kütüphane";
+"Library" = "Kitaplık";
 "Name, version or bundle ID" = "Ad, sürüm veya paket kimliği";
 "No downloads" = "Henüz indirme yok";
 "Try another search." = "Başka bir arama deneyin.";
@@ -275,3 +275,12 @@
 "Decrypted IPA" = "Şifresi Çözülmüş IPA";
 "Delete this list" = "Bu listedekileri sil";
 "Delete this list?" = "Bu listedeki IPA dosyaları silinsin mi?";
+"App Store" = "App Store";
+"Library actions" = "Kitaplık işlemleri";
+"Preferences" = "Tercihler";
+"Tools" = "Araçlar";
+"Appearance" = "Görünüş";
+"System" = "Sistem";
+"Light" = "Açık";
+"Dark" = "Koyu";
+"Search library" = "Arayın";

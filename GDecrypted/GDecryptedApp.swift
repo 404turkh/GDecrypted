@@ -15,12 +15,14 @@ struct GDecryptedApp: App {
     @StateObject private var localizationManager = LocalizationManager.shared
     @StateObject private var sap = GDecryptedSAPSigner.shared
     
+    @AppStorage("displayMode") private var displayMode = "system"
     @AppStorage("autoCleanApp") var autoCleanApp: Bool = true
     
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .tint(Color.accentColor)
+                .preferredColorScheme(displayMode == "dark" ? .dark : (displayMode == "light" ? .light : nil))
                 .overlay(alignment: .bottomTrailing) {
                     if sap.isPresented, let webView = sap.webView {
                         GDecryptedSAPWebView(webView: webView)

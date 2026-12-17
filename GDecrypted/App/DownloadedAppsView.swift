@@ -84,39 +84,38 @@ struct DownloadedAppsView: View {
                         if let progress = device.progress { ProgressView(value:progress) }
                     }
                 }
-                Section {
-                    HStack(spacing: 4) {
-                        shelfButton(.normal, "Normal IPA", "GDLock")
-                        shelfButton(.decrypted, "Decrypted IPA", "GDOpen")
+                VStack(spacing: 20) {
+                    Picker("Library", selection: $shelf) {
+                        Text("Normal IPA").tag(Shelf.normal)
+                        Text("Decrypted IPA").tag(Shelf.decrypted)
                     }
-                    .padding(4)
-                    .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 16))
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
-                }
-                Section {
-                    if records.isEmpty {
-                        emptyShelf
-                    } else {
-                        ForEach(records) { record in downloadRow(record) }
-                    }
-                } header: {
+                    .pickerStyle(.segmented)
                     HStack {
                         Text((shelf == .decrypted ? "Decrypted IPA" : "Normal IPA").localized)
+                            .font(.title3.bold())
                         Spacer()
-                        Text(verbatim: String(records.count)).monospacedDigit()
-                    }.textCase(nil).font(.subheadline.weight(.semibold))
-                }
-                if query.isEmpty && !records.isEmpty {
-                    Section {
-                        Button("Delete this list", role: .destructive) { batch = records; confirmDeleteAll = true }
-                            .disabled(appData.isDowngrading || device.busy)
+                        Text(verbatim: String(records.count))
+                            .font(.caption.weight(.medium)).monospacedDigit()
+                            .foregroundStyle(.secondary)
+                            .padding(.horizontal, 9).padding(.vertical, 4)
+                            .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
                     }
                 }
+                .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 6, trailing: 16))
+                .listRowSeparator(.hidden)
+                .listRowBackground(Color.clear)
+                if records.isEmpty {
+                    emptyShelf.listRowBackground(Color.clear).listRowSeparator(.hidden)
+                } else {
+                    LazyVGrid(columns: columns, alignment: .leading, spacing: 16) {
+                        ForEach(records) { record in downloadRow(record) }
+                    }
+                    .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 18, trailing: 16))
+                    .listRowBackground(Color.clear).listRowSeparator(.hidden)
+                }
             }
-            .glassCanvas()
             .navigationTitle("Library")
-            .searchable(text: $query, prompt: "Name, version or bundle ID")
+            .searchable(text: $query, prompt: "Search library")
             .onChange(of: device.busy) { busy in
                 if !busy { appData.restoreDownloadedIPA() }
             }
@@ -126,9 +125,26 @@ struct DownloadedAppsView: View {
             .onChange(of: appData.isDowngrading) { running in
                 if running { shelf = .normal; query = "" }
             }
-            .navigationBarTitleDisplayMode(embedded ? .large : .inline)
-            .listStyle(.insetGrouped)
+            .navigationBarTitleDisplayMode(.inline)
+            .listStyle(.plain)
+            .background(Color(uiColor: .systemBackground))
             .toolbar {
+                if embedded {
+                    ToolbarItem(placement: .primaryAction) {
+                        Button { appData.selectedTab = .search } label: {
+                            Image(systemName: "plus")
+                        }.accessibilityLabel("Search App Store")
+                    }
+                }
+                if !records.isEmpty && query.isEmpty {
+                    ToolbarItem(placement: .automatic) {
+                        Menu {
+                            Button("Delete this list", role: .destructive) { batch = records; confirmDeleteAll = true }
+                                .disabled(appData.isDowngrading || device.busy)
+                        } label: { Image("GDMore") }
+                        .accessibilityLabel("Library actions")
+                    }
+                }
                 if !embedded { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
             }
 
@@ -180,22 +196,9 @@ struct DownloadedAppsView: View {
             .onAppear { appData.restoreDownloadedIPA() }
         }
     }
-    private func shelfButton(_ value: Shelf, _ title: LocalizedStringKey, _ image: String) -> some View {
-        let active = shelf == value
-        return Button { shelf = value } label: {
-            HStack(spacing: 6) {
-                Image(image).resizable().scaledToFit().frame(width: 20, height: 20)
-                    .foregroundStyle(active ? Color.accentColor : Color.secondary).accessibilityHidden(true)
-                Text(title).font(.subheadline.weight(.semibold)).multilineTextAlignment(.center)
-            }
-            .padding(.horizontal, 4).padding(.vertical, 5)
-            .frame(maxWidth: .infinity, minHeight: 44)
-            .background(active ? Color(uiColor: .secondarySystemGroupedBackground) : Color.clear,
-                        in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(active ? .isSelected : [])
+    private var columns: [GridItem] {
+        let count = widthClass == .regular && !typeSize.isAccessibilitySize ? 2 : 1
+        return Array(repeating: GridItem(.flexible(), spacing: 20, alignment: .leading), count: count)
     }
 
     private var emptyShelf: some View {
@@ -208,51 +211,38 @@ struct DownloadedAppsView: View {
     }
 
     private func downloadRow(_ record: DownloadRecord) -> some View {
-        let stacked = widthClass == .compact || typeSize.isAccessibilitySize
-        let layout = stacked
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
-            : AnyLayout(HStackLayout(spacing: 12))
-        return layout {
-            HStack(spacing: 12) {
+        Menu {
+            Button("Install") { device.install(record) }.disabled(device.busy)
+            if let url = record.exportableFileURL {
+                ShareLink(item: url) { Label("Export", image: "GDShare") }
+            }
+            if record.isDecrypted {
+                Button("Signing options") { device.install(record,review:true) }
+                if record.lastSigning != nil { Button("Signing details") { signingDetails = record } }
+            }
+            if !record.isDecrypted {
+                Button("Decrypt") { device.decrypt(record) }
+                Button("Decrypt and install") { device.decrypt(record,install:true) }
+            }
+            Button("Delete",role:.destructive) { requestDeletion(record) }
+        } label: {
+            HStack(spacing: 10) {
                 LibraryArtwork(record: record)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(record.appName).font(.headline).lineLimit(2)
-                    Text(record.bundleID).font(.subheadline).lineLimit(1).foregroundStyle(.secondary)
-                    HStack(spacing: 6) {
-                        Text(record.version).monospacedDigit()
-                        Label((record.isDecrypted ? "Decrypted" : "Encrypted").localized,
-                              image: record.isDecrypted ? "GDOpen" : "GDLock")
-                    }.font(.caption).foregroundStyle(.secondary)
+                    Text(record.appName).font(.headline).foregroundStyle(.primary)
+                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                    Text(verbatim: record.version + " · " + record.bundleID)
+                        .font(.subheadline).foregroundStyle(.secondary)
+                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
                 }
                 Spacer(minLength: 0)
-            }
-            HStack(spacing: 8) {
-                if stacked { Spacer(minLength: 0) }
-                Button("Install") { device.install(record) }
-                    .glassControl(prominent: true)
-                    .disabled(device.busy)
-                Menu {
-                    if let url = record.exportableFileURL {
-                        ShareLink(item: url) { Label("Export", image: "GDShare") }
-                    }
-                    if record.isDecrypted {
-                        Button("Signing options") { device.install(record,review:true) }
-                        if record.lastSigning != nil { Button("Signing details") { signingDetails = record } }
-                    }
-                    if !record.isDecrypted {
-                        Button("Decrypt") { device.decrypt(record) }
-                        Button("Decrypt and install") { device.decrypt(record,install:true) }
-                    }
-                    Button("Delete",role:.destructive) { requestDeletion(record) }
-                } label: { Image("GDMore").font(.title2).frame(width:44,height:44) }
-                    .accessibilityLabel("Options for \(record.appName)")
-            }
+                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.secondary)
+            }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
         }
-        .padding(.vertical, 6)
-        .swipeActions(allowsFullSwipe:false) {
-            Button { requestDeletion(record) } label: { Label("Delete",image: "GDTrash") }.tint(.red)
-        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Options for \(record.appName)")
     }
+
     private func requestDeletion(_ record: DownloadRecord) {
         deletion = record; confirmDeletion = true
     }

@@ -8,12 +8,18 @@ struct HomeSections: View {
 
     var body: some View {
         Section {
-            HStack(spacing: 12) {
-                shortcut("Library", "GDLibrary", data.completedDownloads.count, .downloads)
-                shortcut("Favourites", "GDStar", data.favourites.count, .favourites)
-            }
-            .listRowInsets(EdgeInsets())
-            .listRowBackground(Color.clear)
+            shortcut("Library", "GDLibrary", data.completedDownloads.count, .downloads)
+            shortcut("Favourites", "GDStar", data.favourites.count, .favourites)
+            Button { data.selectedTab = .account } label: {
+                HStack(spacing: 12) {
+                    SymbolTile(name: "GDAccount")
+                    Text("Account")
+                    Spacer()
+                    Text((data.isAuthenticated ? "Signed in" : "Sign in").localized)
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary)
+                }
+            }.buttonStyle(GlassRowStyle())
         }
         if data.isDowngrading {
             Section {
@@ -96,17 +102,15 @@ struct HomeSections: View {
 
     private func shortcut(_ title: LocalizedStringKey, _ icon: String, _ count: Int, _ tab: AppTab) -> some View {
         Button { data.selectedTab = tab } label: {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    Image(icon).foregroundStyle(Color.accentColor)
-                    Spacer()
-                    Text(verbatim: String(count)).monospacedDigit()
-                }.font(.title2.weight(.semibold))
-                Text(title).font(.subheadline.weight(.medium))
+            HStack(spacing: 12) {
+                SymbolTile(name: icon)
+                Text(title)
+                Spacer()
+                Text(verbatim: String(count)).font(.caption.weight(.medium)).monospacedDigit()
+                    .foregroundStyle(.secondary).padding(.horizontal, 9).padding(.vertical, 4)
+                    .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
+                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary)
             }
-            .padding(16).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-            .background(Color(uiColor: .secondarySystemGroupedBackground),
-                        in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }.buttonStyle(GlassRowStyle())
     }
 }

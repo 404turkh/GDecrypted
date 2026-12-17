@@ -9,7 +9,7 @@ extension View {
 
     func searchSurface() -> some View {
         self.background(Color(uiColor: .secondarySystemGroupedBackground),
-                        in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        in: Capsule())
     }
 
     func glassControl(prominent: Bool = false) -> some View {
@@ -64,11 +64,10 @@ struct SymbolTile: View {
     let name: String
     var color: Color = .accentColor
     var body: some View {
-        Image(name).resizable().scaledToFit().frame(width: 19, height: 19)
+        Image(name).resizable().scaledToFit().frame(width: 22, height: 22)
             .font(.system(size: 16, weight: .semibold))
             .foregroundStyle(color)
-            .frame(width: 32, height: 32)
-            .background(color.opacity(0.11), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+            .frame(width: 24, height: 24)
             .accessibilityHidden(true)
     }
 }

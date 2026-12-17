@@ -4,13 +4,14 @@ struct SettingsView: View {
     var embedded = false
     @Environment(\.dismiss) private var dismiss
 
+    @AppStorage("displayMode") private var displayMode = "system"
     @AppStorage("autoCleanApp") var autoCleanApp: Bool = true
     @ObservedObject private var localizationManager = LocalizationManager.shared
 
     private func projectLink(_ title: LocalizedStringKey, _ symbol: String, _ address: String) -> some View {
         Link(destination: URL(string: address)!) {
             HStack {
-                Label { Text(title).foregroundStyle(.primary) } icon: { SymbolTile(name: symbol) }
+                Label { Text(title).foregroundStyle(Color.accentColor) } icon: { SymbolTile(name: symbol) }
                 Spacer()
                 Image(systemName: "arrow.up.right").font(.footnote.weight(.medium)).foregroundStyle(.secondary)
             }.contentShape(Rectangle())
@@ -22,8 +23,19 @@ struct SettingsView: View {
             List {
                 Section {
                     AppInfoCell()
+                    projectLink("5gokturk", "GDAccount", "https://github.com/404turkh")
+                    projectLink("GitHub", "GDCode", "https://github.com/404turkh/GDecrypted")
+                    projectLink("Help translate GDecrypted", "GDChat", "https://github.com/404turkh/GDecrypted/issues")
                 }
                 Section {
+                    Picker(selection: $displayMode) {
+                        Text("System").tag("system")
+                        Text("Light").tag("light")
+                        Text("Dark").tag("dark")
+                    } label: {
+                        Label { Text("Appearance") } icon: { SymbolTile(name: "GDSettings") }
+                    }
+                    .pickerStyle(.navigationLink)
                     Picker(selection: $localizationManager.currentLanguage) {
                         ForEach(Language.allCases) { language in
                             Text(verbatim: language.displayName).tag(language)
@@ -35,6 +47,8 @@ struct SettingsView: View {
                     Toggle(isOn: $autoCleanApp) {
                         Label { Text("Auto-Clean App".localized) } icon: { SymbolTile(name: "GDClean") }
                     }
+                } header: {
+                    Text("Preferences").font(.title3.bold()).foregroundStyle(.primary).textCase(nil)
                 } footer: {
                     Text("Auto-Clean Description".localized)
                 }
@@ -51,16 +65,13 @@ struct SettingsView: View {
                         Label { Text("Debug console") } icon: { SymbolTile(name: "GDCode", color: .gray) }
                     }
                     #endif
-                }
-                Section {
-                    projectLink("5gokturk", "GDAccount", "https://github.com/404turkh")
-                    projectLink("GitHub", "GDCode", "https://github.com/404turkh/GDecrypted")
-                    projectLink("Help translate GDecrypted", "GDChat", "https://github.com/404turkh/GDecrypted/issues")
+                } header: {
+                    Text("Tools").font(.title3.bold()).foregroundStyle(.primary).textCase(nil)
                 }
             }
             .glassCanvas()
             .navigationTitle("Settings".localized)
-            .navigationBarTitleDisplayMode(embedded ? .large : .inline)
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if !embedded {
                     ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }

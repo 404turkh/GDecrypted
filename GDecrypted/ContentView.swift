@@ -17,24 +17,17 @@ struct ContentView: View {
         if width == .regular {
             NavigationSplitView {
                 List(selection: selection) {
-                    Section {
-                        Label("Home", image: "GDHome").tag(AppTab.home)
-                        Label("Search", image: "GDSearch").tag(AppTab.search)
-                    }
-                    Section {
-                        Label("Library", image: "GDLibrary")
-                            .badge(appData.completedDownloads.count).tag(AppTab.downloads)
-                        Label("Favourites", image: "GDStar")
-                            .badge(appData.favourites.count).tag(AppTab.favourites)
-                    }
-                    Section {
-                        Label("Account", image: "GDAccount").tag(AppTab.account)
-                        Label("Settings", image: "GDSettings").tag(AppTab.settings)
-                    }
+                    Label("Home", image: "GDHome").tag(AppTab.home)
+                    Label("Library", image: "GDLibrary").tag(AppTab.downloads)
+                    Label("App Store", image: "GDSearch").tag(AppTab.search)
+                    Label("Favourites", image: "GDStar").tag(AppTab.favourites)
+                    Label("Account", image: "GDAccount").tag(AppTab.account)
+                    Label("Settings", image: "GDSettings").tag(AppTab.settings)
                 }
+                .environment(\.defaultMinListRowHeight, 44)
                 .listStyle(.sidebar)
                 .navigationTitle(Text(verbatim: "GDecrypted"))
-                .navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 320)
+                .navigationSplitViewColumnWidth(min: 225, ideal: 274, max: 320)
             } detail: {
                 switch appData.selectedTab {
                 case .home: AppSearchView(embedded: true, dashboard: true)
