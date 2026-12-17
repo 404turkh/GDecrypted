@@ -29,6 +29,5 @@ The license tabs cover individual dependencies. [GPL-2.0](LICENSE_IPADN) applies
 | Crumb and WaffleStore | No project-wide redistribution grant has been established for the inherited code. |
 | MuffinStore Jailed and PancakeStore | Earlier work is credited. Redistribution rights for any inherited material remain unverified. |
 | Apple runtime libraries | The build fetches `libCoreADI.so` and `libstoreservicescore.so` separately. Permission to redistribute them remains unverified. |
-| `EmbeddedLibraries/FilePickerFix.dylib` | The source, ownership and redistribution terms of this binary still need verification. |
 
 Attribution does not grant permission to redistribute these materials. Resolve outstanding rights before distributing affected source or binaries.

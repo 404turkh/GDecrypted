@@ -468,7 +468,6 @@ Cargo.lock contains 284 package records.
 - MapleSyrup/SAPKit: local Apple Store protocol implementation adapted from ipatool (MIT).
 - GDecrypted/Device/FairPlayCore.c and .h: iPadN-based GPL-2.0-or-later source.
 - NativeDevice/vendor/apple-codesign-quick: modified LGPL-2.1-or-later source.
-- EmbeddedLibraries/FilePickerFix.dylib: prebuilt local binary; original source/provenance requires verification.
 
 ## Not legally or technically self-hosted
 
