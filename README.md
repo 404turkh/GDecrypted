@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="GDecrypted/Assets/Assets.xcassets/AppIcon.appiconset/Light.png" width="152" alt="GDecrypted app icon">
+  <img src="GDecrypted/Assets/Assets.xcassets/AppIcon.appiconset/Light.png" width="104" alt="GDecrypted app icon">
 </p>
 
 <h1 align="center">GDecrypted</h1>
@@ -11,16 +11,25 @@
 
 ## Features
 
-<p align="center">Find an app on the App Store, choose a version and manage its IPA on your iPhone or iPad.</p>
+- **Download IPAs from the App Store** and choose the latest or an older available version.
+- **Search across regions** by app name, link, numeric ID or bundle ID. Compare versions and builds.
+- **Sign in with your Apple Account** using two-factor authentication and save favorites.
+- **Manage Normal IPA and Decrypted IPA files** in separate lists. Track downloads, search, export or delete in bulk.
+- **Decrypt authorized apps on supported devices**, review signing settings, sign and install.
+- **Choose from 19 languages**, follow the device language and switch between light and dark mode.
 
-### App Store and version history
+<details>
+<summary><strong>App Store and version history</strong></summary>
 
 - **Search** by app name, App Store link, numeric ID or bundle ID. Reopen recent searches or clear the list.
 - **Explore regional catalogs** without changing your Apple Account region. Apple determines which versions your account can download.
 - **Compare releases** using version numbers, build numbers and version IDs when available. Choose the latest release or an older version.
 - **Save favorites** from the version screen to find an app again without repeating a search.
 
-### IPA downloads and library
+</details>
+
+<details>
+<summary><strong>IPA downloads and library</strong></summary>
 
 | Task | What you can do |
 | --- | --- |
@@ -31,7 +40,10 @@
 | Export | Share eligible IPA files through the iOS share sheet. Encrypted originals stay private. |
 | Clean up | Delete one IPA or clear a list. Removing a saved IPA leaves the installed app and its data intact. |
 
-### On-device processing and signing
+</details>
+
+<details>
+<summary><strong>On-device processing and signing</strong></summary>
 
 GDecrypted offers on-device decryption for authorized apps on compatible configurations. The version picker includes encrypted and decrypted downloads, each with an optional installation step. You can also start processing a saved IPA from the library.
 
@@ -42,12 +54,17 @@ GDecrypted offers on-device decryption for authorized apps on compatible configu
 > [!IMPORTANT]
 > Availability depends on your account, device and signing configuration. Decrypted download options require an accessible App Group container. Some capabilities may change after signing. Only process apps you have permission to use and modify.
 
-### Account and preferences
+</details>
+
+<details>
+<summary><strong>Account and preferences</strong></summary>
 
 - Sign in with an Apple Account, confirm two-factor authentication, request another code, switch accounts or sign out.
 - Restore a saved session. Signing out keeps favorites and downloaded IPAs on the device.
 - Use the iPad sidebar or compact navigation. Follow the system appearance or choose light or dark mode.
 - Manage automatic cleanup in Settings. Debug builds also include a console for reviewing, sharing and clearing session diagnostics.
+
+</details>
 
 <p align="center">
   <strong><a href="https://github.com/404turkh/GDecrypted/releases/latest">Latest release</a></strong> · <a href="https://github.com/404turkh/GDecrypted/releases">All releases</a> · <a href="#features">Features</a> · <a href="#languages">Languages</a> · <a href="#licenses">Licenses</a>
