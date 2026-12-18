@@ -5,7 +5,9 @@ import io
 import json
 import pathlib
 import re
+import subprocess
 import tarfile
+import tomllib
 import urllib.request
 
 root = pathlib.Path(__file__).resolve().parents[1]
@@ -41,3 +43,20 @@ for manifest in sorted((root / "Vendor/Rust").glob("*/.cargo-checksum.json")):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
             print(f"Restored {folder.name}/{name}")
+
+# Allow Cargo to drop unused feature edges without changing any package pins.
+def pins(data):
+    return {(p["name"], p["version"], p.get("source"), p.get("checksum"))
+            for p in tomllib.loads(data.decode())["package"]}
+
+lock = root / "NativeDevice/Cargo.lock"
+original = lock.read_bytes()
+try:
+    subprocess.run(["cargo", "metadata", "--offline", "--format-version", "1",
+                    "--manifest-path", "NativeDevice/Cargo.toml"],
+                   cwd=root, stdout=subprocess.DEVNULL, check=True)
+    if not pins(lock.read_bytes()).issubset(pins(original)):
+        raise RuntimeError("Unexpected Rust dependency change")
+except BaseException:
+    lock.write_bytes(original)
+    raise

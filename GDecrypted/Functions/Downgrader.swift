@@ -1,6 +1,5 @@
 import Foundation
 import SwiftUI
-import PartyUI
 import MapleSAP
 
 // Download/export remains separate from OTAInstaller. Installation history
@@ -98,7 +97,7 @@ extension AppData {
                 } else {
                     storeError = (error as? CDNHTTPFailure).map { "CDN request failed (HTTP \($0.status))." } ?? (error as? StoreError)?.localizedDescription ?? (error as? SAPError)?.localizedDescription ?? "Store operation failed (code \((error as NSError).code))."
                     applicationStatus = "Download failed."; applicationIcon = "xmark.circle.fill"
-                    Alertinator.shared.alert(title: "Download failed", body: storeError)
+                    AppNotice.present(title: "Download failed", body: storeError)
                 }
             }
         }

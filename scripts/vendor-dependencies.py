@@ -9,9 +9,7 @@ GO = ROOT / "MapleSyrup/NativeIPA"
 RUST = ROOT / "Vendor/Rust"
 PROJECT = ROOT / "GDecrypted.xcodeproj/project.pbxproj"
 PINS = [
-    ("PartyUI", "jailbreakdotparty/PartyUI", "a253b3541cf0a310637a871f24959eccfebf298e", "LICENSE", "MIT"),
     ("Telegraph", "Building42/Telegraph", "f56b6726195e271fea397b7dd11c4adc36d5a32d", "LICENSE", "MIT"),
-    ("Zip", "marmelroy/Zip", "67fa55813b9e7b3b9acee9c0ae501def28746d76", "LICENSE", "MIT"),
     ("ZIPFoundation", "weichsel/ZIPFoundation", "0.9.20", "LICENSE", "MIT"),
     ("CocoaAsyncSocket", "robbiehanson/CocoaAsyncSocket", "dbdc00669c1ced63b27c3c5f052ee4d28f10150c", "LICENSE.txt", "BSD/Public domain"),
     ("HTTPParserC", "Building42/HTTPParserC", "a32b391977a17c30fceec0f38933a359dfdaf112", "LICENSE", "MIT"),
@@ -53,27 +51,9 @@ def snapshot_swift():
         assert count == 1, "Telegraph package link not found: " + github
     tele.write_text(text)
     project = PROJECT.read_text()
-    for ident, name in {
-        "A77700000000000000000003": "ZIPFoundation",
-        "145A16138ECC23B7B003929E": "Zip",
-        "7FA68C9A5DCE94F7088B1AC7": "PartyUI",
-        "D8D4B724CB6FBC9A7913D52B": "Telegraph",
-    }.items():
-        pattern = (r'(' + ident + r'(?:\s*/\*[^*]*\*/)?\s*=\s*\{)'
-                   r'\s*isa\s*=\s*XCRemoteSwiftPackageReference\s*;'
-                   r'\s*repositoryURL\s*=\s*"[^"]+"\s*;'
-                   r'\s*requirement\s*=\s*\{[^}]*\}\s*;'
-                   r'\s*\};')
-        project, count = re.subn(pattern, lambda match:
-            match.group(1) + 'isa = XCLocalSwiftPackageReference; relativePath = Vendor/Swift/' + name + '; };',
-            project)
-        assert count == 1, "Xcode project reference for " + name + " not found"
-    project = project.replace("XCRemoteSwiftPackageReference", "XCLocalSwiftPackageReference")
-    assert "repositoryURL =" not in project, "Remote Xcode dependency remains"
-    PROJECT.write_text(project)
-    resolved = ROOT / "GDecrypted.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
-    if resolved.exists():
-        resolved.unlink()
+    for name in ("ZIPFoundation", "Telegraph"):
+        assert f"relativePath = Vendor/Swift/{name};" in project
+    assert "XCRemoteSwiftPackageReference" not in project
     return records
 
 def snapshot_go():
@@ -89,13 +69,13 @@ def snapshot_rust():
                  "--manifest-path", "NativeDevice/Cargo.toml", "Vendor/Rust", out=True)
     assert "[source." in config and "Vendor/Rust" in config, "Cargo source mapping invalid"
     (ROOT / ".cargo").mkdir(exist_ok=True)
-    (ROOT / ".cargo/config.toml").write_text(config)
+    (ROOT / ".cargo/config.toml").write_text(config.rstrip() + "\n\n[net]\noffline = true\n")
     return crates
 
 def document(swift, crates):
     root = ROOT / "THIRD_PARTY_NOTICES.md"
     lines = [
-        "## SwiftPM: six locally vendored packages",
+        "## SwiftPM: four locally vendored packages",
         "",
         "| Name | Upstream | Exact commit | License | Local path |",
         "|---|---|---|---|---|",
@@ -115,7 +95,7 @@ def document(swift, crates):
         "",
         "## Rust: complete versioned Cargo.lock inventory",
         "",
-        "The pinned crates.io and Git package source snapshots are under Vendor/Rust.",
+        "The pinned crates.io package sources are under Vendor/Rust.",
         "Cargo uses .cargo/config.toml to resolve those sources locally.",
         "The modified apple-codesign-quick is already separately in NativeDevice/vendor.",
         "Cargo.lock contains " + str(len(crates)) + " package records.",
@@ -159,22 +139,12 @@ def document(swift, crates):
     inventory = "\n".join(lines).strip()
     root.write_text(before + start + "\n\n" + inventory + "\n\n" + end + after, encoding="utf-8")
 
-def ignore_vendored_files_in_brand_check():
-    file = ROOT / "scripts/verify-gdecrypted-branding.py"
-    text = file.read_text()
-    old = "for name in filter(None, paths):\n"
-    assert old in text
-    text = text.replace(old,
-        old + "    if name.startswith(('Vendor/', 'MapleSyrup/NativeIPA/vendor/')): continue\n", 1)
-    file.write_text(text)
-
 def main():
     print("SOURCE-ONLY VENDOR OPERATION. No xcodebuild, go build or cargo build.", flush=True)
     swift = snapshot_swift()
     snapshot_go()
     crates = snapshot_rust()
     document(swift, crates)
-    ignore_vendored_files_in_brand_check()
     print("Vendor completed:", len(swift), "Swift repos,", len(crates), "locked Rust packages, Go plist.", flush=True)
 
 if __name__ == "__main__":

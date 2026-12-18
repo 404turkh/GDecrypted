@@ -1,5 +1,4 @@
 import SwiftUI
-import PartyUI
 import MapleSAP
 
 struct ContentView: View {
@@ -144,10 +143,10 @@ struct ContentView: View {
 
     private var LoginSection: some View {
         Group {
-            Section(header: HeaderLabel(text: "Login".localized, icon: "icloud"), footer: Text("Sign in to choose and download App Store versions.")) {
+            Section(header: Label("Login", systemImage: "icloud"), footer: Text("Sign in to choose and download App Store versions.")) {
                 VStack {
                     TextField("Apple ID".localized, text: $appData.appleId)
-                        .modifier(TextFieldBackground())
+                        .modifier(AccountFieldStyle())
                         .disabled(appData.hasSent2FACode || appData.isAuthenticating)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
@@ -158,14 +157,14 @@ struct ContentView: View {
                         if appData.showPassword {
                             TextField("Password".localized, text: $appData.password)
                                 .textContentType(.password)
-                                .modifier(TextFieldBackground())
+                                .modifier(AccountFieldStyle())
                                 .disabled(appData.hasSent2FACode || appData.isAuthenticating)
                                 .autocorrectionDisabled()
                                 .textInputAutocapitalization(.never)
                         } else {
                             SecureField("Password".localized, text: $appData.password)
                                 .textContentType(.password)
-                                .modifier(TextFieldBackground())
+                                .modifier(AccountFieldStyle())
                                 .disabled(appData.hasSent2FACode || appData.isAuthenticating)
                                 .autocorrectionDisabled()
                                 .textInputAutocapitalization(.never)
@@ -200,7 +199,7 @@ struct ContentView: View {
             if appData.hasSent2FACode {
                 Section {
                     TextField("2FA Code".localized, text: $appData.code)
-                        .modifier(TextFieldBackground())
+                        .modifier(AccountFieldStyle())
                         .keyboardType(.numberPad)
                         .textContentType(.oneTimeCode)
                         .disabled(appData.isAuthenticating)
@@ -219,7 +218,7 @@ struct ContentView: View {
                         .disabled(appData.isAuthenticating)
                     }
                 } header: {
-                    HeaderLabel(text: "Verification Code".localized, icon: "key.viewfinder")
+                    Label("Verification Code", systemImage: "key.viewfinder")
                 } footer: {
                     Text("Apple decides when to send a code. You can also obtain one in your trusted device’s Apple account settings.")
                 }
@@ -232,4 +231,16 @@ struct ContentView: View {
 #Preview {
     ContentView()
         .environmentObject(AppData.shared)
+}
+
+private struct AccountFieldStyle: ViewModifier {
+    @Environment(\.isEnabled) private var enabled
+
+    func body(content: Content) -> some View {
+        content
+            .frame(maxWidth: .infinity)
+            .padding()
+            .background(Color(uiColor: .quaternarySystemFill), in: RoundedRectangle(cornerRadius: 16))
+            .opacity(enabled ? 1 : 0.6)
+    }
 }

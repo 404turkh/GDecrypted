@@ -15,7 +15,7 @@ The license tabs cover individual dependencies. [GPL-2.0](LICENSE_IPADN) applies
 | Component | Terms |
 | --- | --- |
 | [ipatool](THIRD_PARTY_NOTICES.md#ipatool-mit-notice) · [ZIPFoundation](THIRD_PARTY_NOTICES.md#zipfoundation-mit-notice) | MIT |
-| [PartyUI, Telegraph, Zip and HTTPParserC](Vendor/Swift) | MIT |
+| [Telegraph and HTTPParserC](Vendor/Swift) | MIT |
 | [CocoaAsyncSocket](Vendor/Swift/CocoaAsyncSocket) | BSD / public domain |
 | [iPadN contributions](third_party/iPadN-GPL-2.0.txt) | GPL-2.0-or-later |
 | [apple-codesign-quick](NativeDevice/vendor/apple-codesign-quick/COPYING.LESSER) · [Local changes](NativeDevice/vendor/apple-codesign-quick/GDECRYPTED_CHANGES.md) | LGPL-2.1-or-later |

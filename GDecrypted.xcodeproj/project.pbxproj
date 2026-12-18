@@ -10,9 +10,7 @@
 		A77700000000000000000001 = {isa = PBXBuildFile; productRef = A77700000000000000000002; };
 		B00100000000000000000007 = {isa = PBXBuildFile; fileRef = B00100000000000000000008; };
 		B00100000000000000000001 /* MapleSAP in Frameworks */ = {isa = PBXBuildFile; productRef = B00100000000000000000002 /* MapleSAP */; };
-		E6F5D491301692B600FEEC8A /* PartyUI in Frameworks */ = {isa = PBXBuildFile; productRef = 63A7EF12A4ADD015377FF7FF /* PartyUI */; };
 		E6F5D492301692B600FEEC8A /* Telegraph in Frameworks */ = {isa = PBXBuildFile; productRef = 4B51818CFD6F6A0FD21DFB33 /* Telegraph */; };
-		E6F5D493301692B600FEEC8A /* Zip in Frameworks */ = {isa = PBXBuildFile; productRef = C5185BB0AED7DC860043BA42 /* Zip */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -35,9 +33,7 @@
 			files = (
 				A77700000000000000000001,
 				B00100000000000000000001 /* MapleSAP in Frameworks */,
-				E6F5D493301692B600FEEC8A /* Zip in Frameworks */,
 				E6F5D492301692B600FEEC8A /* Telegraph in Frameworks */,
-				E6F5D491301692B600FEEC8A /* PartyUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -83,9 +79,7 @@
 			packageProductDependencies = (
 				A77700000000000000000002,
 				B00100000000000000000002 /* MapleSAP */,
-				63A7EF12A4ADD015377FF7FF /* PartyUI */,
 				4B51818CFD6F6A0FD21DFB33 /* Telegraph */,
-				C5185BB0AED7DC860043BA42 /* Zip */,
 			);
 			productName = GDecrypted;
 			productReference = E6F5D41330168FCC00FEEC8A /* GDecrypted.app */;
@@ -136,9 +130,7 @@
 			packageReferences = (
 				A77700000000000000000003,
 				B00100000000000000000003 /* XCLocalSwiftPackageReference "MapleSyrup/SAPKit" */,
-				7FA68C9A5DCE94F7088B1AC7 /* XCLocalSwiftPackageReference "PartyUI" */,
 				D8D4B724CB6FBC9A7913D52B /* XCLocalSwiftPackageReference "Telegraph" */,
-				145A16138ECC23B7B003929E /* XCLocalSwiftPackageReference "Zip" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = E6F5D41430168FCC00FEEC8A /* Products */;
@@ -421,8 +413,6 @@
 
 /* Begin XCLocalSwiftPackageReference section */
         A77700000000000000000003 = {isa = XCLocalSwiftPackageReference; relativePath = Vendor/Swift/ZIPFoundation; };
-		145A16138ECC23B7B003929E /* XCLocalSwiftPackageReference "Zip" */ = {isa = XCLocalSwiftPackageReference; relativePath = Vendor/Swift/Zip; };
-		7FA68C9A5DCE94F7088B1AC7 /* XCLocalSwiftPackageReference "PartyUI" */ = {isa = XCLocalSwiftPackageReference; relativePath = Vendor/Swift/PartyUI; };
 		D8D4B724CB6FBC9A7913D52B /* XCLocalSwiftPackageReference "Telegraph" */ = {isa = XCLocalSwiftPackageReference; relativePath = Vendor/Swift/Telegraph; };
 /* End XCLocalSwiftPackageReference section */
 
@@ -437,16 +427,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = D8D4B724CB6FBC9A7913D52B /* XCLocalSwiftPackageReference "Telegraph" */;
 			productName = Telegraph;
-		};
-		63A7EF12A4ADD015377FF7FF /* PartyUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 7FA68C9A5DCE94F7088B1AC7 /* XCLocalSwiftPackageReference "PartyUI" */;
-			productName = PartyUI;
-		};
-		C5185BB0AED7DC860043BA42 /* Zip */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 145A16138ECC23B7B003929E /* XCLocalSwiftPackageReference "Zip" */;
-			productName = Zip;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -1,7 +1,6 @@
 import Foundation
 import Security
 import SwiftUI
-import PartyUI
 import MapleSAP
 
 // MainActor owns UI state; SAPSession runs the blocking native guest away from it.
@@ -163,7 +162,7 @@ extension AppData {
             // The machine-identity Keychain item deliberately survives logout.
         } catch {
             authenticationError = "Could not remove the saved session (code \((error as NSError).code))."
-            Alertinator.shared.alert(title: "Log Out".localized, body: authenticationError)
+            AppNotice.present(title: "Log Out".localized, body: authenticationError)
         }
     }
 

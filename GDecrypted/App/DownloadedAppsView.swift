@@ -1,6 +1,5 @@
 import SwiftUI
 import UIKit
-import PartyUI
 
 struct DownloadedAppsView: View {
     @Environment(\.horizontalSizeClass) private var widthClass

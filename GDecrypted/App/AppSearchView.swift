@@ -1,5 +1,5 @@
+import UIKit
 import SwiftUI
-import PartyUI
 import MapleSAP
 
 struct ITunesSearchResponse: Codable {
@@ -179,7 +179,7 @@ struct AppSearchView: View {
         }
     }
     private func choose(_ input: String) {
-        Haptic.shared.play(.light)
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
         if embedded { appData.openAppSelection(input.trimmingCharacters(in: .whitespacesAndNewlines)) }
         else { appData.appLink = input; dismiss() }
     }

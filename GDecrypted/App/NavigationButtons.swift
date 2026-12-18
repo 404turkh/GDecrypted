@@ -1,12 +1,12 @@
+import UIKit
 import SwiftUI
-import PartyUI
 import MapleSAP
 
 struct NavigationButtons: View {
     @EnvironmentObject var appData: AppData
     var body: some View {
         Button(action: {
-            Haptic.shared.play(.soft)
+            UIImpactFeedbackGenerator(style: .soft).impactOccurred()
             appData.startAppleLogin()
         }) {
             Group {

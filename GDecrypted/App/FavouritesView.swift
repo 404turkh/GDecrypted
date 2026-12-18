@@ -1,5 +1,5 @@
+import UIKit
 import SwiftUI
-import PartyUI
 
 struct FavouritesView: View {
     var embedded = false
@@ -17,7 +17,7 @@ struct FavouritesView: View {
                     } else {
                         ForEach(appData.favourites) { favourite in
                             Button {
-                                Haptic.shared.play(.soft)
+                                UIImpactFeedbackGenerator(style: .soft).impactOccurred()
                                 if embedded { appData.openAppSelection(favourite.appLink, country: favourite.catalogCountry ?? appData.accountCountry) }
                                 else { appData.appLink = favourite.appLink; dismiss() }
                             } label: { FavouriteAppCell(favourite: favourite) }

@@ -53,10 +53,8 @@ Public source visibility alone is not an MIT license. Existing Mineek,
 PancakeStore, jailbreak.party, Skadz and nxtcoreee3 attributions are retained.
 Public redistribution of a modified binary needs clarification from the
 relevant upstream rightsholders; this work does not grant those rights.
-CI creates **draft** prereleases for development tags, not public releases.
 
-The existing SwiftPM dependencies retain their upstream notices. See the pinned
-`Package.resolved` for PartyUI, Zip, Telegraph, CocoaAsyncSocket and HTTPParserC.
+The existing SwiftPM dependencies retain their upstream notices. See Vendor/Swift for ZIPFoundation, Telegraph, CocoaAsyncSocket and HTTPParserC.
 The IPA package library retains howett.net/plist notices and Go source.
 The build generates notices for linked Go dependencies. Combined licenses
 and upstream redistribution rights require review before public release.
@@ -64,7 +62,6 @@ Apple CommerceKit/CoreFP/StoreAgent binaries have their
 own proprietary terms; downloading them from Apple does not grant a right to
 bundle them in a redistributed IPA. No such binaries have been copied here.
 
-Legacy native dependency retained in the locked build graph: jkcoxson/idevice (MIT).
 On-device signing: apple-codesign-quick 0.1.0, LGPL-2.1-or-later;
 modified to seal EmbeddedPayload as resources without re-signing its dylibs.
 Original Crumb upstream: boierito/Crumb. Corresponding source and
