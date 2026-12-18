@@ -4,20 +4,14 @@
 
 <h1 align="center">GDecrypted</h1>
 
-<p align="center">Find an app on the App Store, choose a version and manage its IPA on your iPhone or iPad.</p>
-
 <p align="center">
   <a href="https://github.com/404turkh/GDecrypted/releases/download/1.0/GDecrypted-1.0.ipa"><img alt="Download GDecrypted 1.0 IPA" src="https://img.shields.io/badge/Download_IPA-v1.0-2563EB?style=for-the-badge&amp;logo=apple&amp;logoColor=white"></a>
   <a href="https://github.com/404turkh/GDecrypted/releases"><img alt="Total GitHub release downloads" src="https://img.shields.io/github/downloads/404turkh/GDecrypted/total?style=for-the-badge&amp;label=Downloads&amp;color=238636"></a>
 </p>
 
-<p align="center">
-  <strong><a href="https://github.com/404turkh/GDecrypted/releases/latest">Latest release</a></strong> · <a href="https://github.com/404turkh/GDecrypted/releases">All releases</a> · <a href="#features">Features</a> · <a href="#languages">Languages</a> · <a href="#licenses">Licenses</a>
-</p>
-
-<p align="center"><strong>iOS &amp; iPadOS 16.4+</strong> · 19 languages · Light &amp; dark mode</p>
-
 ## Features
+
+<p align="center">Find an app on the App Store, choose a version and manage its IPA on your iPhone or iPad.</p>
 
 ### App Store and version history
 
@@ -54,6 +48,12 @@ GDecrypted offers on-device decryption for authorized apps on compatible configu
 - Restore a saved session. Signing out keeps favorites and downloaded IPAs on the device.
 - Use the iPad sidebar or compact navigation. Follow the system appearance or choose light or dark mode.
 - Manage automatic cleanup in Settings. Debug builds also include a console for reviewing, sharing and clearing session diagnostics.
+
+<p align="center">
+  <strong><a href="https://github.com/404turkh/GDecrypted/releases/latest">Latest release</a></strong> · <a href="https://github.com/404turkh/GDecrypted/releases">All releases</a> · <a href="#features">Features</a> · <a href="#languages">Languages</a> · <a href="#licenses">Licenses</a>
+</p>
+
+<p align="center"><strong>iOS &amp; iPadOS 16.4+</strong> · 19 languages · Light &amp; dark mode</p>
 
 ## Languages
 
