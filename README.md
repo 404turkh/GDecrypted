@@ -10,7 +10,11 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/404turkh/GDecrypted/releases/latest">Latest release</a></strong> · <a href="https://github.com/404turkh/GDecrypted/releases">All releases</a> · <a href="#features">Features</a> · <a href="#languages">Languages</a> · <a href="#licenses">Licenses</a>
+  <a href="https://github.com/404turkh/GDecrypted/releases/latest"><img alt="Latest release" src="https://img.shields.io/badge/Latest_release-2563EB?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
+  <a href="https://github.com/404turkh/GDecrypted/releases"><img alt="All releases" src="https://img.shields.io/badge/All_releases-334155?style=for-the-badge&amp;logo=git&amp;logoColor=white"></a>
+  <a href="#features"><img alt="Features" src="https://img.shields.io/badge/Features-7045C7?style=for-the-badge&amp;logo=swift&amp;logoColor=white"></a>
+  <a href="#languages"><img alt="Languages" src="https://img.shields.io/badge/Languages-087E79?style=for-the-badge&amp;logo=googletranslate&amp;logoColor=white"></a>
+  <a href="#licenses"><img alt="Licenses" src="https://img.shields.io/badge/Licenses-475569?style=for-the-badge&amp;logo=opensourceinitiative&amp;logoColor=white"></a>
 </p>
 
 <p align="center"><strong>iOS &amp; iPadOS 16.4+</strong> · 19 languages · Light &amp; dark mode</p>
