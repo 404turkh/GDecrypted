@@ -9,6 +9,12 @@
   <a href="https://github.com/404turkh/GDecrypted/releases"><img alt="Total GitHub release downloads" src="https://img.shields.io/github/downloads/404turkh/GDecrypted/total?style=for-the-badge&amp;label=Downloads&amp;color=238636"></a>
 </p>
 
+<p align="center">
+  <strong><a href="https://github.com/404turkh/GDecrypted/releases/latest">Latest release</a></strong> · <a href="https://github.com/404turkh/GDecrypted/releases">All releases</a> · <a href="#features">Features</a> · <a href="#languages">Languages</a> · <a href="#licenses">Licenses</a>
+</p>
+
+<p align="center"><strong>iOS &amp; iPadOS 16.4+</strong> · 19 languages · Light &amp; dark mode</p>
+
 ## Features
 
 - **Download IPAs from the App Store** and choose the latest or an older available version.
@@ -65,12 +71,6 @@ GDecrypted offers on-device decryption for authorized apps on compatible configu
 - Manage automatic cleanup in Settings. Debug builds also include a console for reviewing, sharing and clearing session diagnostics.
 
 </details>
-
-<p align="center">
-  <strong><a href="https://github.com/404turkh/GDecrypted/releases/latest">Latest release</a></strong> · <a href="https://github.com/404turkh/GDecrypted/releases">All releases</a> · <a href="#features">Features</a> · <a href="#languages">Languages</a> · <a href="#licenses">Licenses</a>
-</p>
-
-<p align="center"><strong>iOS &amp; iPadOS 16.4+</strong> · 19 languages · Light &amp; dark mode</p>
 
 ## Languages
 
