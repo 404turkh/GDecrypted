@@ -19,6 +19,8 @@
 
 <p align="center"><strong>iOS &amp; iPadOS 16.4+</strong> · 19 languages · Light &amp; dark mode</p>
 
+**No jailbreak required** to search the App Store, download IPAs, or manage your library on iPhone and iPad.
+
 ## Features
 
 - **Download IPAs from the App Store** and choose the latest or an older available version.
