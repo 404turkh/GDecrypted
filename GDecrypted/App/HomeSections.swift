@@ -9,7 +9,6 @@ struct HomeSections: View {
     var body: some View {
         Section {
             shortcut("Library", "arrow.down.circle.fill", data.completedDownloads.count, .downloads)
-            shortcut("Favourites", "star.fill", data.favourites.count, .favourites)
             Button { data.selectedTab = .account } label: {
                 HStack(spacing: 12) {
                     SymbolTile(name: "person.crop.circle.fill")
@@ -36,30 +35,6 @@ struct HomeSections: View {
                         Text(data.downloadPhaseLabel.localized).font(.caption).foregroundStyle(.secondary)
                     }.padding(.vertical, 6)
                 }.buttonStyle(GlassRowStyle())
-            }
-        }
-        if !data.favourites.isEmpty {
-            Section("Favourites") {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(spacing: 12) {
-                        ForEach(data.favourites) { app in
-                            Button {
-                                data.openAppSelection(app.appLink, country: app.catalogCountry ?? data.accountCountry)
-                            } label: {
-                                VStack(alignment: .leading, spacing: 10) {
-                                    FavouriteArtwork(app: app)
-                                    Text(app.appName).font(.subheadline.weight(.semibold)).lineLimit(2)
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                }
-                                .padding(14).frame(width: 152, alignment: .leading)
-                                .background(AppPalette.panel,
-                                            in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                            }.buttonStyle(.plain)
-                            .disabled(data.isDowngrading || data.storeRequestCount > 0)
-                        }
-                    }
-                }
-                .listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
             }
         }
         if !data.completedDownloads.isEmpty {
@@ -113,37 +88,6 @@ struct HomeSections: View {
                 Image(systemName: "chevron.forward").font(.footnote).foregroundStyle(.tertiary)
             }
         }.buttonStyle(GlassRowStyle())
-    }
-}
-
-struct FavouriteArtwork: View {
-    let app: FavouriteApp
-    var size: CGFloat = 46
-    @State private var artwork: URL?
-
-    var body: some View {
-        AsyncImage(url: artwork) { image in
-            image.resizable().scaledToFit()
-        } placeholder: {
-            Image(systemName: "app.fill").font(.title).foregroundStyle(.secondary)
-        }
-        .frame(width: size, height: size)
-        .clipShape(RoundedRectangle(cornerRadius: size * 0.22, style: .continuous))
-        .accessibilityHidden(true)
-        .task(id: app.bundleId) {
-            artwork = nil
-            guard var url = URLComponents(string: "https://itunes.apple.com/lookup") else { return }
-            url.queryItems = [URLQueryItem(name: "bundleId", value: app.bundleId),
-                              URLQueryItem(name: "country", value: app.catalogCountry ?? "us")]
-            guard let endpoint = url.url else { return }
-            do {
-                let (bytes, _) = try await URLSession.shared.data(from: endpoint)
-                let response = try JSONDecoder().decode(ITunesSearchResponse.self, from: bytes)
-                guard !Task.isCancelled, let item = response.results.first(where: { $0.bundleId == app.bundleId }),
-                      let image = URL(string: item.artworkUrl100), image.scheme == "https" else { return }
-                artwork = image
-            } catch { return }
-        }
     }
 }
 

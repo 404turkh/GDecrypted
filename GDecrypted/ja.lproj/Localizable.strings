@@ -181,17 +181,13 @@
 
 /* App navigation, account, status and accessibility */
 "Search" = "検索";
-"Favourites" = "お気に入り";
-"No Favourites Yet" = "お気に入りなし";
-"No Favourites Description" = "バージョン画面の星をタップして追加します。";
 "Account" = "アカウント";
 "Signed in" = "サインイン済み";
 "Account region" = "アカウントの地域";
 "Sign out" = "サインアウト";
-"Signing out keeps your favourites and downloaded IPAs." = "お気に入りとダウンロード済みIPAは残ります。";
 "Apple account" = "Apple Account";
 "Sign out of Apple account?" = "Apple Accountからサインアウトしますか？";
-"Your favourites and downloaded IPAs will stay on this device." = "お気に入りとIPAはこのデバイスに残ります。";
+"Downloaded IPAs will stay on this device." = "ダウンロードしたIPAファイルはこのデバイスに残ります。";
 "Sign in to choose and download App Store versions." = "サインインしてApp Storeのバージョンを選択し、ダウンロードできます。";
 "Show password" = "パスワードを表示";
 "Hide password" = "パスワードを隠す";
@@ -241,7 +237,6 @@
 "Delete all downloads?" = "すべてのダウンロードを削除しますか？";
 "Delete all" = "すべて削除";
 "Could not delete all downloads (code %lld)." = "すべて削除できません（コード %lld）。";
-"All downloaded IPAs will be removed. Installed apps, favourites and your Apple account will stay unchanged." = "ダウンロードしたIPAをすべて削除します。インストール済みアプリ、お気に入り、Apple Accountは変わりません。";
 "Could not delete download" = "削除できませんでした";
 "Options for %@" = "%@ のオプション";
 "Downloading" = "ダウンロード中";
@@ -252,8 +247,6 @@
 "Verifying the selected version" = "選択したバージョンを確認中";
 "Getting the app ready" = "アプリ準備中";
 "Version label unavailable; the downloaded IPA will be checked." = "バージョン名がありません。ダウンロード後にIPAを確認します。";
-"Remove from favourites" = "お気に入りから削除";
-"Add to favourites" = "お気に入りに追加";
 "Obtaining free app…" = "無料アプリを取得中…";
 "Finding available versions…" = "バージョンを検索中…";
 "Latest version" = "最新バージョン";

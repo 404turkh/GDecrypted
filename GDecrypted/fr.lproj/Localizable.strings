@@ -198,17 +198,13 @@
 "Push notifications" = "Notifications push";
 "Associated domains" = "Domaines associés";
 "Search" = "Rechercher";
-"Favourites" = "Favoris";
-"No Favourites Yet" = "Aucun favori";
-"No Favourites Description" = "Touchez l’étoile sur la page des versions pour ajouter une app ici.";
 "Account" = "Compte";
 "Signed in" = "Connecté";
 "Account region" = "Région du compte";
 "Sign out" = "Se déconnecter";
-"Signing out keeps your favourites and downloaded IPAs." = "La déconnexion conserve vos favoris et vos IPA téléchargés.";
 "Apple account" = "Compte Apple";
 "Sign out of Apple account?" = "Se déconnecter du compte Apple ?";
-"Your favourites and downloaded IPAs will stay on this device." = "Vos favoris et les IPA téléchargés resteront sur cet appareil.";
+"Downloaded IPAs will stay on this device." = "Les fichiers IPA téléchargés resteront sur cet appareil.";
 "Sign in to choose and download App Store versions." = "Connectez-vous pour choisir et télécharger des versions sur l’App Store.";
 "Show password" = "Afficher le mot de passe";
 "Hide password" = "Masquer le mot de passe";
@@ -258,7 +254,6 @@
 "Delete all downloads?" = "Supprimer tous les téléchargements ?";
 "Delete all" = "Tout supprimer";
 "Could not delete all downloads (code %lld)." = "Impossible de supprimer tous les téléchargements (code %lld).";
-"All downloaded IPAs will be removed. Installed apps, favourites and your Apple account will stay unchanged." = "Tous les IPA téléchargés seront supprimés. Les apps installées, les favoris et le compte Apple resteront inchangés.";
 "Could not delete download" = "Suppression du téléchargement impossible";
 "Options for %@" = "Options pour %@";
 "Downloading" = "Téléchargement";
@@ -269,8 +264,6 @@
 "Verifying the selected version" = "Vérification de la version choisie";
 "Getting the app ready" = "Préparation de l’app";
 "Version label unavailable; the downloaded IPA will be checked." = "Version sans libellé. L’IPA téléchargé sera vérifié.";
-"Remove from favourites" = "Retirer des favoris";
-"Add to favourites" = "Ajouter aux favoris";
 "Obtaining free app…" = "Obtention de l’app gratuite…";
 "Finding available versions…" = "Recherche des versions…";
 "Latest version" = "Dernière version";

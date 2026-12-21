@@ -208,17 +208,13 @@
 "Push notifications" = "Pushvarslinger";
 "Associated domains" = "Tilknyttede domener";
 "Search" = "Søk";
-"Favourites" = "Favoritter";
-"No Favourites Yet" = "Ingen favoritter ennå";
-"No Favourites Description" = "Trykk på stjernen på versjonssiden for å legge til en app her.";
 "Account" = "Konto";
 "Signed in" = "Logget inn";
 "Account region" = "Kontoregion";
 "Sign out" = "Logg ut";
-"Signing out keeps your favourites and downloaded IPAs." = "Favoritter og nedlastede IPA-filer beholdes når du logger ut.";
 "Apple account" = "Apple-konto";
 "Sign out of Apple account?" = "Logge ut av Apple-kontoen?";
-"Your favourites and downloaded IPAs will stay on this device." = "Favoritter og nedlastede IPA-filer blir på enheten.";
+"Downloaded IPAs will stay on this device." = "Nedlastede IPA-filer blir værende på denne enheten.";
 "Sign in to choose and download App Store versions." = "Logg inn for å velge og laste ned versjoner fra App Store.";
 "Show password" = "Vis passord";
 "Hide password" = "Skjul passord";
@@ -268,7 +264,6 @@
 "Delete all downloads?" = "Slette alle nedlastinger?";
 "Delete all" = "Slett alle";
 "Could not delete all downloads (code %lld)." = "Kunne ikke slette alle nedlastinger (kode %lld).";
-"All downloaded IPAs will be removed. Installed apps, favourites and your Apple account will stay unchanged." = "Alle nedlastede IPA-filer slettes. Installerte apper, favoritter og Apple-kontoen beholdes.";
 "Could not delete download" = "Kunne ikke slette nedlastingen";
 "Options for %@" = "Valg for %@";
 "Downloading" = "Laster ned";
@@ -279,8 +274,6 @@
 "Verifying the selected version" = "Kontrollerer valgt versjon";
 "Getting the app ready" = "Klargjør appen";
 "Version label unavailable; the downloaded IPA will be checked." = "Versjonsnavn mangler. Nedlastet IPA blir kontrollert.";
-"Remove from favourites" = "Fjern fra favoritter";
-"Add to favourites" = "Legg til i favoritter";
 "Obtaining free app…" = "Henter gratisappen…";
 "Finding available versions…" = "Finner tilgjengelige versjoner…";
 "Latest version" = "Nyeste versjon";

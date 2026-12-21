@@ -40,7 +40,6 @@ struct ContentView: View {
                 case .home: AppSearchView(embedded: true, dashboard: true)
                 case .downloads: DownloadedAppsView(embedded: true)
                 case .search: AppSearchView(embedded: true)
-                case .favourites: FavouritesView(embedded: true)
                 case .account: account
                 case .settings: SettingsView(embedded: true)
                 }
@@ -61,8 +60,6 @@ struct ContentView: View {
                 .tabItem { AppTab.home.label }.tag(AppTab.home)
             DownloadedAppsView(embedded: true)
                 .tabItem { AppTab.downloads.label }.tag(AppTab.downloads)
-            FavouritesView(embedded: true)
-                .tabItem { AppTab.favourites.label }.tag(AppTab.favourites)
             account
                 .tabItem { AppTab.account.label }.tag(AppTab.account)
             SettingsView(embedded: true)
@@ -133,7 +130,7 @@ struct ContentView: View {
                     Section { NavigationButtons().listRowBackground(Color.clear).listRowInsets(EdgeInsets()) }
                 }
                 Section {
-                    ForEach([AppTab.downloads, .favourites, .settings], id: \.self) { tab in
+                    ForEach([AppTab.downloads, .settings], id: \.self) { tab in
                         Button { appData.selectedTab = tab } label: {
                             HStack {
                                 tab.label
@@ -154,7 +151,7 @@ struct ContentView: View {
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("Your favourites and downloaded IPAs will stay on this device.")
+                Text("Downloaded IPAs will stay on this device.")
             }
         }
     }
@@ -264,14 +261,13 @@ private struct AccountFieldStyle: ViewModifier {
 }
 
 private extension AppTab {
-    static var destinations: [AppTab] { [.home, .downloads, .search, .favourites, .account, .settings] }
+    static var destinations: [AppTab] { [.home, .downloads, .search, .account, .settings] }
 
     @MainActor @ViewBuilder var label: some View {
         switch self {
         case .home: Label("Home", systemImage: "house.fill")
         case .downloads: Label("Library", systemImage: "arrow.down.circle.fill")
         case .search: Label("App Store", systemImage: "magnifyingglass")
-        case .favourites: Label("Favourites", systemImage: "star.fill")
         case .account: Label("Account", systemImage: "person.crop.circle.fill")
         case .settings: Label("Settings", systemImage: "gearshape.fill")
         }

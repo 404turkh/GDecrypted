@@ -181,17 +181,13 @@
 
 /* App navigation, account, status and accessibility */
 "Search" = "Buscar";
-"Favourites" = "Favoritos";
-"No Favourites Yet" = "Sem favoritos";
-"No Favourites Description" = "Toque na estrela na tela da versão para adicionar o app.";
 "Account" = "Conta";
 "Signed in" = "Sessão iniciada";
 "Account region" = "Região da conta";
 "Sign out" = "Sair";
-"Signing out keeps your favourites and downloaded IPAs." = "Seus favoritos e IPAs baixados serão mantidos.";
 "Apple account" = "Conta Apple";
 "Sign out of Apple account?" = "Sair da Conta Apple?";
-"Your favourites and downloaded IPAs will stay on this device." = "Seus favoritos e IPAs baixados ficarão neste dispositivo.";
+"Downloaded IPAs will stay on this device." = "Os arquivos IPA baixados permanecerão neste dispositivo.";
 "Sign in to choose and download App Store versions." = "Entre para escolher e baixar versões da App Store.";
 "Show password" = "Mostrar senha";
 "Hide password" = "Ocultar senha";
@@ -241,7 +237,6 @@
 "Delete all downloads?" = "Apagar todos os downloads?";
 "Delete all" = "Apagar tudo";
 "Could not delete all downloads (code %lld)." = "Falha ao apagar todos os downloads (código %lld).";
-"All downloaded IPAs will be removed. Installed apps, favourites and your Apple account will stay unchanged." = "Todos os IPAs baixados serão apagados. Apps instalados, favoritos e Conta Apple não mudarão.";
 "Could not delete download" = "Erro ao apagar download";
 "Options for %@" = "Opções de %@";
 "Downloading" = "Baixando";
@@ -252,8 +247,6 @@
 "Verifying the selected version" = "Verificando versão selecionada";
 "Getting the app ready" = "Preparando app";
 "Version label unavailable; the downloaded IPA will be checked." = "Versão sem rótulo. O IPA baixado será verificado.";
-"Remove from favourites" = "Remover dos favoritos";
-"Add to favourites" = "Adicionar aos favoritos";
 "Obtaining free app…" = "Obtendo app gratuito…";
 "Finding available versions…" = "Buscando versões…";
 "Latest version" = "Versão mais recente";

@@ -181,17 +181,13 @@
 
 /* App navigation, account, status and accessibility */
 "Search" = "Cari";
-"Favourites" = "Favorit";
-"No Favourites Yet" = "Belum ada favorit";
-"No Favourites Description" = "Ketuk bintang di layar versi untuk menambahkan aplikasi.";
 "Account" = "Akun";
 "Signed in" = "Sudah masuk";
 "Account region" = "Wilayah akun";
 "Sign out" = "Keluar";
-"Signing out keeps your favourites and downloaded IPAs." = "Favorit dan IPA yang diunduh tetap tersimpan.";
 "Apple account" = "Akun Apple";
 "Sign out of Apple account?" = "Keluar dari Akun Apple?";
-"Your favourites and downloaded IPAs will stay on this device." = "Favorit dan IPA tetap di perangkat ini.";
+"Downloaded IPAs will stay on this device." = "File IPA yang diunduh akan tetap ada di perangkat ini.";
 "Sign in to choose and download App Store versions." = "Masuk untuk memilih dan mengunduh versi App Store.";
 "Show password" = "Tampilkan kata sandi";
 "Hide password" = "Sembunyikan kata sandi";
@@ -241,7 +237,6 @@
 "Delete all downloads?" = "Hapus semua unduhan?";
 "Delete all" = "Hapus semua";
 "Could not delete all downloads (code %lld)." = "Gagal menghapus semua unduhan (kode %lld).";
-"All downloaded IPAs will be removed. Installed apps, favourites and your Apple account will stay unchanged." = "Semua IPA unduhan akan dihapus. Aplikasi terpasang, favorit dan Akun Apple tetap sama.";
 "Could not delete download" = "Gagal menghapus unduhan";
 "Options for %@" = "Opsi untuk %@";
 "Downloading" = "Mengunduh";
@@ -252,8 +247,6 @@
 "Verifying the selected version" = "Memverifikasi versi terpilih";
 "Getting the app ready" = "Menyiapkan aplikasi";
 "Version label unavailable; the downloaded IPA will be checked." = "Label versi tidak tersedia. IPA unduhan akan diperiksa.";
-"Remove from favourites" = "Hapus dari favorit";
-"Add to favourites" = "Tambah ke favorit";
 "Obtaining free app…" = "Mengambil aplikasi gratis…";
 "Finding available versions…" = "Mencari versi…";
 "Latest version" = "Versi terbaru";

@@ -181,17 +181,13 @@
 
 /* App navigation, account, status and accessibility */
 "Search" = "جستجو";
-"Favourites" = "علاقه‌مندی‌ها";
-"No Favourites Yet" = "هنوز موردی نیست";
-"No Favourites Description" = "برای افزودن برنامه، در صفحه نسخه روی ستاره بزنید.";
 "Account" = "حساب";
 "Signed in" = "وارد شده‌اید";
 "Account region" = "منطقه حساب";
 "Sign out" = "خروج";
-"Signing out keeps your favourites and downloaded IPAs." = "با خروج، علاقه‌مندی‌ها و فایل‌های IPA باقی می‌مانند.";
 "Apple account" = "حساب Apple";
 "Sign out of Apple account?" = "از حساب Apple خارج می‌شوید؟";
-"Your favourites and downloaded IPAs will stay on this device." = "علاقه‌مندی‌ها و فایل‌های IPA روی این دستگاه می‌مانند.";
+"Downloaded IPAs will stay on this device." = "فایل‌های IPA دانلودشده در این دستگاه باقی می‌مانند.";
 "Sign in to choose and download App Store versions." = "برای انتخاب و دانلود نسخه‌های App Store وارد شوید.";
 "Show password" = "نمایش رمز عبور";
 "Hide password" = "پنهان کردن رمز عبور";
@@ -241,7 +237,6 @@
 "Delete all downloads?" = "همه دانلودها حذف شوند؟";
 "Delete all" = "حذف همه";
 "Could not delete all downloads (code %lld)." = "حذف همه دانلودها انجام نشد (کد %lld).";
-"All downloaded IPAs will be removed. Installed apps, favourites and your Apple account will stay unchanged." = "همه فایل‌های IPA دانلودشده حذف می‌شوند. برنامه‌های نصب‌شده، علاقه‌مندی‌ها و حساب Apple تغییر نمی‌کنند.";
 "Could not delete download" = "حذف دانلود ناموفق بود";
 "Options for %@" = "گزینه‌های %@";
 "Downloading" = "در حال دانلود";
@@ -252,8 +247,6 @@
 "Verifying the selected version" = "بررسی نسخه انتخابی";
 "Getting the app ready" = "آماده‌سازی برنامه";
 "Version label unavailable; the downloaded IPA will be checked." = "نام نسخه موجود نیست. فایل IPA دانلودشده بررسی می‌شود.";
-"Remove from favourites" = "حذف از علاقه‌مندی‌ها";
-"Add to favourites" = "افزودن به علاقه‌مندی‌ها";
 "Obtaining free app…" = "دریافت برنامه رایگان…";
 "Finding available versions…" = "یافتن نسخه‌ها…";
 "Latest version" = "آخرین نسخه";

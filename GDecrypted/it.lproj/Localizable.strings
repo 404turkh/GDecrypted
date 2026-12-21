@@ -181,17 +181,13 @@
 
 /* App navigation, account, status and accessibility */
 "Search" = "Cerca";
-"Favourites" = "Preferiti";
-"No Favourites Yet" = "Nessun preferito";
-"No Favourites Description" = "Tocca la stella nella schermata della versione per aggiungere l’app.";
 "Account" = "Account";
 "Signed in" = "Accesso effettuato";
 "Account region" = "Regione account";
 "Sign out" = "Esci";
-"Signing out keeps your favourites and downloaded IPAs." = "Uscendo manterrai i preferiti e gli IPA scaricati.";
 "Apple account" = "Apple Account";
 "Sign out of Apple account?" = "Uscire dall’Apple Account?";
-"Your favourites and downloaded IPAs will stay on this device." = "Preferiti e IPA scaricati resteranno sul dispositivo.";
+"Downloaded IPAs will stay on this device." = "I file IPA scaricati resteranno su questo dispositivo.";
 "Sign in to choose and download App Store versions." = "Accedi per scegliere e scaricare versioni dall’App Store.";
 "Show password" = "Mostra password";
 "Hide password" = "Nascondi password";
@@ -241,7 +237,6 @@
 "Delete all downloads?" = "Eliminare tutti i download?";
 "Delete all" = "Elimina tutto";
 "Could not delete all downloads (code %lld)." = "Impossibile eliminare tutti i download (codice %lld).";
-"All downloaded IPAs will be removed. Installed apps, favourites and your Apple account will stay unchanged." = "Gli IPA scaricati saranno eliminati. App installate, preferiti e Apple Account resteranno invariati.";
 "Could not delete download" = "Errore di eliminazione";
 "Options for %@" = "Opzioni per %@";
 "Downloading" = "Download";
@@ -252,8 +247,6 @@
 "Verifying the selected version" = "Verifica versione scelta";
 "Getting the app ready" = "Preparazione app";
 "Version label unavailable; the downloaded IPA will be checked." = "Etichetta versione assente. L’IPA scaricato verrà verificato.";
-"Remove from favourites" = "Rimuovi dai preferiti";
-"Add to favourites" = "Aggiungi ai preferiti";
 "Obtaining free app…" = "Recupero app gratuita…";
 "Finding available versions…" = "Ricerca versioni…";
 "Latest version" = "Ultima versione";

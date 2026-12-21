@@ -4,7 +4,7 @@ import SwiftUI
 import Combine
 import MapleSAP
 
-enum AppTab: Hashable { case home, search, downloads, favourites, account, settings }
+enum AppTab: Hashable { case home, search, downloads, account, settings }
 
 @MainActor
 final class AppData: ObservableObject {
@@ -118,9 +118,4 @@ final class AppData: ObservableObject {
     @Published var appLink: String = ""
     
     @Published var showPassword: Bool = false
-    
-    @Published var showFavouritesView: Bool = false
-    
-    
-    @Published var favourites: [FavouriteApp] = FavouritesStore.load()
 }

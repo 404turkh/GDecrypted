@@ -202,17 +202,13 @@
 "Push notifications" = "推送通知";
 "Associated domains" = "关联域名";
 "Search" = "搜索";
-"Favourites" = "收藏";
-"No Favourites Yet" = "暂无收藏";
-"No Favourites Description" = "轻点版本页面的星标即可收藏应用。";
 "Account" = "账户";
 "Signed in" = "已登录";
 "Account region" = "账户地区";
 "Sign out" = "退出登录";
-"Signing out keeps your favourites and downloaded IPAs." = "退出登录后将保留收藏和已下载的 IPA。";
 "Apple account" = "Apple 账户";
 "Sign out of Apple account?" = "退出 Apple 账户？";
-"Your favourites and downloaded IPAs will stay on this device." = "收藏和已下载的 IPA 将保留在此设备上。";
+"Downloaded IPAs will stay on this device." = "已下载的 IPA 文件将保留在此设备上。";
 "Sign in to choose and download App Store versions." = "登录以选择并下载 App Store 版本。";
 "Show password" = "显示密码";
 "Hide password" = "隐藏密码";
@@ -262,7 +258,6 @@
 "Delete all downloads?" = "删除所有下载？";
 "Delete all" = "全部删除";
 "Could not delete all downloads (code %lld)." = "无法删除所有下载项（代码 %lld）。";
-"All downloaded IPAs will be removed. Installed apps, favourites and your Apple account will stay unchanged." = "将删除所有已下载的 IPA。已安装的应用、收藏和 Apple 账户不受影响。";
 "Could not delete download" = "无法删除下载项";
 "Options for %@" = "%@ 的选项";
 "Downloading" = "正在下载";
@@ -273,8 +268,6 @@
 "Verifying the selected version" = "正在验证所选版本";
 "Getting the app ready" = "正在准备应用";
 "Version label unavailable; the downloaded IPA will be checked." = "版本标签不可用，将检查下载的 IPA。";
-"Remove from favourites" = "取消收藏";
-"Add to favourites" = "添加到收藏";
 "Obtaining free app…" = "正在获取免费应用…";
 "Finding available versions…" = "正在查找可用版本…";
 "Latest version" = "最新版本";

@@ -181,17 +181,13 @@
 
 /* App navigation, account, status and accessibility */
 "Search" = "بحث";
-"Favourites" = "المفضلة";
-"No Favourites Yet" = "المفضلة فارغة";
-"No Favourites Description" = "اضغط النجمة في شاشة الإصدار لإضافة التطبيق هنا.";
 "Account" = "الحساب";
 "Signed in" = "تم تسجيل الدخول";
 "Account region" = "منطقة الحساب";
 "Sign out" = "تسجيل الخروج";
-"Signing out keeps your favourites and downloaded IPAs." = "ستبقى المفضلة وملفات IPA المنزلة بعد الخروج.";
 "Apple account" = "حساب Apple";
 "Sign out of Apple account?" = "تسجيل الخروج من حساب Apple؟";
-"Your favourites and downloaded IPAs will stay on this device." = "ستبقى المفضلة وملفات IPA على هذا الجهاز.";
+"Downloaded IPAs will stay on this device." = "ستبقى ملفات IPA التي نزّلتها على هذا الجهاز.";
 "Sign in to choose and download App Store versions." = "سجّل الدخول لاختيار إصدارات App Store وتنزيلها.";
 "Show password" = "إظهار كلمة السر";
 "Hide password" = "إخفاء كلمة السر";
@@ -241,7 +237,6 @@
 "Delete all downloads?" = "حذف كل التنزيلات؟";
 "Delete all" = "حذف الكل";
 "Could not delete all downloads (code %lld)." = "تعذر حذف كل التنزيلات (الرمز %lld).";
-"All downloaded IPAs will be removed. Installed apps, favourites and your Apple account will stay unchanged." = "ستُحذف ملفات IPA المنزلة وتبقى التطبيقات المثبتة والمفضلة وحساب Apple دون تغيير.";
 "Could not delete download" = "تعذر حذف التنزيل";
 "Options for %@" = "خيارات %@";
 "Downloading" = "جارٍ التنزيل";
@@ -252,8 +247,6 @@
 "Verifying the selected version" = "التحقق من الإصدار المحدد";
 "Getting the app ready" = "إعداد التطبيق";
 "Version label unavailable; the downloaded IPA will be checked." = "اسم الإصدار غير متاح. سيُفحص ملف IPA المنزّل.";
-"Remove from favourites" = "إزالة من المفضلة";
-"Add to favourites" = "إضافة إلى المفضلة";
 "Obtaining free app…" = "جلب التطبيق المجاني…";
 "Finding available versions…" = "البحث عن الإصدارات…";
 "Latest version" = "أحدث إصدار";

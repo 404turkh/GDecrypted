@@ -159,17 +159,13 @@
 "Push notifications" = "Anlık bildirimler";
 "Associated domains" = "İlişkili alan adları";
 "Search" = "Ara";
-"Favourites" = "Favoriler";
-"No Favourites Yet" = "Henüz favori yok";
-"No Favourites Description" = "Bir uygulamanın sürüm ekranındaki yıldıza dokunarak onu buraya ekleyin.";
 "Account" = "Hesap";
 "Signed in" = "Giriş yapıldı";
 "Account region" = "Hesap bölgesi";
 "Sign out" = "Çıkış yap";
-"Signing out keeps your favourites and downloaded IPAs." = "Çıkış yaptığınızda favorileriniz ve indirdiğiniz IPA dosyaları korunur.";
 "Apple account" = "Apple hesabı";
 "Sign out of Apple account?" = "Apple hesabından çıkılsın mı?";
-"Your favourites and downloaded IPAs will stay on this device." = "Favorileriniz ve indirdiğiniz IPA dosyaları bu cihazda kalacak.";
+"Downloaded IPAs will stay on this device." = "İndirdiğiniz IPA dosyaları bu cihazda kalır.";
 "Sign in to choose and download App Store versions." = "App Store sürümlerini seçip indirmek için giriş yapın.";
 "Show password" = "Parolayı göster";
 "Hide password" = "Parolayı gizle";
@@ -219,7 +215,6 @@
 "Delete all downloads?" = "İndirilenlerin tümü silinsin mi?";
 "Delete all" = "Tümünü sil";
 "Could not delete all downloads (code %lld)." = "İndirilenlerin tümü silinemedi (kod %lld).";
-"All downloaded IPAs will be removed. Installed apps, favourites and your Apple account will stay unchanged." = "İndirilen tüm IPA dosyaları silinecek. Yüklü uygulamalar, favoriler ve Apple hesabınız korunacak.";
 "Could not delete download" = "İndirilen dosya silinemedi";
 "Options for %@" = "%@ seçenekleri";
 "Downloading" = "İndiriliyor";
@@ -230,8 +225,6 @@
 "Verifying the selected version" = "Seçilen sürüm doğrulanıyor";
 "Getting the app ready" = "Uygulama hazırlanıyor";
 "Version label unavailable; the downloaded IPA will be checked." = "Sürüm bilgisi yok. İndirilen IPA kontrol edilecek.";
-"Remove from favourites" = "Favorilerden çıkar";
-"Add to favourites" = "Favorilere ekle";
 "Obtaining free app…" = "Ücretsiz uygulama alınıyor…";
 "Finding available versions…" = "Mevcut sürümler aranıyor…";
 "Latest version" = "Son sürüm";

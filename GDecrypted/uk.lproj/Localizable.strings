@@ -181,17 +181,13 @@
 
 /* App navigation, account, status and accessibility */
 "Search" = "Пошук";
-"Favourites" = "Обране";
-"No Favourites Yet" = "Обране порожнє";
-"No Favourites Description" = "Натисніть зірочку на екрані версії, щоб додати програму.";
 "Account" = "Обліковий запис";
 "Signed in" = "Вхід виконано";
 "Account region" = "Регіон облікового запису";
 "Sign out" = "Вийти";
-"Signing out keeps your favourites and downloaded IPAs." = "Обране й завантажені IPA збережуться.";
 "Apple account" = "Обліковий запис Apple";
 "Sign out of Apple account?" = "Вийти з облікового запису Apple?";
-"Your favourites and downloaded IPAs will stay on this device." = "Обране й IPA залишаться на пристрої.";
+"Downloaded IPAs will stay on this device." = "Завантажені файли IPA залишаться на цьому пристрої.";
 "Sign in to choose and download App Store versions." = "Увійдіть для вибору й завантаження версій з App Store.";
 "Show password" = "Показати пароль";
 "Hide password" = "Приховати пароль";
@@ -241,7 +237,6 @@
 "Delete all downloads?" = "Видалити всі завантаження?";
 "Delete all" = "Видалити все";
 "Could not delete all downloads (code %lld)." = "Не вдалося видалити всі завантаження (код %lld).";
-"All downloaded IPAs will be removed. Installed apps, favourites and your Apple account will stay unchanged." = "Усі завантажені IPA буде видалено. Установлені програми, обране й обліковий запис Apple не зміняться.";
 "Could not delete download" = "Помилка видалення";
 "Options for %@" = "Параметри %@";
 "Downloading" = "Завантаження";
@@ -252,8 +247,6 @@
 "Verifying the selected version" = "Перевірка обраної версії";
 "Getting the app ready" = "Підготовка програми";
 "Version label unavailable; the downloaded IPA will be checked." = "Немає назви версії. Завантажений IPA буде перевірено.";
-"Remove from favourites" = "Вилучити з обраного";
-"Add to favourites" = "Додати до обраного";
 "Obtaining free app…" = "Отримання безплатної програми…";
 "Finding available versions…" = "Пошук версій…";
 "Latest version" = "Найновіша версія";

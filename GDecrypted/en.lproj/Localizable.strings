@@ -181,17 +181,13 @@
 
 /* App navigation, account, status and accessibility */
 "Search" = "Search";
-"Favourites" = "Favourites";
-"No Favourites Yet" = "No Favourites Yet";
-"No Favourites Description" = "Tap the star on a version screen to add an app here.";
 "Account" = "Account";
 "Signed in" = "Signed in";
 "Account region" = "Account region";
 "Sign out" = "Sign out";
-"Signing out keeps your favourites and downloaded IPAs." = "Signing out keeps your favourites and downloaded IPAs.";
 "Apple account" = "Apple account";
 "Sign out of Apple account?" = "Sign out of Apple account?";
-"Your favourites and downloaded IPAs will stay on this device." = "Your favourites and downloaded IPAs will stay on this device.";
+"Downloaded IPAs will stay on this device." = "Downloaded IPAs will stay on this device.";
 "Sign in to choose and download App Store versions." = "Sign in to choose and download App Store versions.";
 "Show password" = "Show password";
 "Hide password" = "Hide password";
@@ -241,7 +237,6 @@
 "Delete all downloads?" = "Delete all downloads?";
 "Delete all" = "Delete all";
 "Could not delete all downloads (code %lld)." = "Could not delete all downloads (code %lld).";
-"All downloaded IPAs will be removed. Installed apps, favourites and your Apple account will stay unchanged." = "All downloaded IPAs will be removed. Installed apps, favourites and your Apple account will stay unchanged.";
 "Could not delete download" = "Could not delete download";
 "Options for %@" = "Options for %@";
 "Downloading" = "Downloading";
@@ -252,8 +247,6 @@
 "Verifying the selected version" = "Verifying the selected version";
 "Getting the app ready" = "Getting the app ready";
 "Version label unavailable; the downloaded IPA will be checked." = "Version label unavailable; the downloaded IPA will be checked.";
-"Remove from favourites" = "Remove from favourites";
-"Add to favourites" = "Add to favourites";
 "Obtaining free app…" = "Obtaining free app…";
 "Finding available versions…" = "Finding available versions…";
 "Latest version" = "Latest version";

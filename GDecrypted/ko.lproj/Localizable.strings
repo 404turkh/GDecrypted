@@ -181,17 +181,13 @@
 
 /* App navigation, account, status and accessibility */
 "Search" = "검색";
-"Favourites" = "즐겨찾기";
-"No Favourites Yet" = "즐겨찾기 없음";
-"No Favourites Description" = "버전 화면의 별을 눌러 앱을 추가하세요.";
 "Account" = "계정";
 "Signed in" = "로그인됨";
 "Account region" = "계정 지역";
 "Sign out" = "로그아웃";
-"Signing out keeps your favourites and downloaded IPAs." = "로그아웃해도 즐겨찾기와 다운로드한 IPA는 유지됩니다.";
 "Apple account" = "Apple 계정";
 "Sign out of Apple account?" = "Apple 계정에서 로그아웃할까요?";
-"Your favourites and downloaded IPAs will stay on this device." = "즐겨찾기와 IPA는 이 기기에 남습니다.";
+"Downloaded IPAs will stay on this device." = "다운로드한 IPA 파일은 이 기기에 남아 있습니다.";
 "Sign in to choose and download App Store versions." = "App Store 버전을 선택하고 다운로드하려면 로그인하세요.";
 "Show password" = "암호 보기";
 "Hide password" = "암호 가리기";
@@ -241,7 +237,6 @@
 "Delete all downloads?" = "모든 다운로드를 삭제할까요?";
 "Delete all" = "모두 삭제";
 "Could not delete all downloads (code %lld)." = "전체 삭제 실패(코드 %lld).";
-"All downloaded IPAs will be removed. Installed apps, favourites and your Apple account will stay unchanged." = "다운로드한 IPA가 모두 삭제됩니다. 설치된 앱, 즐겨찾기 및 Apple 계정은 그대로 유지됩니다.";
 "Could not delete download" = "다운로드 삭제 실패";
 "Options for %@" = "%@ 옵션";
 "Downloading" = "다운로드 중";
@@ -252,8 +247,6 @@
 "Verifying the selected version" = "선택한 버전 확인 중";
 "Getting the app ready" = "앱 준비 중";
 "Version label unavailable; the downloaded IPA will be checked." = "버전 이름 없음. 다운로드한 IPA를 확인합니다.";
-"Remove from favourites" = "즐겨찾기에서 제거";
-"Add to favourites" = "즐겨찾기에 추가";
 "Obtaining free app…" = "무료 앱 받는 중…";
 "Finding available versions…" = "버전 찾는 중…";
 "Latest version" = "최신 버전";

@@ -208,17 +208,13 @@
 "Push notifications" = "Pushnotiser";
 "Associated domains" = "Associerade domäner";
 "Search" = "Sök";
-"Favourites" = "Favoriter";
-"No Favourites Yet" = "Inga favoriter ännu";
-"No Favourites Description" = "Tryck på stjärnan på versionssidan för att lägga till en app här.";
 "Account" = "Konto";
 "Signed in" = "Inloggad";
 "Account region" = "Kontoregion";
 "Sign out" = "Logga ut";
-"Signing out keeps your favourites and downloaded IPAs." = "Favoriter och hämtade IPA-filer sparas när du loggar ut.";
 "Apple account" = "Apple-konto";
 "Sign out of Apple account?" = "Logga ut från Apple-kontot?";
-"Your favourites and downloaded IPAs will stay on this device." = "Favoriter och hämtade IPA-filer finns kvar på enheten.";
+"Downloaded IPAs will stay on this device." = "Hämtade IPA-filer finns kvar på den här enheten.";
 "Sign in to choose and download App Store versions." = "Logga in för att välja och hämta versioner från App Store.";
 "Show password" = "Visa lösenord";
 "Hide password" = "Dölj lösenord";
@@ -268,7 +264,6 @@
 "Delete all downloads?" = "Radera alla hämtningar?";
 "Delete all" = "Radera alla";
 "Could not delete all downloads (code %lld)." = "Kunde inte radera alla hämtningar (kod %lld).";
-"All downloaded IPAs will be removed. Installed apps, favourites and your Apple account will stay unchanged." = "Alla hämtade IPA-filer raderas. Installerade appar, favoriter och Apple-kontot påverkas inte.";
 "Could not delete download" = "Kunde inte radera hämtningen";
 "Options for %@" = "Alternativ för %@";
 "Downloading" = "Hämtar";
@@ -279,8 +274,6 @@
 "Verifying the selected version" = "Kontrollerar vald version";
 "Getting the app ready" = "Förbereder appen";
 "Version label unavailable; the downloaded IPA will be checked." = "Versionsnamn saknas. Hämtad IPA kommer att kontrolleras.";
-"Remove from favourites" = "Ta bort från favoriter";
-"Add to favourites" = "Lägg till i favoriter";
 "Obtaining free app…" = "Hämtar gratisappen…";
 "Finding available versions…" = "Söker efter tillgängliga versioner…";
 "Latest version" = "Senaste version";

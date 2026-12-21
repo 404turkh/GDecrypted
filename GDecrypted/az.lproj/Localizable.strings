@@ -181,17 +181,13 @@
 
 /* App navigation, account, status and accessibility */
 "Search" = "Axtar";
-"Favourites" = "Sevimlilər";
-"No Favourites Yet" = "Sevimlilər boşdur";
-"No Favourites Description" = "Tətbiqi əlavə etmək üçün versiya ekranında ulduza toxunun.";
 "Account" = "Hesab";
 "Signed in" = "Daxil olmusunuz";
 "Account region" = "Hesab regionu";
 "Sign out" = "Çıxış";
-"Signing out keeps your favourites and downloaded IPAs." = "Çıxış etdikdə sevimlilər və endirilmiş IPA-lar saxlanılır.";
 "Apple account" = "Apple hesabı";
 "Sign out of Apple account?" = "Apple hesabından çıxılsın?";
-"Your favourites and downloaded IPAs will stay on this device." = "Sevimlilər və IPA-lar bu cihazda qalacaq.";
+"Downloaded IPAs will stay on this device." = "Endirdiyiniz IPA faylları bu cihazda qalacaq.";
 "Sign in to choose and download App Store versions." = "App Store versiyalarını seçib endirmək üçün daxil olun.";
 "Show password" = "Parolu göstər";
 "Hide password" = "Parolu gizlət";
@@ -241,7 +237,6 @@
 "Delete all downloads?" = "Bütün endirmələr silinsin?";
 "Delete all" = "Hamısını sil";
 "Could not delete all downloads (code %lld)." = "Bütün endirmələr silinmədi (kod %lld).";
-"All downloaded IPAs will be removed. Installed apps, favourites and your Apple account will stay unchanged." = "Bütün endirilmiş IPA-lar silinəcək. Quraşdırılmış tətbiqlər, sevimlilər və Apple hesabı dəyişməyəcək.";
 "Could not delete download" = "Endirmə silinmədi";
 "Options for %@" = "%@ üçün seçimlər";
 "Downloading" = "Endirilir";
@@ -252,8 +247,6 @@
 "Verifying the selected version" = "Seçilmiş versiya yoxlanılır";
 "Getting the app ready" = "Tətbiq hazırlanır";
 "Version label unavailable; the downloaded IPA will be checked." = "Versiya adı yoxdur. Endirilmiş IPA yoxlanılacaq.";
-"Remove from favourites" = "Sevimlilərdən sil";
-"Add to favourites" = "Sevimlilərə əlavə et";
 "Obtaining free app…" = "Pulsuz tətbiq alınır…";
 "Finding available versions…" = "Versiyalar axtarılır…";
 "Latest version" = "Ən son versiya";

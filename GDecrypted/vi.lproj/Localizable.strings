@@ -181,17 +181,13 @@
 
 /* App navigation, account, status and accessibility */
 "Search" = "Tìm kiếm";
-"Favourites" = "Yêu thích";
-"No Favourites Yet" = "Chưa có mục yêu thích";
-"No Favourites Description" = "Chạm vào ngôi sao trên màn hình phiên bản để thêm ứng dụng.";
 "Account" = "Tài khoản";
 "Signed in" = "Đã đăng nhập";
 "Account region" = "Vùng tài khoản";
 "Sign out" = "Đăng xuất";
-"Signing out keeps your favourites and downloaded IPAs." = "Các mục yêu thích và IPA đã tải sẽ được giữ lại.";
 "Apple account" = "Tài khoản Apple";
 "Sign out of Apple account?" = "Đăng xuất tài khoản Apple?";
-"Your favourites and downloaded IPAs will stay on this device." = "Các mục yêu thích và IPA đã tải vẫn ở trên thiết bị.";
+"Downloaded IPAs will stay on this device." = "Các tệp IPA đã tải xuống sẽ vẫn được lưu trên thiết bị này.";
 "Sign in to choose and download App Store versions." = "Đăng nhập để chọn và tải phiên bản từ App Store.";
 "Show password" = "Hiện mật khẩu";
 "Hide password" = "Ẩn mật khẩu";
@@ -241,7 +237,6 @@
 "Delete all downloads?" = "Xóa mọi tệp đã tải?";
 "Delete all" = "Xóa tất cả";
 "Could not delete all downloads (code %lld)." = "Không thể xóa tất cả (mã %lld).";
-"All downloaded IPAs will be removed. Installed apps, favourites and your Apple account will stay unchanged." = "Mọi IPA đã tải sẽ bị xóa. Ứng dụng đã cài, mục yêu thích và tài khoản Apple không đổi.";
 "Could not delete download" = "Không thể xóa tệp";
 "Options for %@" = "Tùy chọn cho %@";
 "Downloading" = "Đang tải";
@@ -252,8 +247,6 @@
 "Verifying the selected version" = "Xác minh phiên bản đã chọn";
 "Getting the app ready" = "Chuẩn bị ứng dụng";
 "Version label unavailable; the downloaded IPA will be checked." = "Thiếu nhãn phiên bản. IPA sẽ được kiểm tra sau khi tải.";
-"Remove from favourites" = "Bỏ yêu thích";
-"Add to favourites" = "Thêm vào yêu thích";
 "Obtaining free app…" = "Đang nhận ứng dụng miễn phí…";
 "Finding available versions…" = "Đang tìm phiên bản…";
 "Latest version" = "Phiên bản mới nhất";

@@ -181,17 +181,13 @@
 
 /* App navigation, account, status and accessibility */
 "Search" = "Suchen";
-"Favourites" = "Favoriten";
-"No Favourites Yet" = "Noch keine Favoriten";
-"No Favourites Description" = "Auf der Versionsseite auf den Stern tippen, um eine App hinzuzufügen.";
 "Account" = "Konto";
 "Signed in" = "Angemeldet";
 "Account region" = "Kontoregion";
 "Sign out" = "Abmelden";
-"Signing out keeps your favourites and downloaded IPAs." = "Favoriten und geladene IPAs bleiben erhalten.";
 "Apple account" = "Apple Account";
 "Sign out of Apple account?" = "Vom Apple Account abmelden?";
-"Your favourites and downloaded IPAs will stay on this device." = "Favoriten und geladene IPAs bleiben auf diesem Gerät.";
+"Downloaded IPAs will stay on this device." = "Heruntergeladene IPA-Dateien bleiben auf diesem Gerät.";
 "Sign in to choose and download App Store versions." = "Anmelden, um App Store-Versionen auszuwählen und zu laden.";
 "Show password" = "Passwort anzeigen";
 "Hide password" = "Passwort ausblenden";
@@ -241,7 +237,6 @@
 "Delete all downloads?" = "Alle Downloads löschen?";
 "Delete all" = "Alle löschen";
 "Could not delete all downloads (code %lld)." = "Nicht alle Downloads konnten gelöscht werden (Code %lld).";
-"All downloaded IPAs will be removed. Installed apps, favourites and your Apple account will stay unchanged." = "Alle geladenen IPAs werden gelöscht. Installierte Apps, Favoriten und Apple Account bleiben erhalten.";
 "Could not delete download" = "Löschen fehlgeschlagen";
 "Options for %@" = "Optionen für %@";
 "Downloading" = "Wird geladen";
@@ -252,8 +247,6 @@
 "Verifying the selected version" = "Gewählte Version wird geprüft";
 "Getting the app ready" = "App wird vorbereitet";
 "Version label unavailable; the downloaded IPA will be checked." = "Versionsname fehlt. Die geladene IPA wird geprüft.";
-"Remove from favourites" = "Aus Favoriten entfernen";
-"Add to favourites" = "Zu Favoriten hinzufügen";
 "Obtaining free app…" = "Kostenlose App wird abgerufen …";
 "Finding available versions…" = "Versionen werden gesucht …";
 "Latest version" = "Neueste Version";

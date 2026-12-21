@@ -181,17 +181,13 @@
 
 /* App navigation, account, status and accessibility */
 "Search" = "Поиск";
-"Favourites" = "Избранное";
-"No Favourites Yet" = "Избранное пусто";
-"No Favourites Description" = "Нажмите звёздочку на экране версии, чтобы добавить приложение.";
 "Account" = "Аккаунт";
 "Signed in" = "Вход выполнен";
 "Account region" = "Регион аккаунта";
 "Sign out" = "Выйти";
-"Signing out keeps your favourites and downloaded IPAs." = "Избранное и загруженные IPA сохранятся.";
 "Apple account" = "Аккаунт Apple";
 "Sign out of Apple account?" = "Выйти из аккаунта Apple?";
-"Your favourites and downloaded IPAs will stay on this device." = "Избранное и загруженные IPA останутся на устройстве.";
+"Downloaded IPAs will stay on this device." = "Загруженные IPA-файлы останутся на этом устройстве.";
 "Sign in to choose and download App Store versions." = "Войдите для выбора и загрузки версий из App Store.";
 "Show password" = "Показать пароль";
 "Hide password" = "Скрыть пароль";
@@ -241,7 +237,6 @@
 "Delete all downloads?" = "Удалить все загрузки?";
 "Delete all" = "Удалить всё";
 "Could not delete all downloads (code %lld)." = "Не удалось удалить все загрузки (код %lld).";
-"All downloaded IPAs will be removed. Installed apps, favourites and your Apple account will stay unchanged." = "Все загруженные IPA будут удалены. Установленные приложения, избранное и аккаунт Apple не изменятся.";
 "Could not delete download" = "Ошибка удаления";
 "Options for %@" = "Параметры %@";
 "Downloading" = "Загрузка";
@@ -252,8 +247,6 @@
 "Verifying the selected version" = "Проверка выбранной версии";
 "Getting the app ready" = "Подготовка приложения";
 "Version label unavailable; the downloaded IPA will be checked." = "Метка версии недоступна. Загруженный IPA будет проверен.";
-"Remove from favourites" = "Убрать из избранного";
-"Add to favourites" = "В избранное";
 "Obtaining free app…" = "Получение бесплатного приложения…";
 "Finding available versions…" = "Поиск версий…";
 "Latest version" = "Последняя версия";

@@ -25,7 +25,7 @@
 
 - **Download IPAs from the App Store** and choose the latest or an older available version.
 - **Search across regions** by app name, link, numeric ID or bundle ID. Compare versions and builds.
-- **Sign in with your Apple Account** using two-factor authentication and save favorites.
+- **Sign in with your Apple Account** using two-factor authentication.
 - **Manage Normal IPA and Decrypted IPA files** in separate lists. Track downloads, search, export or delete in bulk.
 - **Decrypt authorized apps on supported devices**, review signing settings, sign and install.
 - **Choose from 19 languages**, follow the device language and switch between light and dark mode.
@@ -36,7 +36,6 @@
 - **Search** by app name, App Store link, numeric ID or bundle ID. Reopen recent searches or clear the list.
 - **Explore regional catalogs** without changing your Apple Account region. Apple determines which versions your account can download.
 - **Compare releases** using version numbers, build numbers and version IDs when available. Choose the latest release or an older version.
-- **Save favorites** from the version screen to find an app again without repeating a search.
 
 </details>
 
@@ -72,7 +71,7 @@ GDecrypted offers on-device decryption for authorized apps on compatible configu
 <summary><strong>Account and preferences</strong></summary>
 
 - Sign in with an Apple Account, confirm two-factor authentication, request another code, switch accounts or sign out.
-- Restore a saved session. Signing out keeps favorites and downloaded IPAs on the device.
+- Restore a saved session. Signing out keeps downloaded IPAs on the device.
 - Use the iPad sidebar or compact navigation. Follow the system appearance or choose light or dark mode.
 - Manage automatic cleanup in Settings. Debug builds also include a console for reviewing, sharing and clearing session diagnostics.
 
