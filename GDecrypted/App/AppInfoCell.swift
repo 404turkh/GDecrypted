@@ -11,24 +11,24 @@ public struct AppInfoCell: View {
     public var body: some View {
         let layout = typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14))
-            : AnyLayout(HStackLayout(spacing: 18))
+            : AnyLayout(HStackLayout(spacing: 14))
         layout {
             Image("BrandMark")
                 .resizable().scaledToFit()
-                .frame(width: 64, height: 64)
-                .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
+                .frame(width: 52, height: 52)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 7) {
+            layout {
                 Text(verbatim: "GDecrypted")
-                    .font(.system(.title2, design: .rounded, weight: .bold))
+                    .font(.headline)
                     .minimumScaleFactor(0.78)
                 Text("Version \(version)")
-                    .font(.subheadline.weight(.medium)).monospacedDigit()
+                    .font(.subheadline).monospacedDigit()
                     .foregroundStyle(.secondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.vertical, 5)
+        .padding(.vertical, 2)
         .accessibilityElement(children: .combine)
     }
 }

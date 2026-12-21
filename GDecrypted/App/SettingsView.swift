@@ -21,7 +21,7 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("Preferences") {
+                Section {
                     Picker(selection: $displayMode) {
                         Text("System").tag("system")
                         Text("Light").tag("light")
@@ -39,15 +39,6 @@ struct SettingsView: View {
                         Label { Text("Language".localized) } icon: { SymbolTile(name: "globe") }
                     }
                     .pickerStyle(.navigationLink)
-                }.listRowBackground(AppPalette.panel)
-                Section {
-                    Toggle(isOn: $autoCleanApp) {
-                        Label { Text("Auto-Clean App".localized) } icon: { SymbolTile(name: "sparkles") }
-                    }
-                } footer: {
-                    Text("Auto-Clean Description".localized)
-                }.listRowBackground(AppPalette.panel)
-                Section {
                     NavigationLink {
                         DeviceSetupView()
                     } label: {
@@ -60,11 +51,18 @@ struct SettingsView: View {
                         Label { Text("Debug console") } icon: { SymbolTile(name: "chevron.left.forwardslash.chevron.right") }
                     }
                     #endif
-                } header: {
-                    Text("Tools").font(.headline).foregroundStyle(.secondary).textCase(nil)
+                }.listRowBackground(AppPalette.panel)
+                Section {
+                    Toggle(isOn: $autoCleanApp) {
+                        Label { Text("Auto-Clean App".localized) } icon: { SymbolTile(name: "sparkles") }
+                    }
+                } footer: {
+                    Text("Auto-Clean Description".localized)
                 }.listRowBackground(AppPalette.panel)
                 Section {
                     AppInfoCell()
+                }.listRowBackground(AppPalette.panel)
+                Section {
                     projectLink("5gokturk", "person.crop.circle", "https://github.com/404turkh")
                     projectLink("GitHub", "chevron.left.forwardslash.chevron.right", "https://github.com/404turkh/GDecrypted")
                     Link(destination: URL(string: "https://www.instagram.com/5gokturk/")!) {

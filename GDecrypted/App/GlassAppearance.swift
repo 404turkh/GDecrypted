@@ -6,7 +6,6 @@ enum AppPalette {
     static let canvas = surface(0x000000, light: .systemGroupedBackground)
     static let selection = surface(0x2B2B2D, light: .tertiarySystemFill)
     static let panel = surface(0x1C1C1E, light: .secondarySystemGroupedBackground)
-    static let field = surface(0x1C1C1E, light: .secondarySystemGroupedBackground)
     static let counter = surface(0x252527, light: .quaternarySystemFill)
     static let muted = surface(0x98989F, light: .secondaryLabel)
 
@@ -22,14 +21,23 @@ enum AppPalette {
 
 extension View {
     func glassCanvas() -> some View {
-        self.scrollContentBackground(.hidden)
+        self.listStyle(.insetGrouped)
+            .scrollContentBackground(.hidden)
             .background(AppPalette.canvas.ignoresSafeArea())
-            .environment(\.defaultMinListRowHeight, 48)
+            .scrollDismissesKeyboard(.interactively)
+            .pageSpacing()
+    }
+
+    @ViewBuilder private func pageSpacing() -> some View {
+        if #available(iOS 17.0, *) {
+            self.listSectionSpacing(20).contentMargins(.bottom, 20, for: .scrollContent)
+        } else {
+            self
+        }
     }
 
     func searchSurface() -> some View {
-        self.background(AppPalette.field,
-                        in: Capsule())
+        self.background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
     func glassControl(prominent: Bool = false) -> some View {
@@ -108,5 +116,32 @@ struct LibraryPlaceholder: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 40)
         .accessibilityElement(children: .combine)
+    }
+}
+
+struct ScreenHeading: View {
+    let title: LocalizedStringKey
+    @Binding var collapsed: Bool
+    var accountAction: (() -> Void)? = nil
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Text(title).font(.largeTitle.bold()).lineLimit(1).minimumScaleFactor(0.7)
+                .accessibilityAddTraits(.isHeader)
+            Spacer(minLength: 0)
+            if let accountAction {
+                Button(action: accountAction) {
+                    Image(systemName: "person.fill").font(.system(size: 16))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 32, height: 32).background(AppPalette.panel, in: Circle())
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                }.buttonStyle(.plain).accessibilityLabel("Account")
+            }
+        }
+        .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: accountAction == nil ? 0 : 2,
+                                 trailing: accountAction == nil ? 16 : 12))
+        .listRowSeparator(.hidden).listRowBackground(Color.clear)
+        .onAppear { collapsed = false }
+        .onDisappear { collapsed = true }
     }
 }

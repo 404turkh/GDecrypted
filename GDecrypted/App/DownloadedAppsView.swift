@@ -2,8 +2,6 @@ import SwiftUI
 import UIKit
 
 struct DownloadedAppsView: View {
-    @Environment(\.horizontalSizeClass) private var widthClass
-    @Environment(\.dynamicTypeSize) private var typeSize
     var embedded = false
     @EnvironmentObject var appData: AppData
     @Environment(\.dismiss) private var dismiss
@@ -109,11 +107,9 @@ struct DownloadedAppsView: View {
                 if records.isEmpty {
                     emptyShelf.listRowBackground(Color.clear).listRowSeparator(.hidden)
                 } else {
-                    LazyVGrid(columns: columns, alignment: .leading, spacing: 16) {
-                        ForEach(records) { record in downloadRow(record) }
+                    ForEach(records) { record in
+                        Section { downloadRow(record) }
                     }
-                    .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 18, trailing: 16))
-                    .listRowBackground(Color.clear).listRowSeparator(.hidden)
                 }
             }
             .navigationTitle("Library")
@@ -128,9 +124,7 @@ struct DownloadedAppsView: View {
                 if running { query = "" }
             }
             .navigationBarTitleDisplayMode(.inline)
-            .listStyle(.plain)
-            .scrollContentBackground(.hidden)
-            .background(AppPalette.canvas)
+            .glassCanvas()
             .toolbar {
                 if embedded {
                     ToolbarItem(placement: .primaryAction) {
@@ -209,10 +203,6 @@ struct DownloadedAppsView: View {
             .onAppear { appData.restoreDownloadedIPA() }
         }
     }
-    private var columns: [GridItem] {
-        let count = widthClass == .regular && !typeSize.isAccessibilitySize ? 2 : 1
-        return Array(repeating: GridItem(.flexible(), spacing: 20, alignment: .leading), count: count)
-    }
 
     private var emptyShelf: some View {
         let unlocked = shelf == .decrypted
@@ -242,9 +232,9 @@ struct LibraryArtwork: View {
             image.resizable().scaledToFit()
         } placeholder: {
             Image(systemName: record.isDecrypted ? "lock.open.fill" : "shippingbox.fill").font(.title2).foregroundStyle(.secondary)
-                .frame(width: 57, height: 57).background(AppPalette.panel)
+                .frame(width: 64, height: 64).background(AppPalette.panel)
         }
-        .frame(width: 57, height: 57)
+        .frame(width: 64, height: 64)
         .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
         .accessibilityHidden(true)
     }
@@ -262,7 +252,7 @@ private struct LibraryActionRow: View {
 
     var body: some View {
         Button { showingActions = true } label: {
-            HStack(spacing: 10) {
+            HStack(spacing: 14) {
                 LibraryArtwork(record: record)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(record.appName).font(.headline).foregroundStyle(.primary)
@@ -274,9 +264,8 @@ private struct LibraryActionRow: View {
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.forward").font(.footnote).foregroundStyle(.secondary)
             }
-            .padding(13)
+            .padding(.vertical, 4)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(AppPalette.panel, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
             .contentShape(Rectangle())
         }
         .buttonStyle(GlassRowStyle())

@@ -4,6 +4,7 @@ import MapleSAP
 struct ContentView: View {
     @EnvironmentObject var appData: AppData
     @StateObject private var device = DeviceWorkflow.shared
+    @State private var accountCollapsed = false
     @State private var confirmLogout = false
 
     @Environment(\.horizontalSizeClass) private var width
@@ -22,26 +23,31 @@ struct ContentView: View {
                 get: { appData.selectedTab },
                 set: { if let tab = $0 { appData.selectedTab = tab } }
             )) {
-                ForEach(AppTab.destinations, id: \.self) { tab in
-                    tab.label
-                        .frame(minHeight: 42)
-                        .tag(tab)
+                Section {
+                    ForEach(AppTab.destinations, id: \.self) { tab in
+                        tab.label.tag(tab)
+                    }
                 }
             }
             .listStyle(.sidebar)
             .tint(Color.primary)
             .navigationTitle(Text(verbatim: "GDecrypted"))
             .navigationBarTitleDisplayMode(.inline)
-            .navigationSplitViewColumnWidth(min: 214, ideal: 250, max: 310)
+            .navigationSplitViewColumnWidth(min: 220, ideal: 250, max: 300)
         } detail: {
-            switch appData.selectedTab {
-            case .home: AppSearchView(embedded: true, dashboard: true)
-            case .downloads: DownloadedAppsView(embedded: true)
-            case .search: AppSearchView(embedded: true)
-            case .favourites: FavouritesView(embedded: true)
-            case .account: account
-            case .settings: SettingsView(embedded: true)
+            Group {
+                switch appData.selectedTab {
+                case .home: AppSearchView(embedded: true, dashboard: true)
+                case .downloads: DownloadedAppsView(embedded: true)
+                case .search: AppSearchView(embedded: true)
+                case .favourites: FavouritesView(embedded: true)
+                case .account: account
+                case .settings: SettingsView(embedded: true)
+                }
             }
+            .id(appData.selectedTab)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(AppPalette.canvas)
         }
         .navigationSplitViewStyle(.balanced)
     }
@@ -95,22 +101,23 @@ struct ContentView: View {
     private var profile: some View {
         HStack(spacing: 14) {
             Image(systemName: "person.fill")
-                .font(.title2).foregroundStyle(.secondary)
-                .frame(width: 56, height: 56)
+                .font(.system(size: 30)).foregroundStyle(.secondary)
+                .frame(width: 60, height: 60)
                 .background(AppPalette.selection, in: Circle())
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
-                Text("Apple account").font(.headline)
+                Text("Apple account").font(.title3.weight(.semibold))
                 Text(appData.isAuthenticated ? appData.appleId : "Sign in to choose and download App Store versions.".localized)
                     .font(.subheadline).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-        }.padding(.vertical, 9)
+        }.padding(.vertical, 6)
     }
 
     private var account: some View {
         NavigationStack {
             List {
+                Section { ScreenHeading(title: "Account", collapsed: $accountCollapsed) }
                 if appData.isAuthenticated {
                     Section {
                         profile
@@ -138,8 +145,8 @@ struct ContentView: View {
                 }.listRowBackground(AppPalette.panel)
             }
             .glassCanvas()
-            .navigationTitle("Account")
-            .navigationBarTitleDisplayMode(.large)
+            .navigationTitle(accountCollapsed ? "Account".localized : "")
+            .navigationBarTitleDisplayMode(.inline)
             .alert("Sign out of Apple account?", isPresented: $confirmLogout) {
                 Button("Sign out", role: .destructive) {
                     appData.openVersionsAfterLogin = false

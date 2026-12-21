@@ -118,6 +118,7 @@ struct HomeSections: View {
 
 struct FavouriteArtwork: View {
     let app: FavouriteApp
+    var size: CGFloat = 46
     @State private var artwork: URL?
 
     var body: some View {
@@ -126,8 +127,8 @@ struct FavouriteArtwork: View {
         } placeholder: {
             Image(systemName: "app.fill").font(.title).foregroundStyle(.secondary)
         }
-        .frame(width: 46, height: 46)
-        .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
+        .frame(width: size, height: size)
+        .clipShape(RoundedRectangle(cornerRadius: size * 0.22, style: .continuous))
         .accessibilityHidden(true)
         .task(id: app.bundleId) {
             artwork = nil

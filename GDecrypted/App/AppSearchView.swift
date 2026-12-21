@@ -26,6 +26,7 @@ struct AppSearchView: View {
     @State private var preview: ITunesApp?
     @State private var pendingLink: String?
     @AppStorage("recentAppNames") private var history = Data()
+    @State private var collapsed = false
     @FocusState private var focused: Bool
     private var recent: [String] {
         (try? JSONDecoder().decode([String].self, from: history)) ?? []
@@ -54,8 +55,13 @@ struct AppSearchView: View {
         NavigationStack {
             List {
                 Section {
-                    HStack {
-                        Image(systemName: "magnifyingglass").foregroundStyle(.primary).font(.body.weight(.semibold))
+                    if embedded {
+                        ScreenHeading(title: dashboard && query.isEmpty ? "Home" : "App Store", collapsed: $collapsed) {
+                            appData.selectedTab = .account
+                        }
+                    }
+                    HStack(spacing: 8) {
+                        Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
                         TextField("App name, link, ID or bundle ID", text: $query, prompt: Text("App name, link, ID or bundle ID").foregroundColor(AppPalette.muted))
                             .autocorrectionDisabled().textInputAutocapitalization(.never)
                             .focused($focused)
@@ -67,7 +73,7 @@ struct AppSearchView: View {
                         }
                     }
                     .frame(minHeight: 44)
-                    .padding(.horizontal, 16)
+                    .padding(.leading, 14).padding(.trailing, 6)
                     .searchSurface()
                     .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
                     .listRowBackground(Color.clear)
@@ -78,14 +84,14 @@ struct AppSearchView: View {
                     }
                     CatalogFilters(tablet: $tablet, region: { showRegion = true })
                         .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets())
+                        .listRowInsets(EdgeInsets(top: 2, leading: 0, bottom: 8, trailing: 0))
                 } footer: {
                     if appData.catalogCountry != appData.accountCountry {
                         Text("Browsing \(regionName(appData.catalogCountry)). Apple decides download access for your account (\(appData.accountCountry.uppercased())).")
                     }
-                }
+                }.listRowSeparator(.hidden).listRowBackground(Color.clear)
                 if query.isEmpty {
-                    Section("Discover") {
+                    Section {
                         ForEach(StoreChart.allCases, id: \.self) { chart in
                             NavigationLink {
                                 ChartBrowser(chart: chart, tablet: $tablet, open: { choose($0, country: appData.catalogCountry) })
@@ -95,9 +101,10 @@ struct AppSearchView: View {
                                 } icon: {
                                     Image(systemName: chart.icon).foregroundStyle(.primary)
                                 }
-                                .frame(minHeight: 36)
                             }
                         }
+                    } header: {
+                        Text("Discover").font(.title3.bold()).foregroundStyle(.primary).textCase(nil)
                     }.listRowBackground(AppPalette.panel)
                     if dashboard {
                         HomeSections(recent: recent, search: { query = $0 }, clear: { history = Data() })
@@ -111,26 +118,27 @@ struct AppSearchView: View {
                     }
                 } else if results.isEmpty && !directInput {
                     LibraryPlaceholder(
-                        icon: query.isEmpty ? "square.grid.2x2.fill" : "magnifyingglass",
-                        title: (query.isEmpty ? "Search App Store" : "No apps found").localized,
-                        detail: (query.isEmpty ? "Find an app, then choose the version to download or install." : "Try another name or region.").localized
+                        icon: "magnifyingglass",
+                        title: "No apps found".localized,
+                        detail: "Try another name or region.".localized
                     )
                     .listRowBackground(Color.clear)
                 }
                 ForEach(results) { app in
-                    Button {
-                        if embedded {
+                    Section {
+                        StoreCard(app: app, rank: nil, details: {
                             focused = false
                             remember(query)
                             ArtworkIndex.save(app)
-                            preview = app
-                        } else { choose(app.trackViewUrl, country: appData.catalogCountry) }
-                    } label: {
-                        StoreCard(app: app, rank: nil)
+                            if embedded { preview = app }
+                            else { choose(app.trackViewUrl, country: appData.catalogCountry) }
+                        }, download: {
+                            remember(query)
+                            ArtworkIndex.save(app)
+                            choose(app.trackViewUrl, country: appData.catalogCountry)
+                        })
+                        .disabled(appData.isDowngrading || appData.storeRequestCount > 0)
                     }
-                    .buttonStyle(.plain)
-                    .storeRow()
-                    .disabled(appData.isDowngrading || appData.storeRequestCount > 0)
                 }
                 if appData.isDowngrading && !(dashboard && query.isEmpty) {
                     Section {
@@ -141,18 +149,19 @@ struct AppSearchView: View {
                 }
             }
             .glassCanvas()
-            .scrollDismissesKeyboard(.immediately)
-            .navigationTitle((dashboard && query.isEmpty ? "Home" : "App Store").localized)
-            .navigationBarTitleDisplayMode(embedded ? .large : .inline)
+            .navigationTitle(embedded && !collapsed ? "" : (dashboard && query.isEmpty ? "Home" : "App Store").localized)
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                if !embedded { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
-                ToolbarItem(placement: .topBarTrailing) {
-                    if embedded {
-                        Button { appData.selectedTab = .account } label: {
-                            Label("Account", systemImage: "person.crop.circle.fill").foregroundStyle(.secondary)
-                        }
-                    } else {
+                if !embedded {
+                    ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
+                    ToolbarItem(placement: .topBarTrailing) {
                         Button { showRegion = true } label: { Label("Catalog region", systemImage: "globe") }
+                    }
+                } else if collapsed {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { appData.selectedTab = .account } label: {
+                            Label("Account", systemImage: "person.crop.circle.fill")
+                        }
                     }
                 }
             }
@@ -318,62 +327,72 @@ private struct CatalogFilters: View {
     }
 
     private func chip(_ title: String, _ icon: String) -> some View {
-        HStack(spacing: 6) {
-            Image(systemName: icon)
+        HStack(spacing: 5) {
+            Image(systemName: icon).font(.caption.weight(.semibold))
             Text(title)
             Image(systemName: "chevron.down").font(.caption2.bold())
         }
-        .font(.subheadline.weight(.medium)).padding(.horizontal, 12).padding(.vertical, 7)
-        .background(AppPalette.panel, in: Capsule()).frame(minHeight: 44)
+        .font(.subheadline.weight(.medium)).padding(.horizontal, 12).frame(minHeight: 32)
+        .background(AppPalette.panel, in: Capsule())
+        .overlay(Capsule().stroke(Color(uiColor: .separator), lineWidth: 0.5))
+        .frame(minHeight: 44).contentShape(Rectangle())
     }
 }
 
 private struct StoreCard: View {
     let app: ITunesApp
     let rank: Int?
+    let details: () -> Void
+    let download: () -> Void
     @Environment(\.dynamicTypeSize) private var size
+
+    private var facts: String {
+        var parts: [String] = []
+        if rank == nil, let version = app.version, !version.isEmpty { parts.append("v" + version) }
+        if let bytes = app.fileSizeBytes.flatMap({ Int64($0) }), bytes > 0 {
+            parts.append(ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file))
+        }
+        return parts.joined(separator: " · ")
+    }
 
     var body: some View {
         let layout = size.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
-            : AnyLayout(HStackLayout(spacing: 12))
+            : AnyLayout(HStackLayout(spacing: 8))
         layout {
-            AsyncImage(url: URL(string: app.artworkUrl100)) { image in
-                image.resizable().scaledToFit()
-            } placeholder: { Image(systemName: "app").font(.title).foregroundStyle(.secondary) }
-            .frame(width: 60, height: 60)
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-            .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(app.trackName).font(.headline).lineLimit(2)
-                Text([rank.map { String($0) }, app.primaryGenreName ?? app.artistName]
-                    .compactMap { $0 }.joined(separator: " · "))
-                    .font(.subheadline).foregroundStyle(.secondary)
-                if let bytes = app.fileSizeBytes.flatMap({ Int64($0) }) {
-                    Text(ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file))
-                        .font(.caption).foregroundStyle(.secondary)
-                }
-                if rank == nil && app.primaryGenreName != nil {
-                    Text(app.artistName).font(.caption).lineLimit(1).foregroundStyle(.secondary)
-                }
-            }.frame(maxWidth: .infinity, alignment: .leading)
-            HStack {
-                Text("Details").font(.subheadline.bold()).lineLimit(1).minimumScaleFactor(0.7)
-                    .padding(.horizontal, 14).padding(.vertical, 7)
-                    .background(AppPalette.selection, in: Capsule()).layoutPriority(1)
-                Image(systemName: "chevron.forward").font(.footnote.bold()).foregroundStyle(.tertiary)
+            Button(action: details) {
+                HStack(spacing: 14) {
+                    AsyncImage(url: URL(string: app.artworkUrl100)) { image in
+                        image.resizable().scaledToFit()
+                    } placeholder: { Image(systemName: "app").font(.title).foregroundStyle(.secondary) }
+                    .frame(width: 64, height: 64)
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(app.trackName).font(.body.weight(.medium)).lineLimit(2)
+                        Text((rank.map { "\($0) · " } ?? "") + (app.primaryGenreName ?? app.artistName))
+                            .font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                        if !facts.isEmpty {
+                            Text(facts).font(.caption).foregroundStyle(.tertiary).lineLimit(1)
+                        }
+                    }
+                }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+            }.accessibilityHint("Details")
+            Button(action: download) {
+                Text("Download").font(.subheadline.bold()).lineLimit(1).minimumScaleFactor(0.75)
+                    .padding(.horizontal, 16).frame(minWidth: 74, minHeight: 30)
+                    .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
+                    .frame(minHeight: 44).contentShape(Rectangle())
+            }.accessibilityHint("Choose version")
+            if !size.isAccessibilitySize {
+                Button(action: details) {
+                    Image(systemName: "chevron.forward").font(.footnote.bold()).foregroundStyle(.tertiary)
+                        .frame(minHeight: 44)
+                }.accessibilityHidden(true)
             }
         }
-        .padding(15)
-        .background(AppPalette.panel, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .contentShape(Rectangle())
-    }
-}
-
-private extension View {
-    func storeRow() -> some View {
-        listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
-            .listRowSeparator(.hidden).listRowBackground(Color.clear)
+        .buttonStyle(.plain)
+        .padding(.vertical, 4)
     }
 }
 
@@ -474,24 +493,24 @@ private struct ChartBrowser: View {
             }
         }
     }
+    private let categories = [(0, "All"), (6014, "Games"), (6017, "Education"), (6016, "Entertainment"), (6007, "Productivity"), (6002, "Utilities")]
+    private var flag: String {
+        data.catalogCountry.uppercased().unicodeScalars.compactMap { UnicodeScalar(127397 + $0.value).map { String($0) } }.joined()
+    }
+    private var summary: String {
+        let category = categories.first { $0.0 == genre }?.1 ?? "All"
+        return [flag + " " + regionName(data.catalogCountry), tablet ? "iPadOS" : "iOS", category.localized].joined(separator: " · ")
+    }
     var body: some View {
         List {
-            if width == .compact || typeSize.isAccessibilitySize {
-                selector.pickerStyle(.menu)
-            } else {
-                selector.pickerStyle(.segmented).storeRow()
-            }
-            CatalogFilters(tablet: $tablet, region: { region = true }).storeRow()
-            Picker("Category", selection: $genre) {
-                Text("All").tag(0)
-                Text("Games").tag(6014)
-                Text("Education").tag(6017)
-                Text("Entertainment").tag(6016)
-                Text("Productivity").tag(6007)
-                Text("Utilities").tag(6002)
-            }
+            Section {
+                Group {
+                    if typeSize.isAccessibilitySize || width == .compact { selector.pickerStyle(.menu) }
+                    else { selector.pickerStyle(.segmented) }
+                }.listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0)).listRowBackground(Color.clear)
+            } footer: { Text(summary) }
             if loading {
-                ProgressView().frame(maxWidth: .infinity).storeRow()
+                ProgressView().frame(maxWidth: .infinity).listRowBackground(Color.clear)
             } else if rows.isEmpty {
                 Section {
                     Text("Store lookup failed. Please try again.").foregroundStyle(.secondary)
@@ -499,18 +518,43 @@ private struct ChartBrowser: View {
                 }
             } else {
                 ForEach(rows) { item in
-                    Button {
-                        ArtworkIndex.save(item.app)
-                        preview = item.app
-                    } label: { StoreCard(app: item.app, rank: item.rank) }
-                    .buttonStyle(.plain).storeRow()
-                    .disabled(data.isDowngrading || data.storeRequestCount > 0)
+                    Section {
+                        StoreCard(app: item.app, rank: item.rank, details: {
+                            ArtworkIndex.save(item.app)
+                            preview = item.app
+                        }, download: {
+                            ArtworkIndex.save(item.app)
+                            open(item.app.trackViewUrl)
+                        })
+                        .disabled(data.isDowngrading || data.storeRequestCount > 0)
+                    }
                 }
             }
         }
         .glassCanvas()
         .navigationTitle(chart.title.localized)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button { region = true } label: {
+                    Text(verbatim: flag).font(.title3).frame(minWidth: 44, minHeight: 44)
+                }.accessibilityLabel("Catalog region")
+            }
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Menu {
+                    Picker("App Store", selection: $tablet) {
+                        Text(verbatim: "iOS").tag(false)
+                        Text(verbatim: "iPadOS").tag(true)
+                    }
+                    Picker("Category", selection: $genre) {
+                        ForEach(categories.indices, id: \.self) { i in Text(categories[i].1.localized).tag(categories[i].0) }
+                    }
+                } label: {
+                    Image(systemName: genre == 0 ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill")
+                        .frame(minWidth: 44, minHeight: 44)
+                }.accessibilityLabel("Category")
+            }
+        }
         .sheet(isPresented: $region) { CatalogRegionView() }
         .sheet(item: $preview, onDismiss: {
             if let link = pending { pending = nil; open(link) }

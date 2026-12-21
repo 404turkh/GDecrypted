@@ -53,11 +53,11 @@ struct FavouriteAppCell: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .top) {
-                FavouriteArtwork(app: favourite)
+            HStack(spacing: 14) {
+                FavouriteArtwork(app: favourite, size: 64)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(favourite.appName)
-                        .font(.headline)
+                        .font(.body.weight(.medium)).lineLimit(2)
                     Text(favourite.bundleId)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
