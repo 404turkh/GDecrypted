@@ -8,47 +8,31 @@ struct ContentView: View {
 
     @Environment(\.horizontalSizeClass) private var width
 
-    @available(iOS 18.0, *)
-    private var tabletTabs: some View {
-        TabView(selection: $appData.selectedTab) {
-            Tab(value: AppTab.home) { AppSearchView(embedded: true, dashboard: true) } label: { Label("Home", image: "GDHome") }
-            Tab(value: AppTab.downloads) { DownloadedAppsView(embedded: true) } label: { Label("Library", image: "GDLibrary") }
-            Tab(value: AppTab.search) { AppSearchView(embedded: true) } label: { Label("App Store", image: "GDSearch") }
-            Tab(value: AppTab.favourites) { FavouritesView(embedded: true) } label: { Label("Favourites", image: "GDStar") }
-            Tab(value: AppTab.account) { account } label: { Label("Account", image: "GDAccount") }
-            Tab(value: AppTab.settings) { SettingsView(embedded: true) } label: { Label("Settings", image: "GDSettings") }
-        }
-        .tabViewStyle(.sidebarAdaptable)
-    }
-
     @ViewBuilder private var navigation: some View {
         if width == .regular {
-            if #available(iOS 18.0, *) {
-                tabletTabs
-            } else {
-                classicSidebar
-            }
+            sidebar
         } else {
             compactTabs
         }
     }
 
-    private var classicSidebar: some View {
+    private var sidebar: some View {
         NavigationSplitView {
             List(selection: Binding<AppTab?>(
                 get: { appData.selectedTab },
                 set: { if let tab = $0 { appData.selectedTab = tab } }
             )) {
-                Label("Home", image: "GDHome").tag(AppTab.home)
-                Label("Library", image: "GDLibrary").tag(AppTab.downloads)
-                Label("App Store", image: "GDSearch").tag(AppTab.search)
-                Label("Favourites", image: "GDStar").tag(AppTab.favourites)
-                Label("Account", image: "GDAccount").tag(AppTab.account)
-                Label("Settings", image: "GDSettings").tag(AppTab.settings)
+                ForEach(AppTab.destinations, id: \.self) { tab in
+                    tab.label
+                        .frame(minHeight: 42)
+                        .tag(tab)
+                }
             }
             .listStyle(.sidebar)
+            .tint(Color.primary)
             .navigationTitle(Text(verbatim: "GDecrypted"))
-            .navigationSplitViewColumnWidth(min: 225, ideal: 274, max: 320)
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationSplitViewColumnWidth(min: 214, ideal: 250, max: 310)
         } detail: {
             switch appData.selectedTab {
             case .home: AppSearchView(embedded: true, dashboard: true)
@@ -68,16 +52,17 @@ struct ContentView: View {
             set: { appData.selectedTab = $0 }
         )) {
             AppSearchView(embedded: true, dashboard: true)
-                .tabItem { Label("Home", image: "GDHome") }.tag(AppTab.home)
+                .tabItem { AppTab.home.label }.tag(AppTab.home)
             DownloadedAppsView(embedded: true)
-                .tabItem { Label("Library", image: "GDLibrary") }.tag(AppTab.downloads)
+                .tabItem { AppTab.downloads.label }.tag(AppTab.downloads)
             FavouritesView(embedded: true)
-                .tabItem { Label("Favourites", image: "GDStar") }.tag(AppTab.favourites)
+                .tabItem { AppTab.favourites.label }.tag(AppTab.favourites)
             account
-                .tabItem { Label("Account", image: "GDAccount") }.tag(AppTab.account)
+                .tabItem { AppTab.account.label }.tag(AppTab.account)
             SettingsView(embedded: true)
-                .tabItem { Label("Settings", image: "GDSettings") }.tag(AppTab.settings)
+                .tabItem { AppTab.settings.label }.tag(AppTab.settings)
         }
+        .tint(Color.primary)
     }
 
     var body: some View {
@@ -107,27 +92,53 @@ struct ContentView: View {
         }
     }
 
+    private var profile: some View {
+        HStack(spacing: 14) {
+            Image(systemName: "person.fill")
+                .font(.title2).foregroundStyle(.secondary)
+                .frame(width: 56, height: 56)
+                .background(AppPalette.selection, in: Circle())
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Apple account").font(.headline)
+                Text(appData.isAuthenticated ? appData.appleId : "Sign in to choose and download App Store versions.".localized)
+                    .font(.subheadline).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }.padding(.vertical, 9)
+    }
+
     private var account: some View {
         NavigationStack {
             List {
                 if appData.isAuthenticated {
-                    Section("Signed in") {
-                        Label(appData.appleId, image: "GDAccount")
+                    Section {
+                        profile
                         LabeledContent("Account region", value: appData.accountCountry.uppercased())
-                    }
+                    }.listRowBackground(AppPalette.panel)
                     Section {
                         Button("Sign out", role: .destructive) { confirmLogout = true }
                             .disabled(appData.isAuthenticating || appData.isDowngrading || appData.storeRequestCount > 0 || appData.showStoreVersions)
-                    } footer: {
-                        Text("Signing out keeps your favourites and downloaded IPAs.")
-                    }
+                    }.listRowBackground(AppPalette.panel)
                 } else {
-                    LoginSection
+                    Section { profile }.listRowBackground(AppPalette.panel)
+                    loginSection
                     Section { NavigationButtons().listRowBackground(Color.clear).listRowInsets(EdgeInsets()) }
                 }
+                Section {
+                    ForEach([AppTab.downloads, .favourites, .settings], id: \.self) { tab in
+                        Button { appData.selectedTab = tab } label: {
+                            HStack {
+                                tab.label
+                                Spacer()
+                                Image(systemName: "chevron.forward").font(.footnote.bold()).foregroundStyle(.tertiary)
+                            }
+                        }.buttonStyle(GlassRowStyle())
+                    }
+                }.listRowBackground(AppPalette.panel)
             }
             .glassCanvas()
-            .navigationTitle("Apple account")
+            .navigationTitle("Account")
             .navigationBarTitleDisplayMode(.large)
             .alert("Sign out of Apple account?", isPresented: $confirmLogout) {
                 Button("Sign out", role: .destructive) {
@@ -141,9 +152,9 @@ struct ContentView: View {
         }
     }
 
-    private var LoginSection: some View {
+    private var loginSection: some View {
         Group {
-            Section(header: Label("Login", systemImage: "icloud"), footer: Text("Sign in to choose and download App Store versions.")) {
+            Section {
                 VStack {
                     TextField("Apple ID".localized, text: $appData.appleId)
                         .modifier(AccountFieldStyle())
@@ -152,7 +163,7 @@ struct ContentView: View {
                         .textInputAutocapitalization(.never)
                         .keyboardType(.emailAddress)
                         .textContentType(.username)
-                    
+
                     HStack {
                         if appData.showPassword {
                             TextField("Password".localized, text: $appData.password)
@@ -169,7 +180,7 @@ struct ContentView: View {
                                 .autocorrectionDisabled()
                                 .textInputAutocapitalization(.never)
                         }
-                        
+
                         Button(action: {
                             appData.showPassword.toggle()
                         }) {
@@ -211,7 +222,7 @@ struct ContentView: View {
                         .glassControl(prominent: true)
                         .disabled(appData.isAuthenticating || appData.isCodeResendCoolingDown || !appData.signInForm.canRequestNewCode)
                         Button { appData.changeAppleAccount() } label: {
-                            Label("Change Apple ID", image: "GDAccount")
+                            Label("Change Apple ID", systemImage: "person.crop.circle")
                                 .frame(maxWidth: .infinity, minHeight: 28)
                         }
                         .glassControl()
@@ -225,7 +236,7 @@ struct ContentView: View {
             }
         }
     }
-    
+
 }
 
 #Preview {
@@ -242,5 +253,20 @@ private struct AccountFieldStyle: ViewModifier {
             .padding()
             .background(Color(uiColor: .quaternarySystemFill), in: RoundedRectangle(cornerRadius: 16))
             .opacity(enabled ? 1 : 0.6)
+    }
+}
+
+private extension AppTab {
+    static var destinations: [AppTab] { [.home, .downloads, .search, .favourites, .account, .settings] }
+
+    @MainActor @ViewBuilder var label: some View {
+        switch self {
+        case .home: Label("Home", systemImage: "house.fill")
+        case .downloads: Label("Library", systemImage: "arrow.down.circle.fill")
+        case .search: Label("App Store", systemImage: "magnifyingglass")
+        case .favourites: Label("Favourites", systemImage: "star.fill")
+        case .account: Label("Account", systemImage: "person.crop.circle.fill")
+        case .settings: Label("Settings", systemImage: "gearshape.fill")
+        }
     }
 }

@@ -1,4 +1,3 @@
-// iPadN SAP runtime integration support.
 // Upstream code: mengangs/ipadn @ 70f2ac36e7f87cacf82a45b58e6fa27ed23ecb80 (GPL-2.0-or-later).
 import Foundation
 import Security
@@ -118,7 +117,7 @@ enum GDecryptedSAPAssets {
         let fileManager = FileManager.default
         guard let archive = Bundle.main.url(forResource: "SAPRuntime", withExtension: "zip") else { return nil }
         let root = fileManager.urls(for: .cachesDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("GDecrypted-iPadN-SAP-70f2ac36", isDirectory: true)
+            .appendingPathComponent("GDecrypted-SAP-70f2ac36", isDirectory: true)
         let index = root.appendingPathComponent("index.html")
         let wasm = root.appendingPathComponent("sap.wasm")
         if fileManager.fileExists(atPath: index.path) && fileManager.fileExists(atPath: wasm.path) {

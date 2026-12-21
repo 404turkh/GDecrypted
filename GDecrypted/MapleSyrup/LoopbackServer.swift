@@ -72,7 +72,7 @@ final class GDecryptedSAPLog: @unchecked Sendable {
 }
 
 final class GDecryptedSAPLoopbackServer: @unchecked Sendable {
-    private let queue = DispatchQueue(label: "iPadn.loopback")
+    private let queue = DispatchQueue(label: "GDecrypted.loopback")
     private let lock = NSLock()
     private var listener: NWListener?
     private var starters: [CheckedContinuation<Void, Error>] = []
@@ -176,7 +176,7 @@ final class GDecryptedSAPLoopbackServer: @unchecked Sendable {
                 pending.resume(returning: value)
             }
         }
-        let probeQueue = DispatchQueue(label: "iPadn.loopback.probe")
+        let probeQueue = DispatchQueue(label: "GDecrypted.loopback.probe")
         return await withCheckedContinuation { continuation in
             let probe = Probe(NWConnection(host: "127.0.0.1", port: endpointPort, using: .tcp), continuation)
             probe.connection.stateUpdateHandler = { state in

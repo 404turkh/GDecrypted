@@ -3,7 +3,6 @@ import MapleSAP
 import SwiftUI
 import WebKit
 
-// The iPadN signer loads the verified SAPRuntime.zip archive.
 extension GDecryptedSAPSigner {
     static let shared = GDecryptedSAPSigner()
 }
@@ -27,13 +26,12 @@ struct GDecryptedSAPStoreProof: StoreProofProvider {
     }
 }
 
-// Generate fresh KBSync values with the iPadN WASM signer.
 struct GDecryptedSAPKBSyncGenerator: KBSyncGenerator {
     func generate(identity: MachineIdentity, dsid: UInt64) async throws -> Data {
         let encoded = try await GDecryptedSAPSigner.shared.kbsync(
             guid: identity.guid, dsid: String(dsid), useCache: true)
         guard let blob = Data(base64Encoded: encoded), !blob.isEmpty, blob.count <= 16 << 20 else {
-            throw GDecryptedSAPToolError.message("iPadN returned invalid KBSync data")
+            throw GDecryptedSAPToolError.message("Invalid KBSync data")
         }
         return blob
     }

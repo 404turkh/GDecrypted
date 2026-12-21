@@ -28,8 +28,7 @@ enum AppGroupDecryption {
             Bundle.main.object(forInfoDictionaryKey: "FairPlayAppGroup") as? String ?? ""
         ])
     }
-    // Equivalent to iPadN SigningCapability.resolved: resolve once per signed
-    // process. A profile string is only a candidate, never authorization.
+    // A profile string is only a candidate, never authorization.
     // A successful real write probe proves the container is usable.
     struct Resolution { let identifier: String; let url: URL }
     static let resolution: Resolution? = {

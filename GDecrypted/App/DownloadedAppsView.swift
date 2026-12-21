@@ -42,7 +42,7 @@ struct DownloadedAppsView: View {
                     Section {
                         VStack(alignment: .leading, spacing: 14) {
                             HStack(alignment: .top, spacing: 12) {
-                                Image("GDDownload").font(.title2).foregroundStyle(.tint)
+                                Image(systemName: "arrow.down.circle.fill").font(.title2).foregroundStyle(.tint)
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(appData.activeDownloadName.isEmpty ? "Downloading app".localized : appData.activeDownloadName)
                                         .font(.headline)
@@ -144,7 +144,7 @@ struct DownloadedAppsView: View {
                         Menu {
                             Button("Delete this list", role: .destructive) { batch = records; confirmDeleteAll = true }
                                 .disabled(appData.isDowngrading || device.busy)
-                        } label: { Image("GDMore") }
+                        } label: { Image(systemName: "ellipsis.circle") }
                         .accessibilityLabel("Library actions")
                     }
                 }
@@ -241,7 +241,7 @@ struct LibraryArtwork: View {
         AsyncImage(url: ArtworkIndex.url(for: record.bundleID)) { image in
             image.resizable().scaledToFit()
         } placeholder: {
-            Image(systemName: record.isDecrypted ? "lock.open.fill" : "shippingbox.fill").font(.title2).foregroundStyle(Color.accentColor)
+            Image(systemName: record.isDecrypted ? "lock.open.fill" : "shippingbox.fill").font(.title2).foregroundStyle(.secondary)
                 .frame(width: 57, height: 57).background(AppPalette.panel)
         }
         .frame(width: 57, height: 57)
@@ -272,7 +272,7 @@ private struct LibraryActionRow: View {
                         .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.secondary)
+                Image(systemName: "chevron.forward").font(.footnote).foregroundStyle(.secondary)
             }
             .padding(13)
             .frame(maxWidth: .infinity, alignment: .leading)

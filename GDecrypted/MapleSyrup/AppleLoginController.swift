@@ -245,7 +245,6 @@ final class PreparedAppleLogin {
         let configuration = try await SAPProtocol(transport: sapTransport).bag(identity: identity)
         endpoint = try AuthenticationEndpoint.validate(configuration.authenticationURL)
         progress(.sap)
-        // iPadN WebKit/WASM runtime performs SAP setup, signing and device proof.
         // Its prepared WebView is shared across login and download operations.
         let created = GDecryptedSAPActionSigner(guid: identity.guid)
         signer = created

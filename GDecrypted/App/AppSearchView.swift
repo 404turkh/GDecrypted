@@ -55,7 +55,7 @@ struct AppSearchView: View {
             List {
                 Section {
                     HStack {
-                        Image("GDSearch").foregroundStyle(.primary).font(.body.weight(.semibold))
+                        Image(systemName: "magnifyingglass").foregroundStyle(.primary).font(.body.weight(.semibold))
                         TextField("App name, link, ID or bundle ID", text: $query, prompt: Text("App name, link, ID or bundle ID").foregroundColor(AppPalette.muted))
                             .autocorrectionDisabled().textInputAutocapitalization(.never)
                             .focused($focused)
@@ -72,7 +72,7 @@ struct AppSearchView: View {
                     .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
                     .listRowBackground(Color.clear)
                     if directInput {
-                        Button { choose(query) } label: { Label("Choose version", image: "GDDownload") }
+                        Button { choose(query) } label: { Label("Choose version", systemImage: "arrow.down.circle") }
                             .glassControl(prominent: true)
                             .disabled(appData.isDowngrading || appData.storeRequestCount > 0)
                     }
@@ -95,7 +95,7 @@ struct AppSearchView: View {
                                 } icon: {
                                     Image(systemName: chart.icon).foregroundStyle(.primary)
                                 }
-                                .frame(minHeight: 44)
+                                .frame(minHeight: 36)
                             }
                         }
                     }.listRowBackground(AppPalette.panel)
@@ -135,7 +135,7 @@ struct AppSearchView: View {
                 if appData.isDowngrading && !(dashboard && query.isEmpty) {
                     Section {
                         Button { appData.selectedTab = .downloads } label: {
-                            Label("View download progress", image: "GDDownload")
+                            Label("View download progress", systemImage: "arrow.down.circle")
                         }
                     }
                 }
@@ -149,10 +149,10 @@ struct AppSearchView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     if embedded {
                         Button { appData.selectedTab = .account } label: {
-                            Label("Account", systemImage: "person.crop.circle.fill")
+                            Label("Account", systemImage: "person.crop.circle.fill").foregroundStyle(.secondary)
                         }
                     } else {
-                        Button { showRegion = true } label: { Label("Catalog region", image: "GDWorld") }
+                        Button { showRegion = true } label: { Label("Catalog region", systemImage: "globe") }
                     }
                 }
             }
@@ -388,8 +388,8 @@ private enum StoreChart: String, CaseIterable, Hashable {
     }
     var icon: String {
         switch self {
-        case .free: return "arrow.down.circle"
-        case .paid: return "creditcard"
+        case .free: return "arrow.down.square"
+        case .paid: return "dollarsign.circle"
         case .grossing: return "chart.line.uptrend.xyaxis"
         }
     }

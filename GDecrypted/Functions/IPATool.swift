@@ -1,5 +1,3 @@
-// The local Go library handles streaming IPA
-// inspection and packaging; SAP and KBSync use iPadN WebKit/WASM.
 import Foundation
 import MapleSAP
 
