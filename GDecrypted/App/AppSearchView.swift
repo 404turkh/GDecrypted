@@ -17,6 +17,8 @@ struct ITunesApp: Codable, Identifiable {
     var version: String?
     var fileSizeBytes: String?
     let primaryGenreName: String?
+    var price: Double?
+    var minimumOsVersion: String?
 }
 
 struct AppSearchView: View {
@@ -40,6 +42,7 @@ struct AppSearchView: View {
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject var appData: AppData
     @State private var query = ""
+    @State private var filters = CatalogOptions()
     @State private var results: [ITunesApp] = []
     @State private var isSearching = false
     @State private var searchError = ""
@@ -82,7 +85,7 @@ struct AppSearchView: View {
                             .glassControl(prominent: true)
                             .disabled(appData.isDowngrading || appData.storeRequestCount > 0)
                     }
-                    CatalogFilters(tablet: $tablet, region: { showRegion = true })
+                    CatalogFilters(tablet: $tablet, region: { showRegion = true }, filters: $filters, genres: Array(Set(results.compactMap(\.primaryGenreName))).sorted())
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets(top: 2, leading: 0, bottom: 8, trailing: 0))
                 } footer: {
@@ -124,7 +127,8 @@ struct AppSearchView: View {
                     )
                     .listRowBackground(Color.clear)
                 }
-                ForEach(results) { app in
+                if !results.isEmpty && !results.contains(where: filters.matches) { Text("No apps found") }
+                ForEach(results.filter(filters.matches)) { app in
                     Section {
                         StoreCard(app: app, rank: nil, details: {
                             focused = false
@@ -137,7 +141,6 @@ struct AppSearchView: View {
                             ArtworkIndex.save(app)
                             choose(app.trackViewUrl, country: appData.catalogCountry)
                         })
-                        .disabled(appData.isDowngrading || appData.storeRequestCount > 0)
                     }
                 }
                 if appData.isDowngrading && !(dashboard && query.isEmpty) {
@@ -288,10 +291,32 @@ enum ArtworkIndex {
     }
 }
 
+private struct CatalogOptions: Equatable {
+    var genre = ""
+    var price = 0
+    var limit = 0
+    var compatible = false
+
+    func matches(_ item: ITunesApp) -> Bool {
+        if !genre.isEmpty && item.primaryGenreName != genre { return false }
+        if price == 1 && item.price != 0 { return false }
+        if price == 2 && (item.price ?? 0) <= 0 { return false }
+        if limit > 0 {
+            guard let bytes = Int(item.fileSizeBytes ?? ""), bytes <= limit * 1_000_000 else { return false }
+        }
+        if compatible {
+            guard let os = item.minimumOsVersion, UIDevice.current.systemVersion.compare(os, options: .numeric) != .orderedAscending else { return false }
+        }
+        return true
+    }
+}
+
 private struct CatalogFilters: View {
     @EnvironmentObject var data: AppData
     @Binding var tablet: Bool
     let region: () -> Void
+    @Binding var filters: CatalogOptions
+    let genres: [String]
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -322,6 +347,25 @@ private struct CatalogFilters: View {
                 } label: {
                     chip(tablet ? "iPadOS" : "iOS", tablet ? "ipad" : "iphone")
                 }
+                Menu {
+                    Picker("Category", selection: $filters.genre) {
+                        Text("All").tag("")
+                        ForEach(genres, id: \.self) { Text($0).tag($0) }
+                    }
+                    Picker("Price", selection: $filters.price) {
+                        Text("All").tag(0)
+                        Text("Free").tag(1)
+                        Text("Paid").tag(2)
+                    }
+                    Picker("Size", selection: $filters.limit) {
+                        Text("All").tag(0)
+                        ForEach([50, 100, 250, 500, 1000], id: \.self) { Text(verbatim: "\($0) MB").tag($0) }
+                    }
+                    Toggle("Compatible OS", isOn: $filters.compatible)
+                    Button("Reset") { filters = CatalogOptions() }
+                } label: {
+                    chip("Filters".localized, filters == CatalogOptions() ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill")
+                }
             }.buttonStyle(.borderless).foregroundStyle(.primary)
         }
     }
@@ -340,6 +384,7 @@ private struct CatalogFilters: View {
 }
 
 private struct StoreCard: View {
+    @EnvironmentObject private var data: AppData
     let app: ITunesApp
     let rank: Int?
     let details: () -> Void
@@ -377,18 +422,30 @@ private struct StoreCard: View {
                         }
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
-            }.accessibilityHint("Details")
+            }.accessibilityHint("Details").disabled(data.isDowngrading || data.storeRequestCount > 0)
             Button(action: download) {
                 Text("Download").font(.subheadline.bold()).lineLimit(1).minimumScaleFactor(0.75)
                     .padding(.horizontal, 16).frame(minWidth: 74, minHeight: 30)
                     .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
                     .frame(minHeight: 44).contentShape(Rectangle())
-            }.accessibilityHint("Choose version")
+            }.accessibilityHint("Choose version").disabled(data.isDowngrading || data.storeRequestCount > 0)
+            if data.isAuthenticated && app.price == 0 {
+                let queued = data.queue.contains { $0.id == app.id } || (data.isDowngrading && data.activeDownloadName == app.trackName)
+                Button {
+                    data.queue.append(app)
+                    data.advanceQueue()
+                } label: {
+                    Image(systemName: queued ? "checkmark.circle.fill" : "text.badge.plus")
+                        .help("Queue latest version")
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                }.disabled(queued || data.showStoreVersions)
+                    .accessibilityLabel("Queue latest version")
+            }
             if !size.isAccessibilitySize {
                 Button(action: details) {
                     Image(systemName: "chevron.forward").font(.footnote.bold()).foregroundStyle(.tertiary)
                         .frame(minHeight: 44)
-                }.accessibilityHidden(true)
+                }.accessibilityHidden(true).disabled(data.isDowngrading || data.storeRequestCount > 0)
             }
         }
         .buttonStyle(.plain)
@@ -526,7 +583,6 @@ private struct ChartBrowser: View {
                             ArtworkIndex.save(item.app)
                             open(item.app.trackViewUrl)
                         })
-                        .disabled(data.isDowngrading || data.storeRequestCount > 0)
                     }
                 }
             }

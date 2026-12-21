@@ -37,6 +37,14 @@ nonisolated final class CDNDownload: NSObject, URLSessionDownloadDelegate, @unch
             }
         }, onCancel: { self.cancel() })
     }
+    func setPaused(_ paused: Bool) {
+        lock.lock()
+        let active = task
+        lock.unlock()
+        if paused, active?.state == .running { active?.suspend() }
+        if !paused, active?.state == .suspended { active?.resume() }
+    }
+
     private func cancel() {
         lock.lock(); cancelled = true; let task = task; lock.unlock(); task?.cancel()
     }

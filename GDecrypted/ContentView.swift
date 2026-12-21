@@ -115,10 +115,23 @@ struct ContentView: View {
         NavigationStack {
             List {
                 Section { ScreenHeading(title: "Account", collapsed: $accountCollapsed) }
+                if !appData.profiles.isEmpty {
+                    Section("Accounts") {
+                        ForEach(appData.profiles.keys.sorted(), id: \.self) { id in
+                            Button(appData.profiles[id] ?? id) { appData.switchProfile(id) }
+                                .swipeActions {
+                                    Button("Sign out", role: .destructive) { appData.forgetProfile(id) }
+                                }
+                        }
+                    }.disabled(!appData.canSwitch)
+                }
                 if appData.isAuthenticated {
                     Section {
                         profile
                         LabeledContent("Account region", value: appData.accountCountry.uppercased())
+                        NavigationLink { PurchaseList() } label: { Label("Purchased", systemImage: "bag") }
+                        Button { appData.switchProfile(nil) } label: { Label("Add account", systemImage: "person.badge.plus") }
+                            .disabled(!appData.canSwitch)
                     }.listRowBackground(AppPalette.panel)
                     Section {
                         Button("Sign out", role: .destructive) { confirmLogout = true }

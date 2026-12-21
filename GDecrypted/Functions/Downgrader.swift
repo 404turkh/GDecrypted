@@ -26,7 +26,12 @@ extension AppData {
         downgradeProgressDetail = "Preparing download…"
 
         storeTask = Task {
-            defer { storeTask = nil; isDowngrading = false; showsDowngradeProgress = false }
+            defer {
+                storeTask = nil
+                isDowngrading = false
+                showsDowngradeProgress = false
+                if !installWhenReady && !decryptWhenReady { advanceQueue() }
+            }
             let fm = FileManager.default
             let scratch = fm.temporaryDirectory.appendingPathComponent("store-" + UUID().uuidString, isDirectory: true)
             defer { try? fm.removeItem(at: scratch) }
@@ -47,6 +52,8 @@ extension AppData {
                                 self.downgradeProgressDetail = expected > 0 ? "\(written / 1_048_576) / \(expected / 1_048_576) MiB" : "\(written / 1_048_576) MiB"
                             }
                         }
+                        transfer = downloader
+                        defer { transfer = nil; paused = false }
                         received = try await downloader.run(descriptor.url)
                         break
                     } catch {

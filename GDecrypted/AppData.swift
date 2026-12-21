@@ -112,6 +112,10 @@ final class AppData: ObservableObject {
     @Published var completedDownloads: [DownloadRecord] = []
     @Published var storeError = ""
     @Published var storeRequestCount = 0
+    @Published var queue: [ITunesApp] = []
+    @Published var transfer: CDNDownload?
+    @Published var paused = false
+    @Published var profiles: [String: String] = [:]
     var storeTask: Task<Void, Never>?
     @Published var isDowngrading: Bool = false
     

@@ -21,6 +21,7 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             List {
+                ExtraPreferences()
                 Section {
                     Picker(selection: $displayMode) {
                         Text("System").tag("system")

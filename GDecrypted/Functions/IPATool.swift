@@ -38,6 +38,7 @@ final class IPATool {
             let result = try await current.descriptor(app: app, externalVersionID: version)
             // The validated -128 Apple response may correct the storefront.
             account = await current.currentAccount()
+            AppData.shared.trackLicense(app, account)
             return result
         }
         catch {

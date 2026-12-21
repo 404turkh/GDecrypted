@@ -14,7 +14,7 @@ struct GDecryptedApp: App {
     
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ProtectedRoot()
                 .tint(AppPalette.accent)
                 .preferredColorScheme(displayMode == "dark" ? .dark : (displayMode == "light" ? .light : nil))
                 .overlay(alignment: .bottomTrailing) {
@@ -35,20 +35,6 @@ struct GDecryptedApp: App {
                     }
                     // Warm up WebKit before the next login.
                     if !appData.isAuthenticated { sap.prewarm() }
-                }
-                .onOpenURL { schemedURL in
-                    if ["device-result", "device-cancelled"].contains(schemedURL.host ?? "") {
-                        // Ignore callbacks from versions that used an external helper.
-                        return
-                    }
-                    let rawURL = schemedURL.absoluteString
-                        .replacingOccurrences(of: "gdecrypted:", with: "")
-                    if let appLink = rawURL.removingPercentEncoding {
-                        appData.openAppSelection(appLink)
-                        #if DEBUG
-                        print("Successfully received app link! \(appLink)")
-                        #endif
-                    }
                 }
         }
     }

@@ -36,6 +36,14 @@ struct DownloadedAppsView: View {
     private func library(_ records: [DownloadRecord]) -> some View {
         NavigationStack {
             List {
+                if !appData.queue.isEmpty {
+                    Section("Download queue") {
+                        ForEach(appData.queue) { item in Text(item.trackName) }
+                            .onDelete { appData.queue.remove(atOffsets: $0) }
+                        if !appData.isDowngrading { Button("Resume") { appData.advanceQueue() } }
+                        Button("Clear queue", role: .destructive) { appData.queue.removeAll() }
+                    }
+                }
                 if appData.isDowngrading {
                     Section {
                         VStack(alignment: .leading, spacing: 14) {
@@ -47,6 +55,15 @@ struct DownloadedAppsView: View {
                                     Text(appData.downloadPhaseLabel.localized).font(.subheadline).foregroundStyle(AppPalette.muted)
                                 }
                                 Spacer(minLength: 0)
+                                if let transfer = appData.transfer {
+                                    Button {
+                                        appData.paused.toggle()
+                                        transfer.setPaused(appData.paused)
+                                    } label: {
+                                        Image(systemName: appData.paused ? "play.circle.fill" : "pause.circle.fill")
+                                            .font(.title2).frame(width: 44, height: 44)
+                                    }.buttonStyle(.borderless).accessibilityLabel(appData.paused ? "Resume" : "Pause")
+                                }
                                 Button { appData.storeTask?.cancel() } label: {
                                     Image(systemName: "xmark.circle.fill").font(.title2).foregroundStyle(.secondary)
                                         .frame(minWidth: 44, minHeight: 44)
@@ -314,6 +331,10 @@ private struct LibraryInfoSheet: View {
                     LabeledContent("Bundle ID", value: record.bundleID).textSelection(.enabled)
                     LabeledContent("Version ID", value: record.externalVersionID).textSelection(.enabled)
                     LabeledContent("Download") { Text(record.date, style: .date) }
+                    NavigationLink("IPA inspector") { PackageDetails(record: record) }
+                    if record.exportableFileURL != nil {
+                        NavigationLink("Wi-Fi transfer") { TransferPage(record: record) }
+                    }
                 }
             }
             .glassCanvas()

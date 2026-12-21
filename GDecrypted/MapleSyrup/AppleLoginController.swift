@@ -130,6 +130,7 @@ extension AppData {
     func restoreStoreAccount() {
         guard !didRestoreStoreAccount else { return }
         didRestoreStoreAccount = true
+        reloadProfiles()
         do {
             // Legacy sessions include a password and may use a key file. Discard
             // them without decrypting/importing and require one fresh SAP login.
@@ -150,6 +151,7 @@ extension AppData {
             clearLoginPreparation()
             try KeychainKBSync().clear()
             try KeychainStoreAccount().clear()
+            queue.removeAll()
             try LegacyCredentials.remove()
             ipaTool?.close()
             ipaTool = nil
@@ -195,10 +197,12 @@ extension AppData {
         recordDebugEvent("Authentication stage: \(stage.rawValue)")
         #endif
     }
-    private func applyStoreAccount(_ account: StoreAccount, restored: Bool) {
+    func applyStoreAccount(_ account: StoreAccount, restored: Bool) {
         clearCodeResendCooldown()
         signInForm.authenticated(email: account.email)
         ipaTool = IPATool(account: account)
+        forgetProfile(profileKey(account))
+        reloadProfiles()
         isAuthenticated = true
         applicationStatus = "Signed in. Choose an app to get started."
         applicationIcon = "checkmark.circle.fill"
