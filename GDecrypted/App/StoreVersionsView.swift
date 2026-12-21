@@ -60,7 +60,6 @@ struct StoreVersionsView: View {
     @State private var selected: VersionSelection?
     @State private var showAdvanced = false
     @State private var loadAttempt = 0
-    @State private var confirmSwitch = false
 
     private var differentRegion: Bool {
         guard let country = app?.catalogCountry else { return false }
@@ -92,10 +91,6 @@ struct StoreVersionsView: View {
                             .accessibilityLabel((appData.favourites.contains { $0.bundleId == app.bundleID } ? "Remove from favourites" : "Add to favourites").localized)
                         }
                         regions
-                        if differentRegion && !loading {
-                            Button("Change Apple ID") { confirmSwitch = true }
-                                .disabled(appData.isDowngrading || appData.storeRequestCount > 0)
-                        }
                     }
                 }
                 if loading {
@@ -150,16 +145,6 @@ struct StoreVersionsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .listStyle(.insetGrouped)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { labels.stop(); dismiss() } } }
-            .alert("Sign out of Apple account?", isPresented: $confirmSwitch) {
-                Button("Change Apple ID", role: .destructive) {
-                    labels.stop()
-                    appData.switchAccountForSelection = true
-                    dismiss()
-                }
-                Button("Cancel", role: .cancel) {}
-            } message: {
-                Text("Your favourites and downloaded IPAs will stay on this device.")
-            }
             .sheet(item: $selected) { choice in
                 NavigationStack {
                     Form {

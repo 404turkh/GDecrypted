@@ -12,7 +12,6 @@ final class AppData: ObservableObject {
     @Published var selectedTab: AppTab = .home
     var openVersionsAfterLogin = false
     var selectedCatalogCountry: String?
-    var switchAccountForSelection = false
     @Published var catalogRegion: String = UserDefaults.standard.string(forKey: "catalogRegion") ?? "" {
         didSet { UserDefaults.standard.set(catalogRegion, forKey: "catalogRegion") }
     }
