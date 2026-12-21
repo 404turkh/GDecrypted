@@ -60,6 +60,19 @@ struct StoreVersionsView: View {
     @State private var selected: VersionSelection?
     @State private var showAdvanced = false
     @State private var loadAttempt = 0
+    @State private var confirmSwitch = false
+
+    private var differentRegion: Bool {
+        guard let country = app?.catalogCountry else { return false }
+        return country.lowercased() != appData.accountCountry.lowercased()
+    }
+
+    @ViewBuilder private var regions: some View {
+        if differentRegion, let country = app?.catalogCountry {
+            LabeledContent("Catalog region", value: country.uppercased())
+            LabeledContent("Account region", value: appData.accountCountry.uppercased())
+        }
+    }
     var body: some View {
         NavigationStack {
             List {
@@ -77,6 +90,11 @@ struct StoreVersionsView: View {
                             }
                             .buttonStyle(.borderless)
                             .accessibilityLabel((appData.favourites.contains { $0.bundleId == app.bundleID } ? "Remove from favourites" : "Add to favourites").localized)
+                        }
+                        regions
+                        if differentRegion && !loading {
+                            Button("Change Apple ID") { confirmSwitch = true }
+                                .disabled(appData.isDowngrading || appData.storeRequestCount > 0)
                         }
                     }
                 }
@@ -132,11 +150,22 @@ struct StoreVersionsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .listStyle(.insetGrouped)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { labels.stop(); dismiss() } } }
+            .alert("Sign out of Apple account?", isPresented: $confirmSwitch) {
+                Button("Change Apple ID", role: .destructive) {
+                    labels.stop()
+                    appData.switchAccountForSelection = true
+                    dismiss()
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Your favourites and downloaded IPAs will stay on this device.")
+            }
             .sheet(item: $selected) { choice in
                 NavigationStack {
                     Form {
                         Section {
                             Text(app?.name ?? "App".localized).font(.headline)
+                            regions
                             if let info = labels.info[choice.id] {
                                 Text("Version: \(info.version)")
                                 if let build = info.build { Text("Build: \(build)") }

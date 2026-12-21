@@ -88,7 +88,7 @@ struct AppSearchView: View {
                     Section("Discover") {
                         ForEach(StoreChart.allCases, id: \.self) { chart in
                             NavigationLink {
-                                ChartBrowser(chart: chart, tablet: $tablet, open: { choose($0) })
+                                ChartBrowser(chart: chart, tablet: $tablet, open: { choose($0, country: appData.catalogCountry) })
                             } label: {
                                 Label {
                                     Text(chart.title.localized).font(.body.weight(.medium))
@@ -124,7 +124,7 @@ struct AppSearchView: View {
                             remember(query)
                             ArtworkIndex.save(app)
                             preview = app
-                        } else { choose(app.trackViewUrl) }
+                        } else { choose(app.trackViewUrl, country: appData.catalogCountry) }
                     } label: {
                         StoreCard(app: app, rank: nil)
                     }
@@ -159,7 +159,7 @@ struct AppSearchView: View {
             .sheet(item: $preview, onDismiss: {
                 if let link = pendingLink {
                     pendingLink = nil
-                    choose(link)
+                    choose(link, country: appData.catalogCountry)
                 }
             }) { item in
                 CatalogPreview(item: item) {
@@ -175,10 +175,10 @@ struct AppSearchView: View {
             .onDisappear { searchTask?.cancel(); isSearching = false }
         }
     }
-    private func choose(_ input: String) {
+    private func choose(_ input: String, country: String? = nil) {
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
-        if embedded { appData.openAppSelection(input.trimmingCharacters(in: .whitespacesAndNewlines)) }
-        else { appData.appLink = input; dismiss() }
+        if embedded { appData.openAppSelection(input.trimmingCharacters(in: .whitespacesAndNewlines), country: country) }
+        else { appData.appLink = input; appData.selectedCatalogCountry = country ?? appData.catalogCountry; dismiss() }
     }
     private func triggerSearch() {
         searchTask?.cancel()

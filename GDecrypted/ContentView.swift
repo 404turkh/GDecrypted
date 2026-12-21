@@ -80,7 +80,14 @@ struct ContentView: View {
         .sheet(item:$device.signedInstallation) { artifact in
             OTAInstallationView(record:artifact.record,startImmediately:true,source:artifact.source,cleanup:artifact.workspace)
         }
-        .sheet(isPresented: $appData.showStoreVersions) { StoreVersionsView() }
+        .sheet(isPresented: $appData.showStoreVersions, onDismiss: {
+            guard appData.switchAccountForSelection else { return }
+            appData.switchAccountForSelection = false
+            appData.logoutStoreAccount()
+            guard !appData.isAuthenticated else { return }
+            appData.openVersionsAfterLogin = true
+            appData.selectedTab = .account
+        }) { StoreVersionsView() }
         .sheet(item: $appData.downloadReady) { DownloadReadyView(record: $0) }
         .sheet(item: $appData.installationRequest) { OTAInstallationView(record: $0, startImmediately: true) }
         .onAppear { appData.restoreStoreAccount(); appData.restoreDownloadedIPA() }

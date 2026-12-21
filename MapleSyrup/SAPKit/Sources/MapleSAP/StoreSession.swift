@@ -54,9 +54,16 @@ public actor StoreSession {
         busy = true; defer { busy = false }
         guard externalVersionID.isEmpty || StoreParsing.identifier(externalVersionID) != nil else { throw StoreError.invalidApp }
         try await resolveBag()
-        let version = externalVersionID.isEmpty ? try await latestVersion(app) : externalVersionID
-        guard StoreParsing.identifier(version) != nil else { throw StoreError.invalidApp }
-        do { return try await requestDescriptor(app, version: version) }
+        let region = try catalogCountry(app.catalogCountry)
+        let regional = region != (try? Storefront.country(account.storefront))
+        let version: String
+        if !externalVersionID.isEmpty {
+            version = externalVersionID
+        } else {
+            do { version = try await latestVersion(app) }
+            catch StoreError.unavailable where regional { version = "" }
+        }
+        do { return try await resolveDownload(app, version: version, regional: regional, latest: externalVersionID.isEmpty) }
         catch let error as StoreError where acquireFreeLicense &&
             (error == .licenseRequired || (error == .unavailable && app.price == 0)) {
             // Download first: an unrelated buyProduct error must never block
@@ -68,7 +75,7 @@ public actor StoreSession {
                 // verify access with a read-only download request; do not replay
                 // the purchase or invent a successful license state.
                 do {
-                    let result = try await requestDescriptor(app, version: version)
+                    let result = try await resolveDownload(app, version: version, regional: regional, latest: externalVersionID.isEmpty)
                     await diagnostic("purchase-outcome=access-confirmed-after-ambiguous-response")
                     return result
                 } catch {
@@ -79,9 +86,38 @@ public actor StoreSession {
                     throw error
                 }
             }
-            return try await requestDescriptor(app, version: version)
+            return try await resolveDownload(app, version: version, regional: regional, latest: externalVersionID.isEmpty)
         }
     }
+    private var regionalOffer: (appID: String, country: String?, version: String)?
+
+    private func resolveDownload(_ app: StoreApp, version: String, regional: Bool, latest: Bool) async throws -> StoreDownload {
+        let useOffer = regional && !latest && regionalOffer?.appID == app.id &&
+            regionalOffer?.country == app.catalogCountry && regionalOffer?.version == version
+        if latest { regionalOffer = nil }
+        if !version.isEmpty && !useOffer {
+            guard StoreParsing.identifier(version) != nil else { throw StoreError.invalidApp }
+            do { return try await requestDescriptor(app, version: version) }
+            catch StoreError.unavailable where regional && latest { }
+            catch StoreError.emptyRedownload where regional && latest { }
+        }
+        guard regional else { throw StoreError.unavailable }
+        try Task.checkCancellation()
+        await progress(.legacy)
+        var body = payload(app, version: version, key: "externalVersionId")
+        body.removeValue(forKey: "externalVersionId")
+        let root = try await post(legacyDownloadURL, body: body, token: false)
+        try StoreParsing.failure(root)
+        guard let items = root["songList"] as? [[String: Any]], items.count == 1,
+              let metadata = items.first?["metadata"] as? [String: Any],
+              let offered = StoreParsing.identifier(metadata["softwareVersionExternalIdentifier"]),
+              offered != "0" else { throw StoreError.unavailable }
+        guard latest || offered == version else { throw StoreError.unavailable }
+        let result = try StoreParsing.download(root, app: app, version: offered, email: account.email)
+        regionalOffer = (app.id, app.catalogCountry, offered)
+        return result
+    }
+
     private func catalogCountry(_ override: String?) throws -> String {
         guard let override else { return try Storefront.country(account.storefront) }
         let code = override.lowercased()
@@ -112,6 +148,11 @@ public actor StoreSession {
         guard let root = try ApplePlist.dictionary(data), let urls = root["urlBag"] as? [String: Any] else { throw SAPError.invalidBag }
         bag = urls.compactMapValues { $0 as? String }
     }
+    private var legacyDownloadURL: URL {
+        let prefix = account.pod.map { "p\($0)-" } ?? ""
+        return URL(string: "https://\(prefix)buy.itunes.apple.com/WebObjects/MZFinance.woa/wa/volumeStoreDownloadProduct")!
+    }
+
     private func requestDescriptor(_ app: StoreApp, version: String) async throws -> StoreDownload {
         var preferredError: Error?
         if let endpoint = bag?["volumeStoreDownloadProduct"], URL(string: endpoint)?.path == "/WebObjects/DownloadDispatch.woa/wa/ent/download" {
@@ -147,8 +188,7 @@ public actor StoreSession {
         }
         // ipatool's legacy fallback derives the host from the authenticated pod.
         // Bag endpoints remain authoritative for ent, redownload and update.
-        let prefix = account.pod.map { "p\($0)-" } ?? ""
-        let legacy = URL(string: "https://\(prefix)buy.itunes.apple.com/WebObjects/MZFinance.woa/wa/volumeStoreDownloadProduct")!
+        let legacy = legacyDownloadURL
         do {
             await progress(.legacy)
             let root = try await post(legacy, body: payload(app, version: version, key: "externalVersionId"), token: false)

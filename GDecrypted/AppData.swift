@@ -12,6 +12,7 @@ final class AppData: ObservableObject {
     @Published var selectedTab: AppTab = .home
     var openVersionsAfterLogin = false
     var selectedCatalogCountry: String?
+    var switchAccountForSelection = false
     @Published var catalogRegion: String = UserDefaults.standard.string(forKey: "catalogRegion") ?? "" {
         didSet { UserDefaults.standard.set(catalogRegion, forKey: "catalogRegion") }
     }
@@ -22,10 +23,18 @@ final class AppData: ObservableObject {
     var catalogCountry: String {
         Storefront.catalogCountries.contains(catalogRegion) ? catalogRegion : accountCountry
     }
+    private func linkedCountry(_ input: String) -> String? {
+        guard let url = URL(string: input), url.scheme == "https",
+              let host = url.host?.lowercased(), ["apps.apple.com", "itunes.apple.com"].contains(host),
+              let code = url.pathComponents.dropFirst().first?.lowercased(),
+              Storefront.catalogCountries.contains(code) else { return nil }
+        return code
+    }
+
     func openAppSelection(_ input: String, country: String? = nil) {
         guard !isDowngrading, storeRequestCount == 0, !showStoreVersions else { return }
         appLink = input
-        selectedCatalogCountry = country ?? catalogCountry
+        selectedCatalogCountry = country ?? linkedCountry(input) ?? catalogCountry
         if isAuthenticated {
             selectedTab = .search
             showStoreVersions = true
