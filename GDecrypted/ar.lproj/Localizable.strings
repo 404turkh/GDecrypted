@@ -306,3 +306,15 @@
 "Light" = "فاتح";
 "Dark" = "داكن";
 "Search library" = "بحث في المكتبة";
+
+"Discover" = "استكشف";
+"Top Free" = "الأكثر تنزيلاً مجانًا";
+"Top Paid" = "أفضل المدفوعة";
+"Top Grossing" = "الأعلى إيرادًا";
+"Category" = "الفئة";
+"All" = "الكل";
+"Games" = "ألعاب";
+"Education" = "تعليم";
+"Entertainment" = "ترفيه";
+"Productivity" = "إنتاجية";
+"Utilities" = "أدوات";

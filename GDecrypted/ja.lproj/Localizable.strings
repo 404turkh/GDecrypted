@@ -306,3 +306,15 @@
 "Light" = "ライト";
 "Dark" = "ダーク";
 "Search library" = "ライブラリを検索";
+
+"Discover" = "見つける";
+"Top Free" = "無料ランキング";
+"Top Paid" = "有料ランキング";
+"Top Grossing" = "売上ランキング";
+"Category" = "カテゴリ";
+"All" = "すべて";
+"Games" = "ゲーム";
+"Education" = "教育";
+"Entertainment" = "エンターテインメント";
+"Productivity" = "仕事効率化";
+"Utilities" = "ユーティリティ";

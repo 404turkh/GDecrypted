@@ -235,13 +235,13 @@ struct DownloadedAppsView: View {
     }
 }
 
-private struct LibraryArtwork: View {
+struct LibraryArtwork: View {
     let record: DownloadRecord
     var body: some View {
         AsyncImage(url: ArtworkIndex.url(for: record.bundleID)) { image in
             image.resizable().scaledToFit()
         } placeholder: {
-            Image(systemName: "app.fill").font(.title).foregroundStyle(Color.accentColor)
+            Image(systemName: record.isDecrypted ? "lock.open.fill" : "shippingbox.fill").font(.title2).foregroundStyle(Color.accentColor)
                 .frame(width: 57, height: 57).background(AppPalette.panel)
         }
         .frame(width: 57, height: 57)
@@ -273,7 +273,11 @@ private struct LibraryActionRow: View {
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.secondary)
-            }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+            }
+            .padding(13)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(AppPalette.panel, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .contentShape(Rectangle())
         }
         .buttonStyle(GlassRowStyle())
         .accessibilityLabel("Options for \(record.appName)")

@@ -306,3 +306,15 @@
 "Light" = "Світлий";
 "Dark" = "Темний";
 "Search library" = "Пошук у бібліотеці";
+
+"Discover" = "Огляд";
+"Top Free" = "Топ безкоштовних";
+"Top Paid" = "Топ платних";
+"Top Grossing" = "Найприбутковіші";
+"Category" = "Категорія";
+"All" = "Усі";
+"Games" = "Ігри";
+"Education" = "Освіта";
+"Entertainment" = "Розваги";
+"Productivity" = "Продуктивність";
+"Utilities" = "Утиліти";

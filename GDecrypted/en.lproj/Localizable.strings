@@ -306,3 +306,15 @@
 "Light" = "Light";
 "Dark" = "Dark";
 "Search library" = "Search library";
+
+"Discover" = "Discover";
+"Top Free" = "Top Free";
+"Top Paid" = "Top Paid";
+"Top Grossing" = "Top Grossing";
+"Category" = "Category";
+"All" = "All";
+"Games" = "Games";
+"Education" = "Education";
+"Entertainment" = "Entertainment";
+"Productivity" = "Productivity";
+"Utilities" = "Utilities";

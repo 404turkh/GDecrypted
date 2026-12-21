@@ -119,7 +119,11 @@ fn line_width_detection() {
         64
     );
 
-    let pem_70cols = include_bytes!("examples/ssh-id_ed25519.pem");
+    // Synthetic Base64 text exercises nonstandard wrapping without a private key.
+    let pem_70cols = b"-----BEGIN TEST-----\n\
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n\
+        ==\n\
+        -----END TEST-----\n";
     assert_eq!(
         pem_rfc7468::detect_base64_line_width(pem_70cols).unwrap(),
         70

@@ -17,7 +17,7 @@ struct HomeSections: View {
                     Spacer()
                     Text((data.isAuthenticated ? "Signed in" : "Sign in").localized)
                         .font(.subheadline).foregroundStyle(.secondary)
-                    Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary)
+                    Image(systemName: "chevron.forward").font(.footnote).foregroundStyle(.tertiary)
                 }
             }.buttonStyle(GlassRowStyle())
         }.listRowBackground(AppPalette.panel)
@@ -30,7 +30,7 @@ struct HomeSections: View {
                                   image: "GDDownload")
                                 .font(.headline).lineLimit(2)
                             Spacer()
-                            Image(systemName: "chevron.right").foregroundStyle(.secondary)
+                            Image(systemName: "chevron.forward").foregroundStyle(.secondary)
                         }
                         ProgressView(value: min(max(data.downgradeProgress, 0), 1))
                         Text(data.downloadPhaseLabel.localized).font(.caption).foregroundStyle(.secondary)
@@ -67,13 +67,14 @@ struct HomeSections: View {
                 ForEach(data.completedDownloads.prefix(3)) { record in
                     Button { data.selectedTab = .downloads } label: {
                         HStack(spacing: 12) {
-                            SymbolTile(name: "GDFile")
+                            LibraryArtwork(record: record)
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(record.appName).font(.headline).lineLimit(2)
-                                Text(record.version).font(.subheadline).foregroundStyle(.secondary)
+                                Text(record.version + " · " + (record.isDecrypted ? "Decrypted IPA" : "Normal IPA").localized)
+                                    .font(.subheadline).foregroundStyle(.secondary)
                             }
                             Spacer()
-                            Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary)
+                            Image(systemName: "chevron.forward").font(.footnote).foregroundStyle(.tertiary)
                         }
                     }.buttonStyle(GlassRowStyle())
                 }
@@ -109,7 +110,7 @@ struct HomeSections: View {
                 Text(verbatim: String(count)).font(.caption.weight(.medium)).monospacedDigit()
                     .foregroundStyle(.secondary).padding(.horizontal, 9).padding(.vertical, 4)
                     .background(AppPalette.counter, in: Capsule())
-                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary)
+                Image(systemName: "chevron.forward").font(.footnote).foregroundStyle(.tertiary)
             }
         }.buttonStyle(GlassRowStyle())
     }

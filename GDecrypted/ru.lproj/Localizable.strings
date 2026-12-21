@@ -306,3 +306,15 @@
 "Light" = "Светлое";
 "Dark" = "Тёмное";
 "Search library" = "Поиск в медиатеке";
+
+"Discover" = "Обзор";
+"Top Free" = "Топ бесплатных";
+"Top Paid" = "Топ платных";
+"Top Grossing" = "Самые кассовые";
+"Category" = "Категория";
+"All" = "Все";
+"Games" = "Игры";
+"Education" = "Образование";
+"Entertainment" = "Развлечения";
+"Productivity" = "Производительность";
+"Utilities" = "Утилиты";

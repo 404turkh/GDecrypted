@@ -306,3 +306,15 @@
 "Light" = "라이트";
 "Dark" = "다크";
 "Search library" = "보관함 검색";
+
+"Discover" = "둘러보기";
+"Top Free" = "무료 인기";
+"Top Paid" = "유료 인기";
+"Top Grossing" = "최고 매출";
+"Category" = "카테고리";
+"All" = "전체";
+"Games" = "게임";
+"Education" = "교육";
+"Entertainment" = "엔터테인먼트";
+"Productivity" = "생산성";
+"Utilities" = "유틸리티";

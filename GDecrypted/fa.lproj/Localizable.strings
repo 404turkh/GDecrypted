@@ -306,3 +306,15 @@
 "Light" = "روشن";
 "Dark" = "تیره";
 "Search library" = "جستجو در کتابخانه";
+
+"Discover" = "کاوش";
+"Top Free" = "برترین رایگان‌ها";
+"Top Paid" = "برترین پولی‌ها";
+"Top Grossing" = "پردرآمدترین‌ها";
+"Category" = "دسته";
+"All" = "همه";
+"Games" = "بازی‌ها";
+"Education" = "آموزش";
+"Entertainment" = "سرگرمی";
+"Productivity" = "بهره‌وری";
+"Utilities" = "ابزارها";

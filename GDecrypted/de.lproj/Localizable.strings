@@ -306,3 +306,15 @@
 "Light" = "Hell";
 "Dark" = "Dunkel";
 "Search library" = "Mediathek durchsuchen";
+
+"Discover" = "Entdecken";
+"Top Free" = "Top gratis";
+"Top Paid" = "Top bezahlt";
+"Top Grossing" = "Umsatzstärkste";
+"Category" = "Kategorie";
+"All" = "Alle";
+"Games" = "Spiele";
+"Education" = "Bildung";
+"Entertainment" = "Unterhaltung";
+"Productivity" = "Produktivität";
+"Utilities" = "Dienstprogramme";
