@@ -145,82 +145,113 @@ struct PurchaseList: View {
     var body: some View {
         let rows = items
         let ids = matchingIDs(rows)
+        let requestID = "\(cacheKey)-\(revision)-\(rows.count)"
+        purchaseList(rows, ids)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    purchaseMenu(rows, ids)
+                }
+            }
+            .catalogDestination($preview) { app in
+                data.openAppSelection(String(app.id), country: data.accountCountry)
+            }
+            .refreshable { if data.canSwitch { await sync() } }
+            .onChange(of: cacheKey) { _ in resetAccount() }
+            .task(id: cacheKey) { restoreHistory() }
+            .task(id: requestID) { await loadCatalog(rows) }
+    }
+
+    private func purchaseList(_ rows: [String: String], _ ids: [String]) -> some View {
         List {
             if !data.isAuthenticated {
                 Button("Sign in") { data.selectedTab = .account }
             } else {
-                Picker("Purchased", selection: $months) {
-                    Text("All").tag(0)
-                    Text("1 month").tag(1)
-                    Text("6 months").tag(6)
-                    Text("1 year").tag(12)
-                }.pickerStyle(.segmented).listRowBackground(Color.clear)
-                if syncing { ProgressView("Sync full purchase history") }
-                if !problem.isEmpty { Text(problem).foregroundStyle(.secondary) }
-                if failed { Text("Could not search App Store. Check your connection and try again.") }
-                Section {
-                    if ids.isEmpty { Text("No records").foregroundStyle(.secondary) }
-                    ForEach(ids, id: \.self) { id in
-                        row(id, rows[id] ?? id)
-                    }
-                } header: {
-                    HStack {
-                        Text(String(ids.count)).monospacedDigit()
-                        Spacer()
-                        Button(selecting ? "Done".localized : "Select".localized) {
-                            selection.removeAll()
-                            selecting.toggle()
-                        }
-                    }.textCase(nil)
-                }
+                purchaseFilters
+                purchaseSection(rows, ids)
             }
         }
         .glassCanvas().navigationTitle("Purchased")
         .searchable(text: $query, prompt: "Search purchases or App ID")
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Menu {
-                    Button("Sync full purchase history") { Task { await sync() } }
-                        .disabled(syncing || !data.canSwitch || !data.isAuthenticated)
-                    Link("Apple purchase history", destination: URL(string: "https://reportaproblem.apple.com/")!)
-                    Toggle("Unavailable in this region", isOn: $missingOnly)
-                    ShareLink(item: table(rows, ids), subject: Text("Purchased")) { Label("Export table", systemImage: "tablecells") }
-                        .disabled(ids.isEmpty)
-                } label: { Image(systemName: "ellipsis.circle") }
+    }
+
+    @ViewBuilder private var purchaseFilters: some View {
+        Picker("Purchased", selection: $months) {
+            Text("All").tag(0)
+            Text("1 month").tag(1)
+            Text("6 months").tag(6)
+            Text("1 year").tag(12)
+        }.pickerStyle(.segmented).listRowBackground(Color.clear)
+        if syncing { ProgressView("Sync full purchase history") }
+        if !problem.isEmpty { Text(problem).foregroundStyle(.secondary) }
+        if failed { Text("Could not search App Store. Check your connection and try again.") }
+    }
+
+    private func purchaseSection(_ rows: [String: String], _ ids: [String]) -> some View {
+        Section {
+            if ids.isEmpty { Text("No records").foregroundStyle(.secondary) }
+            ForEach(ids, id: \.self) { id in
+                row(id, rows[id] ?? id)
             }
-        }
-        .catalogDestination($preview) { data.openAppSelection(String($0.id), country: data.accountCountry) }
-        .refreshable { if data.canSwitch { await sync() } }
-        .onChange(of: cacheKey) { _ in history = [:]; catalog = [:]; selection = []; preview = nil }
-        .task(id: cacheKey) {
-            history = [:]
-            if let saved = UserDefaults.standard.data(forKey: cacheKey) {
-                history = (try? JSONDecoder().decode([String: PurchaseRecord].self, from: saved)) ?? [:]
-            }
-            revision += 1
-        }
-        .task(id: cacheKey + "-" + String(revision) + "-" + String(rows.count)) {
-            selection.removeAll()
-            catalog = [:]
-            unavailable = []
-            missingOnly = false
-            selecting = false
-            failed = false
-            let keys = rows.keys.compactMap { Int($0) }
-            for start in stride(from: 0, to: keys.count, by: 50) {
-                let batch = keys.dropFirst(start).prefix(50).map { String($0) }
-                guard let url = URL(string: "https://itunes.apple.com/lookup?country=\(data.accountCountry)&id=\(batch.joined(separator: ","))&limit=50") else { continue }
-                do {
-                    let (bytes, response) = try await URLSession.shared.data(from: url)
-                    try Task.checkCancellation()
-                    guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-                    let result = try JSONDecoder().decode(ITunesSearchResponse.self, from: bytes)
-                    for app in result.results { catalog[String(app.id)] = app }
-                    unavailable.formUnion(batch.filter { catalog[$0] == nil })
-                } catch {
-                    if Task.isCancelled { return }
-                    failed = true
+        } header: {
+            HStack {
+                Text(String(ids.count)).monospacedDigit()
+                Spacer()
+                Button(selecting ? "Done".localized : "Select".localized) {
+                    selection.removeAll()
+                    selecting.toggle()
                 }
+            }.textCase(nil)
+        }
+    }
+
+    private func purchaseMenu(_ rows: [String: String], _ ids: [String]) -> some View {
+        Menu {
+            Button("Sync full purchase history") { Task { await sync() } }
+                .disabled(syncing || !data.canSwitch || !data.isAuthenticated)
+            Link("Apple purchase history", destination: URL(string: "https://reportaproblem.apple.com/")!)
+            Toggle("Unavailable in this region", isOn: $missingOnly)
+            ShareLink(item: table(rows, ids), subject: Text("Purchased")) { Label("Export table", systemImage: "tablecells") }
+                .disabled(ids.isEmpty)
+        } label: { Image(systemName: "ellipsis.circle") }
+    }
+
+    private func resetAccount() {
+        catalog = [:]
+        selection.removeAll()
+        preview = nil
+        problem = ""
+    }
+
+    private func restoreHistory() {
+        history = [:]
+        if let saved = UserDefaults.standard.data(forKey: cacheKey) {
+            history = (try? JSONDecoder().decode([String: PurchaseRecord].self, from: saved)) ?? [:]
+        }
+        revision += 1
+    }
+
+    private func loadCatalog(_ rows: [String: String]) async {
+        guard !Task.isCancelled else { return }
+        selection.removeAll()
+        catalog = [:]
+        unavailable = []
+        missingOnly = false
+        selecting = false
+        failed = false
+        let keys = rows.keys.compactMap { Int($0) }
+        for start in stride(from: 0, to: keys.count, by: 50) {
+            let batch = keys.dropFirst(start).prefix(50).map { String($0) }
+            guard let url = URL(string: "https://itunes.apple.com/lookup?country=\(data.accountCountry)&id=\(batch.joined(separator: ","))&limit=50") else { continue }
+            do {
+                let (bytes, response) = try await URLSession.shared.data(from: url)
+                try Task.checkCancellation()
+                guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
+                let result = try JSONDecoder().decode(ITunesSearchResponse.self, from: bytes)
+                for app in result.results { catalog[String(app.id)] = app }
+                unavailable.formUnion(batch.filter { catalog[$0] == nil })
+            } catch {
+                if Task.isCancelled { return }
+                failed = true
             }
         }
     }
