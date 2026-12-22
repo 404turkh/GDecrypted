@@ -166,7 +166,7 @@ struct AppSearchView: View {
                 }
             }
             .catalogDestination($preview) { choose($0.trackViewUrl, country: appData.catalogCountry) }
-            .sheet(isPresented: $showRegion) { CatalogRegionView() }
+            .appSheet(isPresented: $showRegion) { CatalogRegionView() }
             .onChange(of: tablet) { _ in triggerSearch() }
             .onChange(of: query) { _ in triggerSearch() }
             .onChange(of: appData.catalogCountry) { _ in triggerSearch() }
@@ -537,7 +537,7 @@ private struct ChartBrowser: View {
                 }.accessibilityLabel("Catalog region")
             }
         }
-        .sheet(isPresented: $region) { CatalogRegionView() }
+        .appSheet(isPresented: $region) { CatalogRegionView() }
         .catalogDestination($preview) { open($0.trackViewUrl) }
         .task(id: Reload(request: request, retry: retry)) {
             let target = request

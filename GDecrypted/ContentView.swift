@@ -74,18 +74,18 @@ struct ContentView: View {
         .alert("Could not finish", isPresented:Binding(get:{ !device.setupVisible && !device.installationSetupNeeded && device.signingReview == nil && !device.errorMessage.isEmpty },set:{ if !$0 { device.errorMessage = "" } })) {
             Button("OK") { device.errorMessage = "" }
         } message: { Text(device.errorMessage) }
-        .sheet(isPresented:$device.installationSetupNeeded,onDismiss:{ device.installationSetupDismissed() }) {
+        .appSheet(isPresented:$device.installationSetupNeeded,onDismiss:{ device.installationSetupDismissed() }) {
             NavigationStack { SigningSettingsView().toolbar { ToolbarItem(placement:.confirmationAction) { Button("Done") { device.installationSetupNeeded = false } } } }
         }
-        .sheet(item:$device.signingReview,onDismiss:{ device.signingReviewDismissed() }) { SigningReviewView(review:$0) }
-        .sheet(item:$device.signedInstallation) { artifact in
+        .appSheet(item:$device.signingReview,onDismiss:{ device.signingReviewDismissed() }) { SigningReviewView(review:$0) }
+        .appSheet(item:$device.signedInstallation) { artifact in
             OTAInstallationView(record:artifact.record,startImmediately:true,source:artifact.source,cleanup:artifact.workspace)
         }
-        .sheet(isPresented: $appData.showStoreVersions) { StoreVersionsView() }
-        .sheet(item: $appData.downloadReady) { DownloadReadyView(record: $0) }
-        .sheet(item: $appData.installationRequest) { OTAInstallationView(record: $0, startImmediately: true) }
+        .appSheet(isPresented: $appData.showStoreVersions) { StoreVersionsView() }
+        .appSheet(item: $appData.downloadReady) { DownloadReadyView(record: $0) }
+        .appSheet(item: $appData.installationRequest) { OTAInstallationView(record: $0, startImmediately: true) }
         .onAppear { appData.restoreStoreAccount(); appData.restoreDownloadedIPA() }
-        .sheet(isPresented: $appData.openVersionsAfterLogin, onDismiss: {
+        .appSheet(isPresented: $appData.openVersionsAfterLogin, onDismiss: {
             if appData.isAuthenticated {
                 appData.openAppSelection(appData.appLink, country: appData.selectedCatalogCountry)
             }
@@ -225,14 +225,27 @@ private struct BetaAccess: View {
     @State private var account = false
     @State private var invitation = ""
     @State private var showInvitation = false
+    @State private var openFailed = false
     @FocusState private var editing: Bool
 
     private var destination: URL? {
         let value = invitation.trimmingCharacters(in: .whitespacesAndNewlines)
         let prefix = "https://testflight.apple.com/join/"
-        let code = value.hasPrefix(prefix) ? String(value.dropFirst(prefix.count)) : value
+        let code: String
+        if value.hasPrefix(prefix) {
+            guard let parts = URLComponents(string: value) else { return nil }
+            let pieces = parts.path.split(separator: "/")
+            guard pieces.count == 2, pieces[0] == "join" else { return nil }
+            code = String(pieces[1])
+        } else { code = value }
         guard (6...32).contains(code.count), code.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber) }) else { return nil }
         return URL(string: prefix + code)
+    }
+
+    private func openBeta(_ url: URL) {
+        openURL(url) { accepted in
+            if !accepted { openFailed = true }
+        }
     }
 
     var body: some View {
@@ -244,7 +257,7 @@ private struct BetaAccess: View {
                     .font(.subheadline).foregroundStyle(.secondary)
                 Button {
                     openURL(URL(string: "itms-beta://")!) { accepted in
-                        if !accepted { openURL(URL(string: "https://apps.apple.com/app/id899247664")!) }
+                        if !accepted { openBeta(URL(string: "https://apps.apple.com/app/id899247664")!) }
                     }
                 } label: {
                     Text("Open TestFlight").font(.subheadline.bold())
@@ -259,9 +272,9 @@ private struct BetaAccess: View {
                     TextField("Invitation link or public code", text: $invitation)
                         .focused($editing).textInputAutocapitalization(.never)
                         .autocorrectionDisabled().keyboardType(.URL)
-                        .onSubmit { if let destination { openURL(destination) } }
+                        .onSubmit { if let destination { openBeta(destination) } }
                     if let destination {
-                        Link("Open invitation", destination: destination)
+                        Button("Open invitation") { openBeta(destination) }
                     } else if !invitation.isEmpty {
                         Text("Invalid invitation link").foregroundStyle(.secondary)
                     }
@@ -279,10 +292,13 @@ private struct BetaAccess: View {
                 Button {
                     showInvitation.toggle()
                     if showInvitation { editing = true } else { invitation = "" }
-                } label: { Label("Search", systemImage: "magnifyingglass").labelStyle(.titleAndIcon) }
+                } label: { Label("Open beta invitation", systemImage: "link") }
             }
         }
-        .sheet(isPresented: $account) { BetaAccounts() }
+        .alert("Could not open TestFlight", isPresented: $openFailed) {
+            Button("OK", role: .cancel) {}
+        }
+        .appSheet(isPresented: $account) { BetaAccounts() }
     }
 }
 
@@ -371,7 +387,7 @@ private struct BetaAccounts: View {
                     }.disabled(!data.canSwitch || !data.isAuthenticated)
                 } header: { Text("Settings & Diagnostics").textCase(nil).font(.headline) }
             }
-            .glassCanvas(sheet: true).navigationTitle("Account").navigationBarTitleDisplayMode(.inline)
+            .glassCanvas().navigationTitle("Account").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .confirmationDialog("Switch Account", isPresented: $chooseProfile) {
                 ForEach(data.profiles.keys.sorted(), id: \.self) { id in
@@ -387,7 +403,6 @@ private struct BetaAccounts: View {
         }
         .interactiveDismissDisabled(login)
         .onDisappear { restoreIfNeeded() }
-        .presentationBackground(AppPalette.sheet)
         .tint(AppPalette.accent)
     }
 
@@ -406,7 +421,7 @@ private struct BetaDiagnostics: View {
                 if let result { Text(result) } else { ProgressView() }
                 Button("Check connection") { run += 1 }.disabled(result == nil)
             }
-        }.glassCanvas(sheet: true).navigationTitle("Network & Diagnostics").navigationBarTitleDisplayMode(.inline)
+        }.glassCanvas().navigationTitle("Network & Diagnostics").navigationBarTitleDisplayMode(.inline)
         .task(id: run) {
             result = nil
             var request = URLRequest(url: URL(string: "https://testflight.apple.com/")!, timeoutInterval: 12)
@@ -415,7 +430,9 @@ private struct BetaDiagnostics: View {
             defer { session.invalidateAndCancel() }
             do {
                 let (_, response) = try await session.data(for: request)
-                if let http = response as? HTTPURLResponse { result = "HTTP \(http.statusCode)" }
+                guard let http = response as? HTTPURLResponse else { throw URLError(.badServerResponse) }
+                let message = HTTPURLResponse.localizedString(forStatusCode: http.statusCode)
+                result = "HTTP \(http.statusCode) · \(message)"
             } catch { if !Task.isCancelled { result = error.localizedDescription } }
         }
     }

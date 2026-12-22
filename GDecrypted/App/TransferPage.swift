@@ -56,14 +56,27 @@ struct TransferPage: View {
             if server != nil && record == nil { stop(); start() }
         }
         .onChange(of: phase) { state in
-            guard state == .active, server != nil else { return }
-            if Date() >= deadline || wifiAddress() != networkIP { stop() }
+            if state == .active { checkSession() }
         }
-        .task(id: deadline) {
-            guard server != nil else { return }
-            let wait = max(0, min(600, deadline.timeIntervalSinceNow))
-            try? await Task.sleep(for: .seconds(wait))
-            if !Task.isCancelled && Date() >= deadline { stop() }
+        .task(id: address) {
+            guard !address.isEmpty else { return }
+            while !Task.isCancelled && server != nil {
+                let wait = max(0, min(5, deadline.timeIntervalSinceNow))
+                do { try await Task.sleep(for: .seconds(wait)) } catch { return }
+                guard !Task.isCancelled else { return }
+                checkSession()
+            }
+        }
+    }
+
+    private func checkSession() {
+        guard let server else { return }
+        if Date() >= deadline {
+            stop()
+            error = "Sharing stopped after 10 idle minutes.".localized
+        } else if !server.isRunning || wifiAddress() != networkIP {
+            stop()
+            error = "Wi-Fi connection changed. Start sharing again.".localized
         }
     }
 
@@ -86,7 +99,6 @@ struct TransferPage: View {
             error = "Wi-Fi unavailable".localized
             return
         }
-        let port = Int.random(in: 49152...65535)
         let root = "/" + UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased()
         let path = record == nil ? root + "/" : root + "/0.ipa"
         let host = Server()
@@ -103,7 +115,7 @@ struct TransferPage: View {
                       (current[.type] as? FileAttributeType) == .typeRegular else { return HTTPResponse(.notFound) }
                 let bytes = try Data(contentsOf: file, options: .alwaysMapped)
                 Task { @MainActor in
-                    if address.hasSuffix(path) { deadline = Date().addingTimeInterval(600) }
+                    if address.hasSuffix(path), Date() < deadline { deadline = Date().addingTimeInterval(600) }
                 }
                 return HTTPResponse(.ok, headers: ["Content-Type": "application/octet-stream", "Cache-Control": "no-store",
                     "Content-Disposition": "attachment; filename=download-\(index).ipa"], body: bytes)
@@ -114,7 +126,7 @@ struct TransferPage: View {
             let page = Data(("<meta charset=utf-8><meta name=referrer content=no-referrer><h2>GDecrypted · \(title) (\(entries.count))</h2>" + links.joined()).utf8)
             host.route(.GET, regex: "^" + root + "/?$") { _ in
                 Task { @MainActor in
-                    if address.hasSuffix(path) { deadline = Date().addingTimeInterval(600) }
+                    if address.hasSuffix(path), Date() < deadline { deadline = Date().addingTimeInterval(600) }
                 }
                 return HTTPResponse(.ok, headers: ["Content-Type": "text/html", "Cache-Control": "no-store",
                     "Content-Security-Policy": "default-src 'none'"], body: page)
@@ -124,13 +136,21 @@ struct TransferPage: View {
             Task { @MainActor in
                 guard address.hasSuffix(path) else { return }
                 invalidRequests += 1
-                if invalidRequests >= 8 { stop() }
+                if invalidRequests >= 8 {
+                    stop()
+                    error = "Sharing stopped after eight invalid requests.".localized
+                }
             }
             return HTTPResponse(.notFound)
         }
         do {
             invalidRequests = 0
-            try host.start(port: port, interface: ip)
+            try host.start(port: 0, interface: ip)
+            let port = host.port
+            guard host.isRunning, port != 0 else {
+                host.stop(immediately: true)
+                throw URLError(.cannotConnectToHost)
+            }
             deadline = Date().addingTimeInterval(600)
             networkIP = ip
             count = entries.count

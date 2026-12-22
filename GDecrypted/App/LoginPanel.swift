@@ -49,7 +49,7 @@ struct LoginPanel: View {
             .multilineTextAlignment(.center).frame(maxWidth: 460).padding(24)
             .frame(maxWidth: .infinity).padding(.top, modal ? 25 : 12)
         }
-        .background((modal ? AppPalette.panel : AppPalette.canvas).ignoresSafeArea())
+        .background((modal ? AppPalette.sheet : AppPalette.canvas).ignoresSafeArea())
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: data.isAuthenticated) { if $0 { dismiss() } }
         .onDisappear { if !data.isAuthenticated { data.cancelAppleLogin() } }

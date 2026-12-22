@@ -162,17 +162,17 @@ struct DownloadedAppsView: View {
                 if !embedded { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
             }
 
-            .sheet(item: $infoRecord) { record in
+            .appSheet(item: $infoRecord) { record in
                 LibraryInfoSheet(record: record)
             }
-            .sheet(item: $exportRecord) { record in
+            .appSheet(item: $exportRecord) { record in
                 if let url = record.exportableFileURL {
                     LibraryExportSheet(url: url)
                 } else {
                     Text("Could not finish")
                 }
             }
-            .sheet(item:$signingDetails) { record in
+            .appSheet(item:$signingDetails) { record in
                 NavigationStack {
                     if let summary = record.lastSigning { SigningDetailsView(summary:summary).toolbar { ToolbarItem(placement:.confirmationAction) { Button("Done") { signingDetails = nil } } } }
                 }

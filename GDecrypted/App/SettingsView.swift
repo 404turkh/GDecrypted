@@ -73,13 +73,13 @@ struct SettingsView: View {
         .glassCanvas()
         .navigationTitle("Settings".localized)
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $languageSheet) {
+        .appSheet(isPresented: $languageSheet) {
             NavigationStack {
                 List {
                     languageRow(nil)
                     ForEach(Language.allCases) { language in languageRow(language) }
                 }
-                .glassCanvas(sheet: true).navigationTitle("Language").navigationBarTitleDisplayMode(.inline)
+                .glassCanvas().navigationTitle("Language").navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) { Button("Close") { languageSheet = false } }
                 }

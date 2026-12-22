@@ -20,11 +20,49 @@ enum AppPalette {
     }
 }
 
+private nonisolated enum SheetContext: EnvironmentKey {
+    static let defaultValue = false
+}
+
+private extension EnvironmentValues {
+    var inAppSheet: Bool {
+        get { self[SheetContext.self] }
+        set { self[SheetContext.self] = newValue }
+    }
+}
+
+private struct CanvasBackground: ViewModifier {
+    @Environment(\.inAppSheet) private var presented
+    func body(content: Content) -> some View {
+        content.background((presented ? AppPalette.sheet : AppPalette.canvas).ignoresSafeArea())
+    }
+}
+
 extension View {
-    func glassCanvas(sheet: Bool = false) -> some View {
+    private func sheetSurface() -> some View {
+        self.environment(\.inAppSheet, true)
+            .presentationBackground(AppPalette.sheet)
+            .tint(AppPalette.accent)
+    }
+
+    func appSheet<Panel: View>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil,
+                               @ViewBuilder content: @escaping () -> Panel) -> some View {
+        sheet(isPresented: isPresented, onDismiss: onDismiss) {
+            content().sheetSurface()
+        }
+    }
+
+    func appSheet<Item: Identifiable, Panel: View>(item: Binding<Item?>, onDismiss: (() -> Void)? = nil,
+                                                   @ViewBuilder content: @escaping (Item) -> Panel) -> some View {
+        sheet(item: item, onDismiss: onDismiss) { value in
+            content(value).sheetSurface()
+        }
+    }
+
+    func glassCanvas() -> some View {
         self.listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
-            .background((sheet ? AppPalette.sheet : AppPalette.canvas).ignoresSafeArea())
+            .modifier(CanvasBackground())
             .scrollDismissesKeyboard(.interactively)
             .pageSpacing()
     }

@@ -148,12 +148,12 @@ struct StoreVersionsView: View {
                 }
             }
             .listStyle(.insetGrouped).scrollContentBackground(.hidden)
-            .background(AppPalette.panel.ignoresSafeArea())
+            .background(AppPalette.sheet.ignoresSafeArea())
             .refreshable { if !loading { loadAttempt += 1 } }
             .navigationTitle("Choose version")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { labels.stop(); dismiss() } } }
-            .sheet(item: $selected) { choice in
+            .appSheet(item: $selected) { choice in
                 NavigationStack {
                     Form {
                         Section {
@@ -180,7 +180,7 @@ struct StoreVersionsView: View {
 
                     }
                     .listStyle(.insetGrouped).scrollContentBackground(.hidden)
-                    .background(AppPalette.panel.ignoresSafeArea())
+                    .background(AppPalette.sheet.ignoresSafeArea())
                     .navigationTitle("Download")
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { selected = nil } } }

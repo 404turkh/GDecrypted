@@ -405,3 +405,7 @@
 "Network & Diagnostics" = "Ağ ve Tanılama";
 "Settings & Diagnostics" = "Ayarlar ve Tanılama";
 "Re-verify Current Account" = "Mevcut hesabı yeniden doğrula";
+"Could not open TestFlight" = "TestFlight açılamadı";
+"Sharing stopped after eight invalid requests." = "Sekiz geçersiz istekten sonra paylaşım durduruldu.";
+"Sharing stopped after 10 idle minutes." = "10 dakika işlem yapılmadığı için paylaşım durduruldu.";
+"Wi-Fi connection changed. Start sharing again." = "Wi-Fi bağlantısı değişti. Paylaşımı yeniden başlatın.";
