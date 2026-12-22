@@ -159,7 +159,7 @@
 			buildActionMask = 2147483647;
 			files = ();
 			inputPaths = ();
-			outputPaths = ("$(SRCROOT)/build/Native/libGDecryptedIPA.a", "$(SRCROOT)/build/Native/libgdecrypted_device.a", "$(SRCROOT)/build/Native/GoThirdPartyNotices.txt");
+			outputPaths = ("$(SRCROOT)/build/Native/libGDecryptedIPA.a", "$(SRCROOT)/build/Native/libgdecrypted_device.a", "$(SRCROOT)/build/Native/libgd_local.a", "$(SRCROOT)/build/Native/GoThirdPartyNotices.txt");
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/bash;
 			shellScript = "bash \"$SRCROOT/scripts/ensure-native.sh\"\n";
@@ -338,7 +338,7 @@
 				SWIFT_OBJC_BRIDGING_HEADER = "GDecrypted/MapleSyrup/Native/SAP-Bridging-Header.h";
 				HEADER_SEARCH_PATHS = "$(SRCROOT)/build/Native/include";
 				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/build/Native";
-				OTHER_LDFLAGS = ("$(inherited)", "-Wl,-export_dynamic", "$(SRCROOT)/build/Native/libGDecryptedIPA.a", "$(SRCROOT)/build/Native/libgdecrypted_device.a", "-framework", "Security", "-framework", "SystemConfiguration", "-liconv", "-lz");
+				OTHER_LDFLAGS = ("$(inherited)", "-Wl,-export_dynamic", "$(SRCROOT)/build/Native/libGDecryptedIPA.a", "$(SRCROOT)/build/Native/libgdecrypted_device.a", "$(SRCROOT)/build/Native/libgd_local.a", "-framework", "Security", "-framework", "SystemConfiguration", "-liconv", "-lz");
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -383,7 +383,7 @@
 				SWIFT_OBJC_BRIDGING_HEADER = "GDecrypted/MapleSyrup/Native/SAP-Bridging-Header.h";
 				HEADER_SEARCH_PATHS = "$(SRCROOT)/build/Native/include";
 				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/build/Native";
-				OTHER_LDFLAGS = ("$(inherited)", "-Wl,-export_dynamic", "$(SRCROOT)/build/Native/libGDecryptedIPA.a", "$(SRCROOT)/build/Native/libgdecrypted_device.a", "-framework", "Security", "-framework", "SystemConfiguration", "-liconv", "-lz");
+				OTHER_LDFLAGS = ("$(inherited)", "-Wl,-export_dynamic", "$(SRCROOT)/build/Native/libGDecryptedIPA.a", "$(SRCROOT)/build/Native/libgdecrypted_device.a", "$(SRCROOT)/build/Native/libgd_local.a", "-framework", "Security", "-framework", "SystemConfiguration", "-liconv", "-lz");
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;

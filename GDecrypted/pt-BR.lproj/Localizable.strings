@@ -342,7 +342,6 @@
 "Use custom service" = "Use custom service";
 "The package stays on this device" = "The package stays on this device";
 "Use default manifest service" = "Use default manifest service";
-"Device pairing is unavailable in this build." = "Device pairing is unavailable in this build.";
 "Installation help" = "Installation help";
 "Use a trusted HTTPS manifest service. It receives the app name, version, bundle ID and local download address." = "Use a trusted HTTPS manifest service. It receives the app name, version, bundle ID and local download address.";
 "Follow" = "Follow";
@@ -372,3 +371,19 @@
 "Remove" = "Remove";
 "Select" = "Select";
 "Share" = "Share";
+"Installation finished" = "Installation finished";
+"Imported" = "Imported";
+"Not imported" = "Not imported";
+"Port" = "Port";
+"Check connection" = "Check connection";
+"Connect the local VPN and import this device’s remote pairing file." = "Connect the local VPN and import this device’s remote pairing file.";
+"Sync full purchase history" = "Sync full purchase history";
+"1 month" = "1 month";
+"6 months" = "6 months";
+"1 year" = "1 year";
+"Open beta invitation" = "Open beta invitation";
+"Invitation link or public code" = "Invitation link or public code";
+"Open invitation" = "Open invitation";
+"Invalid invitation link" = "Invalid invitation link";
+"Get TestFlight" = "Get TestFlight";
+"TestFlight" = "TestFlight";

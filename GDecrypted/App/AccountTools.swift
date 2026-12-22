@@ -34,6 +34,8 @@ extension AppData {
         do {
             try vault(id).clear()
             profileIDs.removeAll { $0 == id }
+            UserDefaults.standard.removeObject(forKey: "purchases." + id)
+            UserDefaults.standard.removeObject(forKey: "owned." + id)
             profiles[id] = nil
         } catch { AppNotice.present(title: "Account".localized, body: error.localizedDescription) }
     }
@@ -105,20 +107,56 @@ struct PurchaseList: View {
     @State private var unavailable = Set<String>()
     @State private var missingOnly = false
     @State private var failed = false
+    @State private var months = 0
+    @State private var syncing = false
+    @State private var problem = ""
+    @State private var history: [String: PurchaseRecord] = [:]
+    @State private var revision = 0
+    private var cacheKey: String {
+        guard let account = data.storeClient?.account else { return "" }
+        return "purchases." + data.profileKey(account)
+    }
+    private func sync() async {
+        guard !syncing, let client = data.storeClient, !cacheKey.isEmpty else { return }
+        let key = cacheKey
+        syncing = true
+        problem = ""
+        data.storeRequestCount += 1
+        defer { syncing = false; data.storeRequestCount -= 1 }
+        do {
+            let records = try await client.purchases()
+            try Task.checkCancellation()
+            guard key == cacheKey else { return }
+            let bytes = try JSONEncoder().encode(records)
+            UserDefaults.standard.set(bytes, forKey: key)
+            history = records
+            revision += 1
+        } catch {
+            if !Task.isCancelled { problem = error.localizedDescription }
+        }
+    }
+
     private var items: [String: String] {
         guard let account = data.storeClient?.account else { return [:] }
-        return UserDefaults.standard.dictionary(forKey: "owned." + data.profileKey(account)) as? [String: String] ?? [:]
+        let local = UserDefaults.standard.dictionary(forKey: "owned." + data.profileKey(account)) as? [String: String] ?? [:]
+        return local.merging(history.mapValues { $0.name }) { _, synced in synced }
     }
 
     var body: some View {
         let rows = items
-        let ids = rows.keys.sorted { (rows[$0] ?? "") < (rows[$1] ?? "") }.filter {
-            (!missingOnly || unavailable.contains($0)) && (query.isEmpty || $0.contains(query) || rows[$0]?.localizedCaseInsensitiveContains(query) == true)
-        }
+        let ids = matchingIDs(rows)
         List {
             if !data.isAuthenticated {
                 Button("Sign in") { data.selectedTab = .account }
             } else {
+                Picker("Purchased", selection: $months) {
+                    Text("All").tag(0)
+                    Text("1 month").tag(1)
+                    Text("6 months").tag(6)
+                    Text("1 year").tag(12)
+                }.pickerStyle(.segmented).listRowBackground(Color.clear)
+                if syncing { ProgressView("Sync full purchase history") }
+                if !problem.isEmpty { Text(problem).foregroundStyle(.secondary) }
                 if failed { Text("Could not search App Store. Check your connection and try again.") }
                 Section {
                     if ids.isEmpty { Text("No records").foregroundStyle(.secondary) }
@@ -127,7 +165,7 @@ struct PurchaseList: View {
                     }
                 } header: {
                     HStack {
-                        Text("Verified on this device")
+                        Text(String(ids.count)).monospacedDigit()
                         Spacer()
                         Button(selecting ? "Done".localized : "Select".localized) {
                             selection.removeAll()
@@ -142,6 +180,8 @@ struct PurchaseList: View {
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Menu {
+                    Button("Sync full purchase history") { Task { await sync() } }
+                        .disabled(syncing || !data.canSwitch || !data.isAuthenticated)
                     Link("Apple purchase history", destination: URL(string: "https://reportaproblem.apple.com/")!)
                     Toggle("Unavailable in this region", isOn: $missingOnly)
                     ShareLink(item: table(rows, ids), subject: Text("Purchased")) { Label("Export table", systemImage: "tablecells") }
@@ -150,7 +190,16 @@ struct PurchaseList: View {
             }
         }
         .catalogDestination($preview) { data.openAppSelection(String($0.id), country: data.accountCountry) }
-        .task(id: data.appleId + String(rows.count)) {
+        .refreshable { if data.canSwitch { await sync() } }
+        .onChange(of: cacheKey) { _ in history = [:]; catalog = [:]; selection = []; preview = nil }
+        .task(id: cacheKey) {
+            history = [:]
+            if let saved = UserDefaults.standard.data(forKey: cacheKey) {
+                history = (try? JSONDecoder().decode([String: PurchaseRecord].self, from: saved)) ?? [:]
+            }
+            revision += 1
+        }
+        .task(id: cacheKey + "-" + String(revision) + "-" + String(rows.count)) {
             selection.removeAll()
             catalog = [:]
             unavailable = []
@@ -176,6 +225,19 @@ struct PurchaseList: View {
         }
     }
 
+    private func matchingIDs(_ rows: [String: String]) -> [String] {
+        let cutoff = Calendar.current.date(byAdding: .month, value: -months, to: Date()) ?? Date()
+        return rows.keys.filter { id in
+            if months > 0 && (history[id]?.date ?? .distantPast) < cutoff { return false }
+            if missingOnly && !unavailable.contains(id) { return false }
+            return query.isEmpty || id.contains(query) || rows[id]?.localizedCaseInsensitiveContains(query) == true
+        }.sorted { a, b in
+            let left = history[a]?.date ?? .distantPast
+            let right = history[b]?.date ?? .distantPast
+            return left == right ? (rows[a] ?? "") < (rows[b] ?? "") : left > right
+        }
+    }
+
     private func row(_ id: String, _ name: String) -> some View {
         HStack(spacing: 14) {
             Button {
@@ -192,7 +254,9 @@ struct PurchaseList: View {
                     .frame(width: 64, height: 64).clipShape(RoundedRectangle(cornerRadius: 14))
                     VStack(alignment: .leading, spacing: 5) {
                         Text(name).font(.body.weight(.medium))
-                        Text(verbatim: "ID " + id).font(.subheadline).foregroundStyle(.secondary)
+                        if let date = history[id]?.date {
+                            Text(date, style: .date).font(.subheadline).foregroundStyle(.secondary)
+                        } else { Text(verbatim: "ID " + id).font(.subheadline).foregroundStyle(.secondary) }
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
             }

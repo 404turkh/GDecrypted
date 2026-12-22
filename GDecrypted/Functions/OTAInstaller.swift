@@ -96,6 +96,8 @@ struct OTAInstallationView: View {
     @StateObject private var installer = OTAInstaller()
     @Environment(\.dismiss) private var dismiss
     @State private var started = false
+    @State private var installing = false
+    @AppStorage("nativeInstall") private var native = false
     var body: some View {
         NavigationStack {
             Group {
@@ -107,9 +109,10 @@ struct OTAInstallationView: View {
                             Text(record.version).foregroundStyle(.secondary)
                         }
                         if !installer.status.isEmpty { Text(installer.status.localized) }
+                        if installing { ProgressView() }
                         Button("Install") {
                             requestInstallation()
-                        }
+                        }.disabled(installing)
                         if let url = source ?? record.exportableFileURL, IPAExportPrivacy.isSafeToShare(url) { ShareLink(item: url) { Label("Export IPA instead", systemImage: "square.and.arrow.up") } }
                     }
                 }
@@ -118,7 +121,7 @@ struct OTAInstallationView: View {
             .navigationTitle("Install app")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Close") { installer.stop(); dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("Close") { installer.stop(); dismiss() }.disabled(installing) }
                 ToolbarItem(placement: .confirmationAction) {
                     if let url = source ?? record.exportableFileURL, IPAExportPrivacy.isSafeToShare(url) {
                         ShareLink(item:url) { Image(systemName:"square.and.arrow.up") }
@@ -126,11 +129,25 @@ struct OTAInstallationView: View {
                     }
                 }
             }
+            .interactiveDismissDisabled(installing)
             .task { if startImmediately && !started { requestInstallation() } }
             .onDisappear { installer.stop(); if let cleanup { try? FileManager.default.removeItem(at:cleanup) } }
         }
     }
     private func requestInstallation() {
+        if native {
+            guard !installing, let file = source ?? record.fileURL else { installer.status = "No records"; return }
+            started = true
+            installing = true
+            Task {
+                defer { installing = false }
+                do {
+                    try await LocalInstallation.shared.run(package: file, bundle: record.bundleID)
+                    installer.status = "Installation finished"
+                } catch { installer.status = error.localizedDescription }
+            }
+            return
+        }
         do { try installer.start(record,source:source); started = true }
         catch { installer.status = String(format: "Could not start local installation server (code %lld).".localized, Int64((error as NSError).code)) }
     }
@@ -140,7 +157,7 @@ private struct InstallationSafari: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> SFSafariViewController {
         let controller = SFSafariViewController(url: url)
         controller.preferredBarTintColor = .systemBackground
-        controller.preferredControlTintColor = .systemBlue
+        controller.preferredControlTintColor = .label
         controller.dismissButtonStyle = .close
         return controller
     }

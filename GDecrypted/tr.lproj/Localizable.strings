@@ -342,7 +342,6 @@
 "Use custom service" = "Özel hizmet kullan";
 "The package stays on this device" = "Paket bu cihazda kalır";
 "Use default manifest service" = "Varsayılan manifest hizmetini kullan";
-"Device pairing is unavailable in this build." = "Bu sürümde cihaz eşleştirme kullanılamıyor.";
 "Installation help" = "Kurulum yardımı";
 "Use a trusted HTTPS manifest service. It receives the app name, version, bundle ID and local download address." = "Güvendiğiniz bir HTTPS manifest hizmeti kullanın. Hizmete uygulama adı, sürüm, paket kimliği ve yerel indirme adresi gönderilir.";
 "Follow" = "Takip";
@@ -372,3 +371,19 @@
 "Remove" = "Kaldır";
 "Select" = "Seç";
 "Share" = "Paylaş";
+"Installation finished" = "Kurulum tamamlandı";
+"Imported" = "İçe aktarıldı";
+"Not imported" = "İçe aktarılmadı";
+"Port" = "Bağlantı noktası";
+"Check connection" = "Bağlantıyı kontrol et";
+"Connect the local VPN and import this device’s remote pairing file." = "Yerel VPN’e bağlanın ve bu cihazın uzaktan eşleştirme dosyasını içe aktarın.";
+"Sync full purchase history" = "Tüm satın alma geçmişini eşzamanla";
+"1 month" = "1 ay";
+"6 months" = "6 ay";
+"1 year" = "1 yıl";
+"Open beta invitation" = "Beta davetini aç";
+"Invitation link or public code" = "Davet bağlantısı veya herkese açık kod";
+"Open invitation" = "Daveti aç";
+"Invalid invitation link" = "Geçersiz davet bağlantısı";
+"Get TestFlight" = "TestFlight’ı indir";
+"TestFlight" = "TestFlight";

@@ -55,3 +55,68 @@ final class StoreClient {
         }
     }
 }
+
+nonisolated struct PurchaseRecord: Codable, Sendable {
+    let name: String
+    let date: Date?
+
+    static func parseDate(_ raw: Any?) -> Date? {
+        guard let raw else { return nil }
+        let value = String(describing: raw).trimmingCharacters(in: .whitespacesAndNewlines)
+        if let number = Double(value), number.isFinite, number > 0 {
+            return Date(timeIntervalSince1970: number > 1e10 ? number / 1000 : number)
+        }
+        let iso = ISO8601DateFormatter()
+        if let result = iso.date(from: value) { return result }
+        iso.formatOptions.insert(.withFractionalSeconds)
+        if let result = iso.date(from: value) { return result }
+        let parser = DateFormatter()
+        parser.locale = Locale(identifier: "en_US_POSIX")
+        parser.timeZone = TimeZone(secondsFromGMT: 0)
+        for format in ["MMM d, yyyy", "MMMM d, yyyy", "M/d/yyyy", "yyyy-MM-dd", "MMM d, yyyy 'at' h:mm a"] {
+            parser.dateFormat = format
+            if let result = parser.date(from: value) { return result }
+        }
+        return nil
+    }
+}
+
+extension StoreClient {
+    func purchases() async throws -> [String: PurchaseRecord] {
+        let client = try session()
+        var rows = [String: PurchaseRecord]()
+        let current = Calendar(identifier: .gregorian).component(.year, from: Date())
+        for year in stride(from: current, through: 2008, by: -1) {
+            var seen = Set<String>()
+            for page in 1...1000 {
+                try Task.checkCancellation()
+                let bytes = try await client.purchasePage(year: year, page: page)
+                guard let root = try JSONSerialization.jsonObject(with: bytes) as? [String: Any],
+                      let envelope = root["data"] as? [String: Any],
+                      let attributes = envelope["attributes"] as? [String: Any],
+                      let invoices = attributes["purchases"] as? [[String: Any]] else { throw URLError(.cannotParseResponse) }
+                let count = seen.count
+                for invoice in invoices {
+                    let order = invoice["order-id"] ?? invoice["orderId"]
+                    if let order, !seen.insert(String(describing: order)).inserted { continue }
+                    let date = PurchaseRecord.parseDate(invoice["invoice-date"] ?? invoice["invoiceDate"])
+                    for entry in invoice["items"] as? [[String: Any]] ?? [] {
+                        let kind = (entry["kind"] as? String ?? "").lowercased()
+                        guard kind == "app" || kind.hasSuffix(" app"),
+                              let raw = entry["item-id"] ?? entry["itemId"],
+                              let number = Int(String(describing: raw)), number > 0 else { continue }
+                        let id = String(number)
+                        let title = (entry["item-name"] ?? entry["itemName"] ?? entry["item-title"] ?? entry["itemTitle"]) as? String
+                        let purchased = PurchaseRecord.parseDate(entry["purchase-date"] ?? entry["purchaseDate"]) ?? date
+                        if rows[id] == nil || (rows[id]?.date ?? .distantPast) < (purchased ?? .distantPast) {
+                            rows[id] = PurchaseRecord(name: title ?? id, date: purchased)
+                        }
+                    }
+                }
+                if (attributes["is-complete"] ?? attributes["isComplete"]) as? Bool ?? true { break }
+                guard seen.count > count, page < 1000 else { throw URLError(.cannotParseResponse) }
+            }
+        }
+        return rows
+    }
+}

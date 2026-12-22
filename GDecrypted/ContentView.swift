@@ -4,6 +4,7 @@ import MapleSAP
 struct ContentView: View {
     @EnvironmentObject var appData: AppData
     @StateObject private var device = DeviceWorkflow.shared
+    @State private var previousAccount: String?
     @State private var showLogin = false
     @State private var switched: String?
     @State private var confirmLogout = false
@@ -100,16 +101,24 @@ struct ContentView: View {
         }
     }
 
+    private var displayName: String {
+        let name = appData.storeClient?.account.name ?? ""
+        return name.isEmpty ? appData.appleId : name
+    }
+
     private var account: some View {
         NavigationStack {
             List {
                 Section {
                     if appData.isAuthenticated {
                         HStack(spacing: 14) {
-                            Text(String(appData.appleId.prefix(1)).uppercased()).font(.title.bold())
+                            Text(String(displayName.prefix(1)).uppercased()).font(.title.bold())
                                 .frame(width: 60, height: 60).background(AppPalette.selection, in: Circle())
                             VStack(alignment: .leading, spacing: 4) {
-                                Text(appData.appleId).font(.headline)
+                                Text(displayName).font(.headline)
+                                if displayName != appData.appleId {
+                                    Text(appData.appleId).font(.subheadline).foregroundStyle(.secondary)
+                                }
                                 Text("Account region".localized + " · " + appData.accountCountry.uppercased())
                                     .font(.subheadline).foregroundStyle(.secondary)
                             }
@@ -149,7 +158,10 @@ struct ContentView: View {
                             .swipeActions { Button("Remove", role: .destructive) { appData.forgetProfile(id) } }
                         }
                         Button {
-                            if appData.isAuthenticated { appData.switchProfile(nil) }
+                            if let account = appData.storeClient?.account {
+                                previousAccount = appData.profileKey(account)
+                                appData.switchProfile(nil)
+                            }
                             showLogin = !appData.isAuthenticated
                         } label: { Label("Add account", systemImage: "plus") }
                     } header: { Text("Accounts").textCase(nil) }
@@ -158,7 +170,7 @@ struct ContentView: View {
                 Section {
                     NavigationLink { DeviceAppsPage() } label: { Label("Apps on this device", systemImage: "iphone") }
                     NavigationLink { TransferPage() } label: { Label("Wi-Fi transfer", systemImage: "square.and.arrow.down") }
-                    Link(destination: URL(string: "https://testflight.apple.com/")!) {
+                    NavigationLink { BetaAccess() } label: {
                         Label("TestFlight", systemImage: "airplane")
                     }
                     NavigationLink { SettingsView() } label: { Label("Settings", systemImage: "gearshape") }
@@ -172,6 +184,11 @@ struct ContentView: View {
             }
             .glassCanvas().navigationTitle("Account").navigationBarTitleDisplayMode(.large)
             .navigationDestination(isPresented: $showLogin) { LoginPanel() }
+            .onChange(of: showLogin) { showing in
+                guard !showing else { return }
+                if !appData.isAuthenticated, let previousAccount { appData.switchProfile(previousAccount) }
+                previousAccount = nil
+            }
             .overlay(alignment: .top) {
                 if let switched {
                     Label(switched, systemImage: "checkmark.circle.fill")
@@ -199,5 +216,34 @@ private extension AppTab {
         case .purchased: Label("Purchased", systemImage: "bag.fill")
         case .account: Label("Account", systemImage: "person.crop.circle.fill")
         }
+    }
+}
+
+private struct BetaAccess: View {
+    @State private var invitation = ""
+    private var destination: URL? {
+        let value = invitation.trimmingCharacters(in: .whitespacesAndNewlines)
+        let prefix = "https://testflight.apple.com/join/"
+        let code = value.hasPrefix(prefix) ? String(value.dropFirst(prefix.count)) : value
+        guard (6...32).contains(code.count), code.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber) }) else { return nil }
+        return URL(string: prefix + code)
+    }
+
+    var body: some View {
+        List {
+            VStack(spacing: 16) {
+                Image(systemName: "airplane").font(.system(size: 42)).foregroundStyle(.secondary)
+                Text("Open beta invitation").font(.title3.bold())
+                TextField("Invitation link or public code", text: $invitation)
+                    .textInputAutocapitalization(.never).autocorrectionDisabled().keyboardType(.URL)
+                    .textFieldStyle(.roundedBorder).frame(maxWidth: 460)
+                if let destination {
+                    Link("Open invitation", destination: destination).buttonStyle(.borderedProminent)
+                } else if !invitation.isEmpty {
+                    Text("Invalid invitation link").foregroundStyle(.secondary)
+                }
+                Link("Get TestFlight", destination: URL(string: "https://apps.apple.com/app/id899247664")!)
+            }.frame(maxWidth: .infinity).padding(.vertical, 28).listRowBackground(AppPalette.panel)
+        }.glassCanvas().navigationTitle("TestFlight")
     }
 }

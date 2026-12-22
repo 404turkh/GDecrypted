@@ -316,6 +316,32 @@ public actor StoreSession {
         }
         return root
     }
+    public func purchasePage(year: Int, page: Int) async throws -> Data {
+        guard year >= 2008, (1...1000).contains(page) else { throw StoreError.invalidResponse }
+        var host = "buy.itunes.apple.com"
+        if let pod = account.pod, !pod.isEmpty, pod.allSatisfy({ $0.isASCII && $0.isNumber }) {
+            host = "p\(pod)-" + host
+        }
+        var parts = URLComponents()
+        parts.scheme = "https"
+        parts.host = host
+        parts.path = "/commerce/account/purchases"
+        var fields = [URLQueryItem(name: "isDeepLink", value: "false"),
+                      URLQueryItem(name: "isJsonApiFormat", value: "true"),
+                      URLQueryItem(name: "range", value: "\(year)-all")]
+        if page > 1 { fields.append(URLQueryItem(name: "page", value: String(page))) }
+        parts.queryItems = fields
+        guard let url = parts.url else { throw StoreError.invalidResponse }
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
+        request.setValue("en-US", forHTTPHeaderField: "Accept-Language")
+        request.setValue(account.dsid, forHTTPHeaderField: "X-Dsid")
+        request.setValue(account.storefront, forHTTPHeaderField: "X-Apple-Store-Front")
+        request.setValue(account.passwordToken, forHTTPHeaderField: "X-Token")
+        let (bytes, response) = try await transport.send(request)
+        guard response.statusCode == 200 else { throw StoreError.invalidResponse }
+        return bytes
+    }
+
     private func get(_ base: String, query: [String: String]) async throws -> Data {
         var c = URLComponents(string: base)!
         c.queryItems = query.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }
