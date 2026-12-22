@@ -6,10 +6,9 @@ struct TransferPage: View {
     var record: DownloadRecord? = nil
     @EnvironmentObject private var data: AppData
     @State private var invalidRequests = 0
-    @State private var activity = Date()
-    private var files: [DownloadRecord] {
-        (record.map { [$0] } ?? data.completedDownloads).filter { $0.exportableFileURL != nil }
-    }
+    @State private var count = 0
+    @State private var networkIP = ""
+    @State private var deadline = Date()
     @Environment(\.scenePhase) private var phase
     @State private var server: Server?
     @State private var address = ""
@@ -20,29 +19,51 @@ struct TransferPage: View {
             Section {
                 if let record { Text(record.appName) }
                 if server == nil {
-                    if files.isEmpty { Text("No records").foregroundStyle(.secondary) }
-                    else { Button("Start transfer") { start() } }
+                    if !error.isEmpty { Text(error).foregroundStyle(.secondary) }
+                    Button("Start transfer") { start() }
                 } else {
-                    Label("Sharing", systemImage: "dot.radiowaves.left.and.right").foregroundStyle(.green)
-                    Text(verbatim: address).textSelection(.enabled).font(.callout.monospaced())
-                    HStack {
-                        Button { UIPasteboard.general.string = address } label: { Label("Copy address", systemImage: "doc.on.doc") }
-                        ShareLink(item: address) { Label("Share", systemImage: "square.and.arrow.up") }
-                    }.buttonStyle(.bordered)
+                    VStack(alignment: .leading, spacing: 10) {
+                        Label("Sharing", systemImage: "dot.radiowaves.left.and.right")
+                            .font(.subheadline.bold()).foregroundStyle(.green)
+                        Text(verbatim: address).textSelection(.enabled).font(.body.monospaced())
+                        HStack {
+                            Button { UIPasteboard.general.string = address } label: {
+                                Label("Copy address", systemImage: "doc.on.doc")
+                            }
+                            ShareLink(item: address) { Label("Share", systemImage: "square.and.arrow.up") }
+                        }.buttonStyle(.bordered).buttonBorderShape(.capsule)
+                    }.padding(.vertical, 10)
                     Button("Stop sharing", role: .destructive) { stop() }
                 }
-                if !error.isEmpty { Text(error) }
             } footer: {
-                Text("Open the link on trusted Wi-Fi. HTTP is unencrypted. Sharing stops after 10 idle minutes or when you leave.")
+                if server != nil {
+                    Text("Open this address in a browser on the same Wi-Fi network. Shareable packages".localized + " (\(count)).")
+                }
             }
+            Section {
+                Label("Sharing stops when you leave this page or after 10 idle minutes. iOS may pause it in the background.", systemImage: "clock")
+                Label("Each session uses a new random link. Eight invalid requests stop sharing.", systemImage: "key")
+                Label("Only eligible completed packages are available. Uploads and changes are disabled.", systemImage: "lock")
+                Label("HTTP is unencrypted. Use only trusted Wi-Fi networks.", systemImage: "exclamationmark.shield")
+            } header: { Text("Security").textCase(nil) }
+            .font(.footnote).foregroundStyle(.secondary)
         }
-        .glassCanvas().navigationTitle("Wi-Fi transfer")
+        .glassCanvas().navigationTitle("Wi-Fi transfer").navigationBarTitleDisplayMode(.inline)
+        .onAppear { if server == nil { start() } }
         .onDisappear { stop() }
-        .onChange(of: phase) { if $0 == .background { stop() } }
-        .task(id: activity) {
-            guard !address.isEmpty else { return }
-            try? await Task.sleep(for: .seconds(600))
-            if !Task.isCancelled { stop() }
+        .onChange(of: data.completedDownloads.map(\.id)) { _ in
+            // A new set of files requires a fresh sharing link.
+            if server != nil && record == nil { stop(); start() }
+        }
+        .onChange(of: phase) { state in
+            guard state == .active, server != nil else { return }
+            if Date() >= deadline || wifiAddress() != networkIP { stop() }
+        }
+        .task(id: deadline) {
+            guard server != nil else { return }
+            let wait = max(0, min(600, deadline.timeIntervalSinceNow))
+            try? await Task.sleep(for: .seconds(wait))
+            if !Task.isCancelled && Date() >= deadline { stop() }
         }
     }
 
@@ -54,32 +75,47 @@ struct TransferPage: View {
 
     private func start() {
         error = ""
-        let entries = files.compactMap { $0.exportableFileURL }
-        guard let ip = wifiAddress(), !entries.isEmpty else {
+        let entries = (record.map { [$0] } ?? data.completedDownloads).compactMap { item -> URL? in
+            guard let url = item.exportableFileURL,
+                  let values = try? url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey]),
+                  values.isRegularFile == true, values.isSymbolicLink != true else { return nil }
+            return url
+        }
+        if record != nil && entries.isEmpty { error = "Package unavailable for sharing".localized; return }
+        guard let ip = wifiAddress() else {
             error = "Wi-Fi unavailable".localized
             return
         }
         let port = Int.random(in: 49152...65535)
-        let root = "/" + UUID().uuidString
-        let path = record == nil ? root + "/index.html" : root + "/0.ipa"
+        let root = "/" + UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased()
+        let path = record == nil ? root + "/" : root + "/0.ipa"
         let host = Server()
         host.concurrency = 1
         var links = [String]()
         for (index, file) in entries.enumerated() {
             let name = file.lastPathComponent.replacingOccurrences(of: "&", with: "&amp;")
                 .replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;")
-            links.append("<p><a href=\"\(index).ipa\">\(name)</a></p>")
+            links.append("<p><a href=\"\(root)/\(index).ipa\">\(name)</a></p>")
+            let identity = (try? FileManager.default.attributesOfItem(atPath: file.path))?[.systemFileNumber] as? UInt64
             host.route(.GET, root + "/\(index).ipa") { _ in
+                let current = try FileManager.default.attributesOfItem(atPath: file.path)
+                guard let identity, identity == (current[.systemFileNumber] as? UInt64),
+                      (current[.type] as? FileAttributeType) == .typeRegular else { return HTTPResponse(.notFound) }
                 let bytes = try Data(contentsOf: file, options: .alwaysMapped)
-                Task { @MainActor in activity = Date() }
+                Task { @MainActor in
+                    if address.hasSuffix(path) { deadline = Date().addingTimeInterval(600) }
+                }
                 return HTTPResponse(.ok, headers: ["Content-Type": "application/octet-stream", "Cache-Control": "no-store",
                     "Content-Disposition": "attachment; filename=download-\(index).ipa"], body: bytes)
             }
         }
         if record == nil {
-            let page = Data(("<meta charset=utf-8>" + links.joined()).utf8)
-            host.route(.GET, path) { _ in
-                Task { @MainActor in activity = Date() }
+            let title = "Shareable packages".localized
+            let page = Data(("<meta charset=utf-8><meta name=referrer content=no-referrer><h2>GDecrypted · \(title) (\(entries.count))</h2>" + links.joined()).utf8)
+            host.route(.GET, regex: "^" + root + "/?$") { _ in
+                Task { @MainActor in
+                    if address.hasSuffix(path) { deadline = Date().addingTimeInterval(600) }
+                }
                 return HTTPResponse(.ok, headers: ["Content-Type": "text/html", "Cache-Control": "no-store",
                     "Content-Security-Policy": "default-src 'none'"], body: page)
             }
@@ -95,7 +131,9 @@ struct TransferPage: View {
         do {
             invalidRequests = 0
             try host.start(port: port, interface: ip)
-            activity = Date()
+            deadline = Date().addingTimeInterval(600)
+            networkIP = ip
+            count = entries.count
             server = host
             address = "http://\(ip):\(port)\(path)"
         } catch { self.error = error.localizedDescription }

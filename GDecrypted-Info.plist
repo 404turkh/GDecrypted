@@ -5,7 +5,7 @@
 	<key>NSFaceIDUsageDescription</key>
 	<string>Verify your identity to open GDecrypted.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Share the selected IPA with a browser on your Wi-Fi network.</string>
+	<string>Share eligible completed IPAs with a browser on your Wi-Fi network.</string>
 	<key>CFBundleShortVersionString</key>
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleURLTypes</key>

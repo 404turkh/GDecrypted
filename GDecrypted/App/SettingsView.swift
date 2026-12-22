@@ -79,7 +79,7 @@ struct SettingsView: View {
                     languageRow(nil)
                     ForEach(Language.allCases) { language in languageRow(language) }
                 }
-                .glassCanvas().navigationTitle("Language").navigationBarTitleDisplayMode(.inline)
+                .glassCanvas(sheet: true).navigationTitle("Language").navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) { Button("Close") { languageSheet = false } }
                 }

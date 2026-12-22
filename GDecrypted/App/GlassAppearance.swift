@@ -3,9 +3,10 @@ import UIKit
 
 enum AppPalette {
     static let accent = Color(uiColor: .label)
-    static let canvas = surface(0x000000, light: .systemGroupedBackground)
+    static let canvas = Color(uiColor: .systemGroupedBackground)
+    static let sheet = surface(0x1C1C1E, light: .systemGroupedBackground)
     static let selection = surface(0x2B2B2D, light: .tertiarySystemFill)
-    static let panel = surface(0x1C1C1E, light: .secondarySystemGroupedBackground)
+    static let panel = Color(uiColor: .secondarySystemGroupedBackground)
     static let counter = surface(0x252527, light: .quaternarySystemFill)
     static let muted = surface(0x98989F, light: .secondaryLabel)
 
@@ -20,10 +21,10 @@ enum AppPalette {
 }
 
 extension View {
-    func glassCanvas() -> some View {
+    func glassCanvas(sheet: Bool = false) -> some View {
         self.listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
-            .background(AppPalette.canvas.ignoresSafeArea())
+            .background((sheet ? AppPalette.sheet : AppPalette.canvas).ignoresSafeArea())
             .scrollDismissesKeyboard(.interactively)
             .pageSpacing()
     }

@@ -220,7 +220,13 @@ private extension AppTab {
 }
 
 private struct BetaAccess: View {
+    @EnvironmentObject private var data: AppData
+    @Environment(\.openURL) private var openURL
+    @State private var account = false
     @State private var invitation = ""
+    @State private var showInvitation = false
+    @FocusState private var editing: Bool
+
     private var destination: URL? {
         let value = invitation.trimmingCharacters(in: .whitespacesAndNewlines)
         let prefix = "https://testflight.apple.com/join/"
@@ -231,19 +237,186 @@ private struct BetaAccess: View {
 
     var body: some View {
         List {
-            VStack(spacing: 16) {
+            VStack(spacing: 14) {
                 Image(systemName: "airplane").font(.system(size: 42)).foregroundStyle(.secondary)
-                Text("Open beta invitation").font(.title3.bold())
-                TextField("Invitation link or public code", text: $invitation)
-                    .textInputAutocapitalization(.never).autocorrectionDisabled().keyboardType(.URL)
-                    .textFieldStyle(.roundedBorder).frame(maxWidth: 460)
-                if let destination {
-                    Link("Open invitation", destination: destination).buttonStyle(.borderedProminent)
-                } else if !invitation.isEmpty {
-                    Text("Invalid invitation link").foregroundStyle(.secondary)
+                Text("Connect to TestFlight").font(.title3.bold())
+                Text("Open TestFlight to verify your Apple Account and manage beta apps.")
+                    .font(.subheadline).foregroundStyle(.secondary)
+                Button {
+                    openURL(URL(string: "itms-beta://")!) { accepted in
+                        if !accepted { openURL(URL(string: "https://apps.apple.com/app/id899247664")!) }
+                    }
+                } label: {
+                    Text("Open TestFlight").font(.subheadline.bold())
+                        .padding(.horizontal, 16).padding(.vertical, 6)
+                        .background(.quaternary, in: Capsule())
+                }.buttonStyle(.plain).padding(.top, 4)
+            }
+            .multilineTextAlignment(.center).frame(maxWidth: .infinity, minHeight: 228)
+            .listRowBackground(AppPalette.panel)
+            if showInvitation || !invitation.isEmpty {
+                Section("Open beta invitation") {
+                    TextField("Invitation link or public code", text: $invitation)
+                        .focused($editing).textInputAutocapitalization(.never)
+                        .autocorrectionDisabled().keyboardType(.URL)
+                        .onSubmit { if let destination { openURL(destination) } }
+                    if let destination {
+                        Link("Open invitation", destination: destination)
+                    } else if !invitation.isEmpty {
+                        Text("Invalid invitation link").foregroundStyle(.secondary)
+                    }
+                    Link("Get TestFlight", destination: URL(string: "https://apps.apple.com/app/id899247664")!)
                 }
-                Link("Get TestFlight", destination: URL(string: "https://apps.apple.com/app/id899247664")!)
-            }.frame(maxWidth: .infinity).padding(.vertical, 28).listRowBackground(AppPalette.panel)
-        }.glassCanvas().navigationTitle("TestFlight")
+            }
+        }.glassCanvas().navigationTitle("TestFlight").navigationBarTitleDisplayMode(.large)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button { account = true } label: {
+                    BetaAvatar(name: data.isAuthenticated ? data.betaName : "", size: 32)
+                }.accessibilityLabel("Account")
+            }
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button {
+                    showInvitation.toggle()
+                    if showInvitation { editing = true } else { invitation = "" }
+                } label: { Label("Search", systemImage: "magnifyingglass").labelStyle(.titleAndIcon) }
+            }
+        }
+        .sheet(isPresented: $account) { BetaAccounts() }
+    }
+}
+
+private extension AppData {
+    var betaName: String {
+        let name = storeClient?.account.name ?? ""
+        return name.isEmpty ? appleId : name
+    }
+}
+
+private struct BetaAvatar: View {
+    let name: String
+    let size: CGFloat
+    var body: some View {
+        Group {
+            if name.isEmpty { Image(systemName: "person.fill") }
+            else { Text(verbatim: String(name.prefix(1)).uppercased()) }
+        }.font(.system(size: size * 0.44, weight: .semibold)).foregroundStyle(.white)
+            .frame(width: size, height: size).background(Color.gray.gradient, in: Circle())
+    }
+}
+
+private struct BetaAccounts: View {
+    @EnvironmentObject private var data: AppData
+    @Environment(\.dismiss) private var dismiss
+    @State private var previous: String?
+    @State private var login = false
+    @State private var chooseProfile = false
+
+    private func authenticate(recheck: Bool = false) {
+        guard data.canSwitch else { return }
+        let email = data.appleId
+        if let current = data.storeClient?.account {
+            previous = data.profileKey(current)
+            data.switchProfile(nil)
+        }
+        guard !data.isAuthenticated else { previous = nil; return }
+        data.appleId = recheck ? email : ""
+        login = true
+    }
+
+    private func row(_ name: String, _ email: String, large: Bool) -> some View {
+        HStack(spacing: 12) {
+            BetaAvatar(name: name, size: large ? 52 : 36)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(verbatim: name).font(large ? .headline : .body)
+                if !email.isEmpty && email != name { Text(verbatim: email).font(.caption).foregroundStyle(.secondary) }
+            }
+        }.padding(.vertical, large ? 9 : 4)
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if data.isAuthenticated {
+                    Section { row(data.betaName, data.appleId, large: true) }
+                }
+                Section {
+                    if data.isAuthenticated {
+                        HStack {
+                            row(data.betaName, data.appleId, large: false)
+                            Spacer()
+                            Image(systemName: "checkmark").font(.title3)
+                        }
+                    }
+                    ForEach(data.profiles.keys.sorted(), id: \.self) { id in
+                        Button { data.switchProfile(id) } label: {
+                            row(data.profiles[id] ?? "", "", large: false)
+                        }
+                    }
+                    Button { authenticate() } label: { Label("Add Apple Account", systemImage: "plus") }
+                    Button { data.reloadProfiles(); chooseProfile = true } label: {
+                        Label("Use Another Apple Account", systemImage: "person.badge.key")
+                    }
+                } header: { Text("Switch Account").textCase(nil).font(.headline) } footer: { Text("Account changes apply to GDecrypted. Manage the TestFlight account in TestFlight.") }
+                .disabled(!data.canSwitch)
+                Section {
+                    NavigationLink { InstallationOptions() } label: {
+                        Label("Installation settings", systemImage: "square.and.arrow.down")
+                    }
+                    NavigationLink { BetaDiagnostics() } label: {
+                        Label("Network & Diagnostics", systemImage: "antenna.radiowaves.left.and.right")
+                    }
+                    Button { authenticate(recheck: true) } label: {
+                        Label("Re-verify Current Account", systemImage: "lock.rotation")
+                    }.disabled(!data.canSwitch || !data.isAuthenticated)
+                } header: { Text("Settings & Diagnostics").textCase(nil).font(.headline) }
+            }
+            .glassCanvas(sheet: true).navigationTitle("Account").navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .confirmationDialog("Switch Account", isPresented: $chooseProfile) {
+                ForEach(data.profiles.keys.sorted(), id: \.self) { id in
+                    Button(data.profiles[id] ?? id) { data.switchProfile(id) }
+                }
+                Button("Add Apple Account") { authenticate() }
+                Button("Cancel", role: .cancel) {}
+            }
+            .navigationDestination(isPresented: $login) { LoginPanel(modal: true) }
+            .onChange(of: login) { visible in
+                if !visible { restoreIfNeeded() }
+            }
+        }
+        .interactiveDismissDisabled(login)
+        .onDisappear { restoreIfNeeded() }
+        .presentationBackground(AppPalette.sheet)
+        .tint(AppPalette.accent)
+    }
+
+    private func restoreIfNeeded() {
+        if !data.isAuthenticated, let previous { data.switchProfile(previous) }
+        previous = nil
+    }
+}
+
+private struct BetaDiagnostics: View {
+    @State private var run = 0
+    @State private var result: String?
+    var body: some View {
+        List {
+            Section("testflight.apple.com") {
+                if let result { Text(result) } else { ProgressView() }
+                Button("Check connection") { run += 1 }.disabled(result == nil)
+            }
+        }.glassCanvas(sheet: true).navigationTitle("Network & Diagnostics").navigationBarTitleDisplayMode(.inline)
+        .task(id: run) {
+            result = nil
+            var request = URLRequest(url: URL(string: "https://testflight.apple.com/")!, timeoutInterval: 12)
+            request.httpMethod = "HEAD"
+            let session = URLSession(configuration: .ephemeral)
+            defer { session.invalidateAndCancel() }
+            do {
+                let (_, response) = try await session.data(for: request)
+                if let http = response as? HTTPURLResponse { result = "HTTP \(http.statusCode)" }
+            } catch { if !Task.isCancelled { result = error.localizedDescription } }
+        }
     }
 }
