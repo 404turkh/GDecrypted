@@ -14,7 +14,7 @@ private final class VersionLabels: ObservableObject {
     private var pending: [String] = []
     private var visible: Set<String> = []
     private var worker: Task<Void, Never>?
-    func request(_ id: String, app: StoreApp, tool: IPATool, priority: Bool = false) {
+    func request(_ id: String, app: StoreApp, tool: StoreClient, priority: Bool = false) {
         visible.insert(id)
         guard info[id] == nil, failures[id] == nil else { return }
         if active != id {
@@ -58,7 +58,12 @@ struct StoreVersionsView: View {
     @State private var loading = true
     @State private var manualID = ""
     @State private var selected: VersionSelection?
-    @State private var showAdvanced = false
+    @State private var query = ""
+    @State private var expanded = false
+    private var matches: [String] {
+        guard !query.isEmpty else { return expanded ? versions : Array(versions.prefix(5)) }
+        return versions.filter { $0.contains(query) || labels.info[$0]?.version.localizedCaseInsensitiveContains(query) == true }
+    }
     @State private var loadAttempt = 0
 
     private var differentRegion: Bool {
@@ -100,14 +105,17 @@ struct StoreVersionsView: View {
                     }
                 } else if let app {
                     Section {
-                        ForEach(versions, id: \.self) { id in
+                        TextField("Version or version ID", text: $query)
+                            .textInputAutocapitalization(.never).autocorrectionDisabled()
+                        ForEach(matches, id: \.self) { id in
                             Button { select(id, app: app) } label: {
                                 HStack(spacing: 12) {
                                     VStack(alignment: .leading, spacing: 4) {
                                         Text(labels.info[id]?.version ?? (id == latest ? "Latest version" : "Older version").localized)
                                             .foregroundStyle(.primary)
+                                        Text(verbatim: "ID " + id).font(.caption).foregroundStyle(.secondary)
                                         if id == latest {
-                                            Text("Latest").font(.caption.weight(.medium)).foregroundStyle(.tint)
+                                            Text("Latest").font(.caption.weight(.medium)).foregroundStyle(.primary)
                                                 .padding(.horizontal, 8).padding(.vertical, 3)
                                                 .background(AppPalette.selection, in: Capsule())
 
@@ -122,8 +130,16 @@ struct StoreVersionsView: View {
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(GlassRowStyle())
-                            .onAppear { if let tool = appData.ipaTool { labels.request(id, app: app, tool: tool) } }
+                            .onAppear { if let tool = appData.storeClient { labels.request(id, app: app, tool: tool) } }
                             .onDisappear { if selected?.id != id { labels.hide(id) } }
+                        }
+                        if versions.count > 5 && query.isEmpty {
+                            Button(expanded ? "Less".localized : "More".localized) { expanded.toggle() }
+                        }
+                        DisclosureGroup("Enter a version ID") {
+                            TextField("Version ID", text: $manualID).keyboardType(.numberPad)
+                            Button("Choose version") { select(manualID, app: app) }
+                                .disabled(manualID.isEmpty || manualID.count > 20 || !manualID.allSatisfy { $0.isASCII && $0.isNumber })
                         }
                     } header: {
                         Text("\(versions.count) available versions")
@@ -131,10 +147,11 @@ struct StoreVersionsView: View {
 
                 }
             }
-            .glassCanvas()
+            .listStyle(.insetGrouped).scrollContentBackground(.hidden)
+            .background(AppPalette.panel.ignoresSafeArea())
+            .refreshable { if !loading { loadAttempt += 1 } }
             .navigationTitle("Choose version")
             .navigationBarTitleDisplayMode(.inline)
-            .listStyle(.insetGrouped)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { labels.stop(); dismiss() } } }
             .sheet(item: $selected) { choice in
                 NavigationStack {
@@ -162,7 +179,8 @@ struct StoreVersionsView: View {
                         }
 
                     }
-                    .glassCanvas()
+                    .listStyle(.insetGrouped).scrollContentBackground(.hidden)
+                    .background(AppPalette.panel.ignoresSafeArea())
                     .navigationTitle("Download")
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { selected = nil } } }
@@ -174,7 +192,7 @@ struct StoreVersionsView: View {
             .onDisappear { if selected == nil { labels.stop() } }
             .task(id: loadAttempt) {
                 loading = true; error = ""
-                guard let tool = appData.ipaTool else { loading = false; return }
+                guard let tool = appData.storeClient else { loading = false; return }
 
                 do {
                     let resolved = try await tool.lookup(appData.appLink, country: appData.selectedCatalogCountry)
@@ -194,7 +212,7 @@ struct StoreVersionsView: View {
         }
     }
     private func download(_ choice: VersionSelection, install: Bool, decrypt: Bool = false) {
-        guard let app, let tool = appData.ipaTool else { return }
+        guard let app, let tool = appData.storeClient else { return }
         let expected = labels.info[choice.id]?.version
         labels.stop()
         selected = nil
@@ -208,7 +226,7 @@ struct StoreVersionsView: View {
     }
     private func select(_ id: String, app: StoreApp) {
         selected = VersionSelection(id: id)
-        if let tool = appData.ipaTool { labels.request(id, app: app, tool: tool, priority: true) }
+        if let tool = appData.storeClient { labels.request(id, app: app, tool: tool, priority: true) }
     }
 }
 private extension VersionLabels {

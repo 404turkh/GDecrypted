@@ -20,7 +20,11 @@ struct NavigationButtons: View {
             }
             .font(.headline).frame(maxWidth: .infinity, minHeight: 34)
         }
-        .glassControl(prominent: true)
+        .buttonStyle(.plain)
+        .padding(.horizontal, 16).frame(minHeight: 48)
+        .foregroundStyle(Color(uiColor: .systemBackground))
+        .background(AppPalette.accent, in: RoundedRectangle(cornerRadius: 13))
+        .opacity(appData.canSubmitAppleLogin && !appData.isAuthenticating ? 1 : 0.3)
         .disabled(!appData.canSubmitAppleLogin || appData.isAuthenticating)
     }
 }

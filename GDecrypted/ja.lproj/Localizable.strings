@@ -1,4 +1,3 @@
-/* Settings View */
 "Settings" = "設定";
 "About" = "このアプリについて";
 "Auto-Clean App" = "自動消去";
@@ -10,11 +9,8 @@
 "Export History" = "履歴を書き出す";
 "Import History" = "履歴を読み込む";
 "Language" = "言語";
-"Discord" = "Discord";
 "GitHub" = "GitHub";
 "Website" = "ウェブサイト";
-
-/* Content View */
 "Logs" = "ログ";
 "Login" = "ログイン";
 "Apple ID" = "Apple ID";
@@ -36,14 +32,10 @@
 "History" = "履歴";
 "Not logged in!" = "未ログイン";
 "To downgrade an app, it must have been purchased on your account at some point in the past (when the app has a cloud icon next to it). It must also not be installed on your device currently, but you can offload it." = "このアカウントで購入済み（雲のマーク）のアプリが対象です。インストール済みの場合は先に取り除いてください。";
-
-/* Search View */
 "Search apps..." = "アプリを検索…";
 "Searching App Store..." = "App Storeを検索中…";
 "Type to search apps" = "入力して検索";
 "No apps found" = "アプリが見つかりません";
-
-/* Downgrade Process */
 "Starting downgrade" = "ダウングレード開始";
 "Packing installable IPA" = "IPAを作成中";
 "Preparing install manifest" = "マニフェストを準備中";
@@ -72,8 +64,6 @@
 "Writing metadata" = "メタデータを書き込み中";
 "Applying purchase data" = "購入情報を適用中";
 "IPA prepared" = "IPA準備完了";
-
-/* Navigation & Alerts */
 "No Apple ID details!" = "Apple ID情報なし";
 "No Apple ID details were input!" = "Apple IDが未入力です";
 "Login prompt description" = "Apple IDのメールとパスワードを入力し、再試行してください。";
@@ -83,8 +73,6 @@
 "Send 2FA Code" = "認証コードを送信";
 "Open App" = "アプリを開く";
 "Go to Home Screen" = "ホーム画面へ";
-
-/* Common */
 "Copy Value" = "値をコピー";
 "Done" = "完了";
 "Cancel" = "キャンセル";
@@ -93,14 +81,9 @@
 "Login Error Description" = "Apple IDとパスワードを確認してください。";
 "Key Access Error" = "キー取得失敗。2要素認証対応の別のApple IDをお試しください。";
 "Login Error With Details" = "Apple IDとパスワードを確認してください。エラー：%@";
-
-/* Community & Translation */
 "Translation Thank You" = "翻訳へのご協力ありがとうございます！";
 "Join Translation" = "GDecryptedの翻訳に協力";
-
 "Translators" = "翻訳者";
-
-/* GDecrypted decrypter */
 "Decrypter" = "復号ツール";
 "GDecrypted Decrypter" = "GDecrypted復号ツール";
 "Ready" = "準備完了";
@@ -151,12 +134,8 @@
 "Delete" = "削除";
 "Could not finish" = "完了できませんでした";
 "Decrypt app" = "アプリを復号";
-
 "Older version" = "旧バージョン";
-
 "Stop" = "停止";
-
-/* App signing */
 "Signing identity" = "署名用ID";
 "Extension profiles" = "拡張機能のプロファイル";
 "Add profiles" = "プロファイルを追加";
@@ -178,8 +157,6 @@
 "Shared Keychain" = "共有キーチェーン";
 "Push notifications" = "プッシュ通知";
 "Associated domains" = "関連ドメイン";
-
-/* App navigation, account, status and accessibility */
 "Search" = "検索";
 "Account" = "アカウント";
 "Signed in" = "サインイン済み";
@@ -210,7 +187,6 @@
 "Version %@" = "バージョン %@";
 "App name, link, ID or bundle ID" = "名前、リンク、ID、バンドルID";
 "Clear search" = "検索を消去";
-"Browsing %@. Apple decides download access for your account (%@)." = "%@ を表示中。アカウント（%@）のダウンロード可否はAppleが決定します。";
 "Searching App Store…" = "App Storeを検索中…";
 "Try again" = "再試行";
 "Find an app, then choose the version to download or install." = "アプリを検索し、ダウンロードまたはインストールするバージョンを選びます。";
@@ -275,13 +251,11 @@
 "Preparing" = "準備中";
 "Decrypting on this device" = "このデバイスで復号中";
 "Export IPA instead" = "代わりにIPAを書き出す";
-"Home" = "ホーム";
 "Recent searches" = "最近の検索";
 "Clear" = "消去";
 "Size" = "サイズ";
 "Details" = "詳細";
 "Version" = "バージョン";
-"Library" = "ライブラリ";
 "Name, version or bundle ID" = "名前、バージョン、バンドルID";
 "No downloads" = "ダウンロードなし";
 "Try another search." = "別の検索をお試しください。";
@@ -299,7 +273,6 @@
 "Light" = "ライト";
 "Dark" = "ダーク";
 "Search library" = "ライブラリを検索";
-
 "Discover" = "見つける";
 "Top Free" = "無料ランキング";
 "Top Paid" = "有料ランキング";
@@ -311,3 +284,91 @@
 "Entertainment" = "エンターテインメント";
 "Productivity" = "仕事効率化";
 "Utilities" = "ユーティリティ";
+"Download queue" = "Download queue";
+"Resume" = "Resume";
+"Pause" = "Pause";
+"Clear queue" = "Clear queue";
+"IPA inspector" = "IPA inspector";
+"Wi-Fi transfer" = "Wi-Fi transfer";
+"Accounts" = "Accounts";
+"Purchased" = "Purchased";
+"Add account" = "Add account";
+"Apple purchase history" = "Apple purchase history";
+"Verified on this device" = "Verified on this device";
+"No records" = "No records";
+"Price" = "Price";
+"Free" = "Free";
+"Paid" = "Paid";
+"Compatible OS" = "Compatible OS";
+"Reset" = "Reset";
+"Queue latest version" = "Queue latest version";
+"Start transfer" = "Start transfer";
+"Wi-Fi unavailable" = "Wi-Fi unavailable";
+"Compare versions" = "Compare versions";
+"Minimum iOS" = "Minimum iOS";
+"Privacy declarations" = "Privacy declarations";
+"Unlock" = "Unlock";
+"Update available" = "Update available";
+"Storage & backup" = "Storage & backup";
+"App updates" = "App updates";
+"App lock" = "App lock";
+"Default" = "Default";
+"Check automatically" = "Check automatically";
+"Check for updates" = "Check for updates";
+"Up to date" = "Up to date";
+"Releases" = "Releases";
+"Cache" = "Cache";
+"Clear cache" = "Clear cache";
+"Export backup" = "Export backup";
+"Settings and library records only. No accounts or IPA files." = "Settings and library records only. No accounts or IPA files.";
+"Duplicates" = "Duplicates";
+"Delete duplicates" = "Delete duplicates";
+"No updates found" = "No updates found";
+"CPU" = "CPU";
+"Remove duplicate copies?" = "Remove duplicate copies?";
+"Sign in to your Apple Account" = "Sign in to your Apple Account";
+"Email or phone number" = "Email or phone number";
+"Two-factor authentication" = "Two-factor authentication";
+"Apps on this device" = "Apps on this device";
+"Open Installation Settings" = "Open Installation Settings";
+"Installation settings" = "Installation settings";
+"Pair for Native Install First" = "Pair for Native Install First";
+"Pair your device in Installation settings to view installed apps." = "Pair your device in Installation settings to view installed apps.";
+"One-tap" = "One-tap";
+"Native" = "Native";
+"Proxy" = "Proxy";
+"Proxy service" = "Proxy service";
+"Manifest service address" = "Manifest service address";
+"Use custom service" = "Use custom service";
+"The package stays on this device" = "The package stays on this device";
+"Use default manifest service" = "Use default manifest service";
+"Device pairing is unavailable in this build." = "Device pairing is unavailable in this build.";
+"Installation help" = "Installation help";
+"Use a trusted HTTPS manifest service. It receives the app name, version, bundle ID and local download address." = "Use a trusted HTTPS manifest service. It receives the app name, version, bundle ID and local download address.";
+"Follow" = "Follow";
+"Preview" = "Preview";
+"Release notes" = "Release notes";
+"Version history" = "Version history";
+"Reviews" = "Reviews";
+"All reviews" = "All reviews";
+"Price comparison by region" = "Price comparison by region";
+"More by this developer" = "More by this developer";
+"More" = "More";
+"Less" = "Less";
+"App ID" = "App ID";
+"Information" = "Information";
+"Developer" = "Developer";
+"Platform" = "Platform";
+"View in the App Store" = "View in the App Store";
+"Version or version ID" = "Version or version ID";
+"Enter a version ID" = "Enter a version ID";
+"Search purchases or App ID" = "Search purchases or App ID";
+"Unavailable in this region" = "Unavailable in this region";
+"Export table" = "Export table";
+"Sharing" = "Sharing";
+"Copy address" = "Copy address";
+"Stop sharing" = "Stop sharing";
+"Open the link on trusted Wi-Fi. HTTP is unencrypted. Sharing stops after 10 idle minutes or when you leave." = "Open the link on trusted Wi-Fi. HTTP is unencrypted. Sharing stops after 10 idle minutes or when you leave.";
+"Remove" = "Remove";
+"Select" = "Select";
+"Share" = "Share";

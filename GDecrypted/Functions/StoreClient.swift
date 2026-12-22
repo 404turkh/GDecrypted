@@ -2,7 +2,7 @@ import Foundation
 import MapleSAP
 
 @MainActor
-final class IPATool {
+final class StoreClient {
     private(set) var account: StoreAccount
     private var store: StoreSession?
     private var transport: AppleAuthenticationTransport?

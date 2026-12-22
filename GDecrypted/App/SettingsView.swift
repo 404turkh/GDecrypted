@@ -1,8 +1,7 @@
 import SwiftUI
 
 struct SettingsView: View {
-    var embedded = false
-    @Environment(\.dismiss) private var dismiss
+    @State private var languageSheet = false
 
     @AppStorage("displayMode") private var displayMode = "dark"
     @AppStorage("autoCleanApp") var autoCleanApp: Bool = true
@@ -19,66 +18,84 @@ struct SettingsView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            List {
-                ExtraPreferences()
-                Section {
-                    Picker(selection: $displayMode) {
-                        Text("System").tag("system")
-                        Text("Light").tag("light")
-                        Text("Dark").tag("dark")
-                    } label: {
-                        Label { Text("Appearance") } icon: { SymbolTile(name: "paintbrush") }
-                    }
-                    .pickerStyle(.navigationLink)
-                    Picker(selection: $localizationManager.overrideLanguage) {
-                        ForEach(Language.allCases) { language in
-                            Text(verbatim: language.displayName).tag(Optional(language))
-                        }
-                        Text("System").tag(nil as Language?)
-                    } label: {
-                        Label { Text("Language".localized) } icon: { SymbolTile(name: "globe") }
-                    }
-                    .pickerStyle(.navigationLink)
-                    NavigationLink {
-                        DeviceSetupView()
-                    } label: {
-                        Label { Text("Decrypter") } icon: { SymbolTile(name: "lock.open") }
-                    }
-                    #if DEBUG
-                    NavigationLink {
-                        GDecryptedDebugConsole()
-                    } label: {
-                        Label { Text("Debug console") } icon: { SymbolTile(name: "chevron.left.forwardslash.chevron.right") }
-                    }
-                    #endif
-                }.listRowBackground(AppPalette.panel)
-                Section {
-                    Toggle(isOn: $autoCleanApp) {
-                        Label { Text("Auto-Clean App".localized) } icon: { SymbolTile(name: "sparkles") }
-                    }
-                } footer: {
-                    Text("Auto-Clean Description".localized)
-                }.listRowBackground(AppPalette.panel)
-                Section {
-                    AppInfoCell()
-                }.listRowBackground(AppPalette.panel)
-                Section {
-                    projectLink("5gokturk", "person.crop.circle", "https://github.com/404turkh")
-                    projectLink("GitHub", "chevron.left.forwardslash.chevron.right", "https://github.com/404turkh/GDecrypted")
-                    Link(destination: URL(string: "https://www.instagram.com/5gokturk/")!) {
-                        Label("Instagram", image: "GDInstagram")
-                    }
-                    projectLink("Help translate GDecrypted", "bubble.left.and.bubble.right", "https://github.com/404turkh/GDecrypted/issues")
-                }.listRowBackground(AppPalette.panel)
-            }
-            .glassCanvas()
-            .navigationTitle("Settings".localized)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                if !embedded {
-                    ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
+        List {
+            Section {
+                NavigationLink {
+                    Form {
+                        Section {
+                            Toggle("Auto-Clean App".localized, isOn: $autoCleanApp)
+                        } footer: { Text("Auto-Clean Description".localized) }
+                        NavigationLink { DeviceSetupView() } label: { Label("Decrypter", systemImage: "lock.open") }
+                    }.glassCanvas().navigationTitle("Downloads")
+                } label: { Label("Downloads", systemImage: "arrow.down.circle") }
+                NavigationLink { WatchList() } label: { Label("Follow", systemImage: "bell") }
+                Picker(selection: $displayMode) {
+                    Text("System").tag("system")
+                    Text("Light").tag("light")
+                    Text("Dark").tag("dark")
+                } label: {
+                    Label { Text("Appearance") } icon: { SymbolTile(name: "paintbrush") }
                 }
+                .pickerStyle(.navigationLink)
+                Button { languageSheet = true } label: {
+                    HStack {
+                        Label("Language", systemImage: "globe")
+                        Spacer()
+                        Text(localizationManager.currentLanguage.displayName).foregroundStyle(.secondary)
+                        Image(systemName: "chevron.forward").font(.footnote.bold()).foregroundStyle(.tertiary)
+                    }
+                }
+                ExtraPreferences()
+                NavigationLink { InstallationOptions() } label: { Label("Installation settings", systemImage: "arrow.down.square") }
+                NavigationLink { LibraryTools() } label: { Label("Storage & backup", systemImage: "externaldrive") }
+                NavigationLink { StoreUpdates() } label: { Label("App updates", systemImage: "arrow.triangle.2.circlepath") }
+                #if DEBUG
+                NavigationLink {
+                    GDecryptedDebugConsole()
+                } label: {
+                    Label { Text("Debug console") } icon: { SymbolTile(name: "chevron.left.forwardslash.chevron.right") }
+                }
+                #endif
+            }.listRowBackground(AppPalette.panel)
+            Section {
+                AppInfoCell()
+                ExtraPreferences(updates: true)
+            }.listRowBackground(AppPalette.panel)
+            Section {
+                projectLink("5gokturk", "person.crop.circle", "https://github.com/404turkh")
+                projectLink("GitHub", "chevron.left.forwardslash.chevron.right", "https://github.com/404turkh/GDecrypted")
+                Link(destination: URL(string: "https://www.instagram.com/5gokturk/")!) {
+                    Label("Instagram", image: "GDInstagram")
+                }
+                projectLink("Help translate GDecrypted", "bubble.left.and.bubble.right", "https://github.com/404turkh/GDecrypted/issues")
+            }.listRowBackground(AppPalette.panel)
+        }
+        .glassCanvas()
+        .navigationTitle("Settings".localized)
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $languageSheet) {
+            NavigationStack {
+                List {
+                    languageRow(nil)
+                    ForEach(Language.allCases) { language in languageRow(language) }
+                }
+                .glassCanvas().navigationTitle("Language").navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) { Button("Close") { languageSheet = false } }
+                }
+            }.tint(AppPalette.accent)
+        }
+    }
+
+    private func languageRow(_ language: Language?) -> some View {
+        Button {
+            localizationManager.overrideLanguage = language
+            languageSheet = false
+        } label: {
+            HStack {
+                Text(verbatim: language?.displayName ?? "System".localized)
+                Spacer()
+                if localizationManager.overrideLanguage == language { Image(systemName: "checkmark") }
             }
         }
     }

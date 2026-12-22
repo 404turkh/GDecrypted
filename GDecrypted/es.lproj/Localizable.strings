@@ -1,4 +1,3 @@
-/* Settings View */
 "Settings" = "Ajustes";
 "About" = "Acerca de";
 "Auto-Clean App" = "Limpieza automática";
@@ -10,8 +9,6 @@
 "Export History" = "Exportar historial";
 "Import History" = "Importar historial";
 "Language" = "Idioma";
-
-/* Content View */
 "Logs" = "Registros";
 "Login" = "Iniciar sesión";
 "Apple ID" = "Apple ID";
@@ -31,18 +28,12 @@
 "Log Out" = "Cerrar sesión";
 "Ready to Downgrade!" = "¡Listo para degradar!";
 "History" = "Historial";
-
-/* Common */
 "Copy Value" = "Copiar valor";
 "Done" = "Hecho";
 "Cancel" = "Cancelar";
 "Failed to log in!" = "¡Error al iniciar sesión!";
 "Login Error Description" = "Asegúrate de que tu Apple ID y contraseña son correctos e inténtalo de nuevo.";
-
-/* Community & Translation */
 "Translation Thank You" = "¡Gracias a la comunidad de GDecrypted por ayudarnos a traducir!";
-
-/* GDecrypted decrypter */
 "Decrypter" = "Desencriptador";
 "GDecrypted Decrypter" = "Desencriptador de GDecrypted";
 "Ready" = "Listo";
@@ -93,12 +84,8 @@
 "Delete" = "Eliminar";
 "Could not finish" = "No se pudo completar";
 "Decrypt app" = "Desencriptar app";
-
 "Older version" = "Versión anterior";
-
 "Stop" = "Detener";
-
-/* App signing */
 "Signing identity" = "Identidad de firma";
 "Extension profiles" = "Perfiles de extensiones";
 "Add profiles" = "Añadir perfiles";
@@ -120,13 +107,11 @@
 "Shared Keychain" = "Llavero compartido";
 "Push notifications" = "Notificaciones push";
 "Associated domains" = "Dominios asociados";
-"Home" = "Inicio";
 "Recent searches" = "Búsquedas recientes";
 "Clear" = "Borrar";
 "Size" = "Tamaño";
 "Details" = "Detalles";
 "Version" = "Versión";
-"Library" = "Biblioteca";
 "Name, version or bundle ID" = "Nombre, versión o identificador";
 "No downloads" = "Sin descargas";
 "Try another search." = "Prueba otra búsqueda.";
@@ -144,7 +129,6 @@
 "Light" = "Claro";
 "Dark" = "Oscuro";
 "Search library" = "Buscar";
-
 "Discover" = "Descubrir";
 "Top Free" = "Top gratis";
 "Top Paid" = "Top de pago";
@@ -156,7 +140,6 @@
 "Entertainment" = "Entretenimiento";
 "Productivity" = "Productividad";
 "Utilities" = "Utilidades";
-"Discord" = "Discord";
 "GitHub" = "GitHub";
 "Website" = "Sitio web";
 "Not logged in!" = "¡Inicia sesión!";
@@ -237,7 +220,6 @@
 "Version %@" = "Versión %@";
 "App name, link, ID or bundle ID" = "Nombre, enlace, ID o ID de paquete";
 "Clear search" = "Borrar búsqueda";
-"Browsing %@. Apple decides download access for your account (%@)." = "Explorando %@. Apple decide el acceso de descarga de tu cuenta (%@).";
 "Searching App Store…" = "Buscando en App Store…";
 "Try again" = "Reintentar";
 "Find an app, then choose the version to download or install." = "Busca una app y elige la versión que quieres descargar o instalar.";
@@ -302,3 +284,91 @@
 "Preparing" = "Preparando";
 "Decrypting on this device" = "Descifrando en este dispositivo";
 "Export IPA instead" = "Exportar IPA en su lugar";
+"Download queue" = "Download queue";
+"Resume" = "Resume";
+"Pause" = "Pause";
+"Clear queue" = "Clear queue";
+"IPA inspector" = "IPA inspector";
+"Wi-Fi transfer" = "Wi-Fi transfer";
+"Accounts" = "Accounts";
+"Purchased" = "Purchased";
+"Add account" = "Add account";
+"Apple purchase history" = "Apple purchase history";
+"Verified on this device" = "Verified on this device";
+"No records" = "No records";
+"Price" = "Price";
+"Free" = "Free";
+"Paid" = "Paid";
+"Compatible OS" = "Compatible OS";
+"Reset" = "Reset";
+"Queue latest version" = "Queue latest version";
+"Start transfer" = "Start transfer";
+"Wi-Fi unavailable" = "Wi-Fi unavailable";
+"Compare versions" = "Compare versions";
+"Minimum iOS" = "Minimum iOS";
+"Privacy declarations" = "Privacy declarations";
+"Unlock" = "Unlock";
+"Update available" = "Update available";
+"Storage & backup" = "Storage & backup";
+"App updates" = "App updates";
+"App lock" = "App lock";
+"Default" = "Default";
+"Check automatically" = "Check automatically";
+"Check for updates" = "Check for updates";
+"Up to date" = "Up to date";
+"Releases" = "Releases";
+"Cache" = "Cache";
+"Clear cache" = "Clear cache";
+"Export backup" = "Export backup";
+"Settings and library records only. No accounts or IPA files." = "Settings and library records only. No accounts or IPA files.";
+"Duplicates" = "Duplicates";
+"Delete duplicates" = "Delete duplicates";
+"No updates found" = "No updates found";
+"CPU" = "CPU";
+"Remove duplicate copies?" = "Remove duplicate copies?";
+"Sign in to your Apple Account" = "Sign in to your Apple Account";
+"Email or phone number" = "Email or phone number";
+"Two-factor authentication" = "Two-factor authentication";
+"Apps on this device" = "Apps on this device";
+"Open Installation Settings" = "Open Installation Settings";
+"Installation settings" = "Installation settings";
+"Pair for Native Install First" = "Pair for Native Install First";
+"Pair your device in Installation settings to view installed apps." = "Pair your device in Installation settings to view installed apps.";
+"One-tap" = "One-tap";
+"Native" = "Native";
+"Proxy" = "Proxy";
+"Proxy service" = "Proxy service";
+"Manifest service address" = "Manifest service address";
+"Use custom service" = "Use custom service";
+"The package stays on this device" = "The package stays on this device";
+"Use default manifest service" = "Use default manifest service";
+"Device pairing is unavailable in this build." = "Device pairing is unavailable in this build.";
+"Installation help" = "Installation help";
+"Use a trusted HTTPS manifest service. It receives the app name, version, bundle ID and local download address." = "Use a trusted HTTPS manifest service. It receives the app name, version, bundle ID and local download address.";
+"Follow" = "Follow";
+"Preview" = "Preview";
+"Release notes" = "Release notes";
+"Version history" = "Version history";
+"Reviews" = "Reviews";
+"All reviews" = "All reviews";
+"Price comparison by region" = "Price comparison by region";
+"More by this developer" = "More by this developer";
+"More" = "More";
+"Less" = "Less";
+"App ID" = "App ID";
+"Information" = "Information";
+"Developer" = "Developer";
+"Platform" = "Platform";
+"View in the App Store" = "View in the App Store";
+"Version or version ID" = "Version or version ID";
+"Enter a version ID" = "Enter a version ID";
+"Search purchases or App ID" = "Search purchases or App ID";
+"Unavailable in this region" = "Unavailable in this region";
+"Export table" = "Export table";
+"Sharing" = "Sharing";
+"Copy address" = "Copy address";
+"Stop sharing" = "Stop sharing";
+"Open the link on trusted Wi-Fi. HTTP is unencrypted. Sharing stops after 10 idle minutes or when you leave." = "Open the link on trusted Wi-Fi. HTTP is unencrypted. Sharing stops after 10 idle minutes or when you leave.";
+"Remove" = "Remove";
+"Select" = "Select";
+"Share" = "Share";

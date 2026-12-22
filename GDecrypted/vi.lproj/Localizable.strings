@@ -1,4 +1,3 @@
-/* Settings View */
 "Settings" = "Cài đặt";
 "About" = "Giới thiệu";
 "Auto-Clean App" = "Tự động dọn dẹp";
@@ -10,11 +9,8 @@
 "Export History" = "Xuất lịch sử";
 "Import History" = "Nhập lịch sử";
 "Language" = "Ngôn ngữ";
-"Discord" = "Discord";
 "GitHub" = "GitHub";
 "Website" = "Trang web";
-
-/* Content View */
 "Logs" = "Nhật ký";
 "Login" = "Đăng nhập";
 "Apple ID" = "ID Apple";
@@ -36,14 +32,10 @@
 "History" = "Lịch sử";
 "Not logged in!" = "Chưa đăng nhập";
 "To downgrade an app, it must have been purchased on your account at some point in the past (when the app has a cloud icon next to it). It must also not be installed on your device currently, but you can offload it." = "Tài khoản phải từng mua ứng dụng (biểu tượng đám mây). Nếu đã cài, hãy gỡ ứng dụng trước, có thể giữ lại dữ liệu.";
-
-/* Search View */
 "Search apps..." = "Tìm ứng dụng…";
 "Searching App Store..." = "Đang tìm trên App Store…";
 "Type to search apps" = "Nhập để tìm";
 "No apps found" = "Không tìm thấy ứng dụng";
-
-/* Downgrade Process */
 "Starting downgrade" = "Bắt đầu hạ phiên bản";
 "Packing installable IPA" = "Đóng gói IPA";
 "Preparing install manifest" = "Chuẩn bị tệp kê khai";
@@ -72,8 +64,6 @@
 "Writing metadata" = "Ghi siêu dữ liệu";
 "Applying purchase data" = "Áp dụng dữ liệu mua";
 "IPA prepared" = "IPA đã sẵn sàng";
-
-/* Navigation & Alerts */
 "No Apple ID details!" = "Thiếu ID Apple";
 "No Apple ID details were input!" = "Chưa nhập ID Apple";
 "Login prompt description" = "Nhập email và mật khẩu ID Apple rồi thử lại.";
@@ -83,8 +73,6 @@
 "Send 2FA Code" = "Gửi mã 2FA";
 "Open App" = "Mở ứng dụng";
 "Go to Home Screen" = "Về màn hình chính";
-
-/* Common */
 "Copy Value" = "Sao chép giá trị";
 "Done" = "Xong";
 "Cancel" = "Hủy";
@@ -93,14 +81,9 @@
 "Login Error Description" = "Kiểm tra ID Apple và mật khẩu rồi thử lại.";
 "Key Access Error" = "Không lấy được khóa. Thử ID Apple khác có 2FA.";
 "Login Error With Details" = "Kiểm tra ID Apple và mật khẩu. Lỗi: %@";
-
-/* Community & Translation */
 "Translation Thank You" = "Cảm ơn bạn đã dịch GDecrypted!";
 "Join Translation" = "Hỗ trợ dịch GDecrypted";
-
 "Translators" = "Người dịch";
-
-/* GDecrypted decrypter */
 "Decrypter" = "Giải mã";
 "GDecrypted Decrypter" = "Giải mã GDecrypted";
 "Ready" = "Sẵn sàng";
@@ -151,12 +134,8 @@
 "Delete" = "Xóa";
 "Could not finish" = "Không thể hoàn tất";
 "Decrypt app" = "Giải mã ứng dụng";
-
 "Older version" = "Phiên bản cũ";
-
 "Stop" = "Dừng";
-
-/* App signing */
 "Signing identity" = "Danh tính ký";
 "Extension profiles" = "Hồ sơ tiện ích";
 "Add profiles" = "Thêm hồ sơ";
@@ -178,8 +157,6 @@
 "Shared Keychain" = "Chuỗi khóa chung";
 "Push notifications" = "Thông báo đẩy";
 "Associated domains" = "Tên miền liên kết";
-
-/* App navigation, account, status and accessibility */
 "Search" = "Tìm kiếm";
 "Account" = "Tài khoản";
 "Signed in" = "Đã đăng nhập";
@@ -210,7 +187,6 @@
 "Version %@" = "Phiên bản %@";
 "App name, link, ID or bundle ID" = "Tên, liên kết, ID hoặc ID gói";
 "Clear search" = "Xóa tìm kiếm";
-"Browsing %@. Apple decides download access for your account (%@)." = "Đang xem %@. Apple quyết định quyền tải của tài khoản (%@).";
 "Searching App Store…" = "Tìm trên App Store…";
 "Try again" = "Thử lại";
 "Find an app, then choose the version to download or install." = "Tìm ứng dụng rồi chọn phiên bản để tải hoặc cài đặt.";
@@ -275,13 +251,11 @@
 "Preparing" = "Đang chuẩn bị";
 "Decrypting on this device" = "Giải mã trên thiết bị này";
 "Export IPA instead" = "Xuất IPA thay thế";
-"Home" = "Trang chủ";
 "Recent searches" = "Tìm kiếm gần đây";
 "Clear" = "Xóa";
 "Size" = "Kích thước";
 "Details" = "Chi tiết";
 "Version" = "Phiên bản";
-"Library" = "Thư viện";
 "Name, version or bundle ID" = "Tên, phiên bản hoặc ID gói";
 "No downloads" = "Chưa có tệp tải";
 "Try another search." = "Thử tìm kiếm khác.";
@@ -299,7 +273,6 @@
 "Light" = "Sáng";
 "Dark" = "Tối";
 "Search library" = "Tìm trong thư viện";
-
 "Discover" = "Khám phá";
 "Top Free" = "Miễn phí hàng đầu";
 "Top Paid" = "Trả phí hàng đầu";
@@ -311,3 +284,91 @@
 "Entertainment" = "Giải trí";
 "Productivity" = "Năng suất";
 "Utilities" = "Tiện ích";
+"Download queue" = "Download queue";
+"Resume" = "Resume";
+"Pause" = "Pause";
+"Clear queue" = "Clear queue";
+"IPA inspector" = "IPA inspector";
+"Wi-Fi transfer" = "Wi-Fi transfer";
+"Accounts" = "Accounts";
+"Purchased" = "Purchased";
+"Add account" = "Add account";
+"Apple purchase history" = "Apple purchase history";
+"Verified on this device" = "Verified on this device";
+"No records" = "No records";
+"Price" = "Price";
+"Free" = "Free";
+"Paid" = "Paid";
+"Compatible OS" = "Compatible OS";
+"Reset" = "Reset";
+"Queue latest version" = "Queue latest version";
+"Start transfer" = "Start transfer";
+"Wi-Fi unavailable" = "Wi-Fi unavailable";
+"Compare versions" = "Compare versions";
+"Minimum iOS" = "Minimum iOS";
+"Privacy declarations" = "Privacy declarations";
+"Unlock" = "Unlock";
+"Update available" = "Update available";
+"Storage & backup" = "Storage & backup";
+"App updates" = "App updates";
+"App lock" = "App lock";
+"Default" = "Default";
+"Check automatically" = "Check automatically";
+"Check for updates" = "Check for updates";
+"Up to date" = "Up to date";
+"Releases" = "Releases";
+"Cache" = "Cache";
+"Clear cache" = "Clear cache";
+"Export backup" = "Export backup";
+"Settings and library records only. No accounts or IPA files." = "Settings and library records only. No accounts or IPA files.";
+"Duplicates" = "Duplicates";
+"Delete duplicates" = "Delete duplicates";
+"No updates found" = "No updates found";
+"CPU" = "CPU";
+"Remove duplicate copies?" = "Remove duplicate copies?";
+"Sign in to your Apple Account" = "Sign in to your Apple Account";
+"Email or phone number" = "Email or phone number";
+"Two-factor authentication" = "Two-factor authentication";
+"Apps on this device" = "Apps on this device";
+"Open Installation Settings" = "Open Installation Settings";
+"Installation settings" = "Installation settings";
+"Pair for Native Install First" = "Pair for Native Install First";
+"Pair your device in Installation settings to view installed apps." = "Pair your device in Installation settings to view installed apps.";
+"One-tap" = "One-tap";
+"Native" = "Native";
+"Proxy" = "Proxy";
+"Proxy service" = "Proxy service";
+"Manifest service address" = "Manifest service address";
+"Use custom service" = "Use custom service";
+"The package stays on this device" = "The package stays on this device";
+"Use default manifest service" = "Use default manifest service";
+"Device pairing is unavailable in this build." = "Device pairing is unavailable in this build.";
+"Installation help" = "Installation help";
+"Use a trusted HTTPS manifest service. It receives the app name, version, bundle ID and local download address." = "Use a trusted HTTPS manifest service. It receives the app name, version, bundle ID and local download address.";
+"Follow" = "Follow";
+"Preview" = "Preview";
+"Release notes" = "Release notes";
+"Version history" = "Version history";
+"Reviews" = "Reviews";
+"All reviews" = "All reviews";
+"Price comparison by region" = "Price comparison by region";
+"More by this developer" = "More by this developer";
+"More" = "More";
+"Less" = "Less";
+"App ID" = "App ID";
+"Information" = "Information";
+"Developer" = "Developer";
+"Platform" = "Platform";
+"View in the App Store" = "View in the App Store";
+"Version or version ID" = "Version or version ID";
+"Enter a version ID" = "Enter a version ID";
+"Search purchases or App ID" = "Search purchases or App ID";
+"Unavailable in this region" = "Unavailable in this region";
+"Export table" = "Export table";
+"Sharing" = "Sharing";
+"Copy address" = "Copy address";
+"Stop sharing" = "Stop sharing";
+"Open the link on trusted Wi-Fi. HTTP is unencrypted. Sharing stops after 10 idle minutes or when you leave." = "Open the link on trusted Wi-Fi. HTTP is unencrypted. Sharing stops after 10 idle minutes or when you leave.";
+"Remove" = "Remove";
+"Select" = "Select";
+"Share" = "Share";

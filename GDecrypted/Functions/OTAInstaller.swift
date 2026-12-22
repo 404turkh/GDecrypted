@@ -29,7 +29,11 @@ final class OTAInstaller: ObservableObject {
             let fetch = "http://127.0.0.1:9090\(path)/ipa/signed.ipa"
             // The manifest service receives app metadata and the loopback
             // address only; never Apple account/session data or uploaded IPA bytes.
-            var manifest = URLComponents(string: "https://api.palera.in/genPlist")!
+            let defaults = UserDefaults.standard
+            let endpoint = defaults.bool(forKey: "customManifest") ? (defaults.string(forKey: "manifestEndpoint") ?? "") : "https://api.palera.in/genPlist"
+            guard var manifest = URLComponents(string: endpoint), manifest.scheme == "https",
+                  manifest.host?.isEmpty == false, manifest.user == nil, manifest.password == nil,
+                  manifest.fragment == nil, manifest.query == nil else { throw URLError(.badURL) }
             manifest.queryItems = [URLQueryItem(name: "bundleid", value: record.bundleID),
                 URLQueryItem(name: "name", value: record.appName),
                 URLQueryItem(name: "version", value: record.build ?? record.version),

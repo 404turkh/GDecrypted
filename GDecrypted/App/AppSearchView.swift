@@ -19,14 +19,19 @@ struct ITunesApp: Codable, Identifiable {
     let primaryGenreName: String?
     var price: Double?
     var minimumOsVersion: String?
+    var screenshotUrls: [String]?
+    var ipadScreenshotUrls: [String]?
+    var description: String?
+    var artistId: Int?
+    var formattedPrice: String?
+    var releaseNotes: String?
+    var currentVersionReleaseDate: String?
 }
 
 struct AppSearchView: View {
     @AppStorage("catalog.tablet") private var tablet = false
     var embedded = false
-    var dashboard = false
     @State private var preview: ITunesApp?
-    @State private var pendingLink: String?
     @AppStorage("recentAppNames") private var history = Data()
     @State private var collapsed = false
     @FocusState private var focused: Bool
@@ -42,7 +47,6 @@ struct AppSearchView: View {
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject var appData: AppData
     @State private var query = ""
-    @State private var filters = CatalogOptions()
     @State private var results: [ITunesApp] = []
     @State private var isSearching = false
     @State private var searchError = ""
@@ -59,7 +63,7 @@ struct AppSearchView: View {
             List {
                 Section {
                     if embedded {
-                        ScreenHeading(title: dashboard && query.isEmpty ? "Home" : "App Store", collapsed: $collapsed) {
+                        ScreenHeading(title: "App Store", collapsed: $collapsed) {
                             appData.selectedTab = .account
                         }
                     }
@@ -85,13 +89,9 @@ struct AppSearchView: View {
                             .glassControl(prominent: true)
                             .disabled(appData.isDowngrading || appData.storeRequestCount > 0)
                     }
-                    CatalogFilters(tablet: $tablet, region: { showRegion = true }, filters: $filters, genres: Array(Set(results.compactMap(\.primaryGenreName))).sorted())
+                    CatalogFilters(tablet: $tablet, region: { showRegion = true })
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets(top: 2, leading: 0, bottom: 8, trailing: 0))
-                } footer: {
-                    if appData.catalogCountry != appData.accountCountry {
-                        Text("Browsing \(regionName(appData.catalogCountry)). Apple decides download access for your account (\(appData.accountCountry.uppercased())).")
-                    }
                 }.listRowSeparator(.hidden).listRowBackground(Color.clear)
                 if query.isEmpty {
                     Section {
@@ -109,9 +109,7 @@ struct AppSearchView: View {
                     } header: {
                         Text("Discover").font(.title3.bold()).foregroundStyle(.primary).textCase(nil)
                     }.listRowBackground(AppPalette.panel)
-                    if dashboard {
-                        HomeSections(recent: recent, search: { query = $0 }, clear: { history = Data() })
-                    }
+                    RecentSearches(recent: recent, search: { query = $0 }, clear: { history = Data() })
                 } else if isSearching {
                     HStack(spacing: 12) { ProgressView(); Text("Searching App Store…").foregroundStyle(.secondary) }
                 } else if !searchError.isEmpty {
@@ -127,8 +125,7 @@ struct AppSearchView: View {
                     )
                     .listRowBackground(Color.clear)
                 }
-                if !results.isEmpty && !results.contains(where: filters.matches) { Text("No apps found") }
-                ForEach(results.filter(filters.matches)) { app in
+                ForEach(results) { app in
                     Section {
                         StoreCard(app: app, rank: nil, details: {
                             focused = false
@@ -143,7 +140,7 @@ struct AppSearchView: View {
                         })
                     }
                 }
-                if appData.isDowngrading && !(dashboard && query.isEmpty) {
+                if appData.isDowngrading {
                     Section {
                         Button { appData.selectedTab = .downloads } label: {
                             Label("View download progress", systemImage: "arrow.down.circle")
@@ -152,7 +149,7 @@ struct AppSearchView: View {
                 }
             }
             .glassCanvas()
-            .navigationTitle(embedded && !collapsed ? "" : (dashboard && query.isEmpty ? "Home" : "App Store").localized)
+            .navigationTitle(embedded && !collapsed ? "" : "App Store".localized)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if !embedded {
@@ -168,17 +165,7 @@ struct AppSearchView: View {
                     }
                 }
             }
-            .sheet(item: $preview, onDismiss: {
-                if let link = pendingLink {
-                    pendingLink = nil
-                    choose(link, country: appData.catalogCountry)
-                }
-            }) { item in
-                CatalogPreview(item: item) {
-                    pendingLink = item.trackViewUrl
-                    preview = nil
-                }
-            }
+            .catalogDestination($preview) { choose($0.trackViewUrl, country: appData.catalogCountry) }
             .sheet(isPresented: $showRegion) { CatalogRegionView() }
             .onChange(of: tablet) { _ in triggerSearch() }
             .onChange(of: query) { _ in triggerSearch() }
@@ -291,32 +278,10 @@ enum ArtworkIndex {
     }
 }
 
-private struct CatalogOptions: Equatable {
-    var genre = ""
-    var price = 0
-    var limit = 0
-    var compatible = false
-
-    func matches(_ item: ITunesApp) -> Bool {
-        if !genre.isEmpty && item.primaryGenreName != genre { return false }
-        if price == 1 && item.price != 0 { return false }
-        if price == 2 && (item.price ?? 0) <= 0 { return false }
-        if limit > 0 {
-            guard let bytes = Int(item.fileSizeBytes ?? ""), bytes <= limit * 1_000_000 else { return false }
-        }
-        if compatible {
-            guard let os = item.minimumOsVersion, UIDevice.current.systemVersion.compare(os, options: .numeric) != .orderedAscending else { return false }
-        }
-        return true
-    }
-}
-
 private struct CatalogFilters: View {
     @EnvironmentObject var data: AppData
     @Binding var tablet: Bool
     let region: () -> Void
-    @Binding var filters: CatalogOptions
-    let genres: [String]
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -346,25 +311,6 @@ private struct CatalogFilters: View {
                     }
                 } label: {
                     chip(tablet ? "iPadOS" : "iOS", tablet ? "ipad" : "iphone")
-                }
-                Menu {
-                    Picker("Category", selection: $filters.genre) {
-                        Text("All").tag("")
-                        ForEach(genres, id: \.self) { Text($0).tag($0) }
-                    }
-                    Picker("Price", selection: $filters.price) {
-                        Text("All").tag(0)
-                        Text("Free").tag(1)
-                        Text("Paid").tag(2)
-                    }
-                    Picker("Size", selection: $filters.limit) {
-                        Text("All").tag(0)
-                        ForEach([50, 100, 250, 500, 1000], id: \.self) { Text(verbatim: "\($0) MB").tag($0) }
-                    }
-                    Toggle("Compatible OS", isOn: $filters.compatible)
-                    Button("Reset") { filters = CatalogOptions() }
-                } label: {
-                    chip("Filters".localized, filters == CatalogOptions() ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill")
                 }
             }.buttonStyle(.borderless).foregroundStyle(.primary)
         }
@@ -481,7 +427,6 @@ private struct ChartRequest: Hashable {
     let country: String
     let tablet: Bool
     let chart: StoreChart
-    let genre: Int
 
     private func fetch(_ address: String) async throws -> Data {
         guard let url = URL(string: address) else { throw URLError(.badURL) }
@@ -495,8 +440,7 @@ private struct ChartRequest: Hashable {
 
     func load() async throws -> [RankedApp] {
         let kind = "top" + chart.rawValue + (tablet ? "ipadapplications" : "applications")
-        let filter = genre == 0 ? "" : "/genre=\(genre)"
-        let rss = try await fetch("https://itunes.apple.com/\(country)/rss/\(kind)/limit=100\(filter)/json")
+        let rss = try await fetch("https://itunes.apple.com/\(country)/rss/\(kind)/limit=100/json")
         typealias Object = [String: Any]
         guard let root = try JSONSerialization.jsonObject(with: rss) as? Object,
               let feed = root["feed"] as? Object else { throw URLError(.cannotParseResponse) }
@@ -533,15 +477,13 @@ private struct ChartBrowser: View {
     @State var chart: StoreChart
     @Binding var tablet: Bool
     let open: (String) -> Void
-    @State private var genre = 0
     @State private var rows: [RankedApp] = []
     @State private var loading = true
     @State private var region = false
     @State private var retry = 0
     @State private var preview: ITunesApp?
-    @State private var pending: String?
     private var request: ChartRequest {
-        ChartRequest(country: data.catalogCountry, tablet: tablet, chart: chart, genre: genre)
+        ChartRequest(country: data.catalogCountry, tablet: tablet, chart: chart)
     }
     private var selector: some View {
         Picker("Discover", selection: $chart) {
@@ -550,13 +492,11 @@ private struct ChartBrowser: View {
             }
         }
     }
-    private let categories = [(0, "All"), (6014, "Games"), (6017, "Education"), (6016, "Entertainment"), (6007, "Productivity"), (6002, "Utilities")]
     private var flag: String {
         data.catalogCountry.uppercased().unicodeScalars.compactMap { UnicodeScalar(127397 + $0.value).map { String($0) } }.joined()
     }
     private var summary: String {
-        let category = categories.first { $0.0 == genre }?.1 ?? "All"
-        return [flag + " " + regionName(data.catalogCountry), tablet ? "iPadOS" : "iOS", category.localized].joined(separator: " · ")
+        return [flag + " " + regionName(data.catalogCountry), tablet ? "iPadOS" : "iOS"].joined(separator: " · ")
     }
     var body: some View {
         List {
@@ -596,27 +536,9 @@ private struct ChartBrowser: View {
                     Text(verbatim: flag).font(.title3).frame(minWidth: 44, minHeight: 44)
                 }.accessibilityLabel("Catalog region")
             }
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Menu {
-                    Picker("App Store", selection: $tablet) {
-                        Text(verbatim: "iOS").tag(false)
-                        Text(verbatim: "iPadOS").tag(true)
-                    }
-                    Picker("Category", selection: $genre) {
-                        ForEach(categories.indices, id: \.self) { i in Text(categories[i].1.localized).tag(categories[i].0) }
-                    }
-                } label: {
-                    Image(systemName: genre == 0 ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill")
-                        .frame(minWidth: 44, minHeight: 44)
-                }.accessibilityLabel("Category")
-            }
         }
         .sheet(isPresented: $region) { CatalogRegionView() }
-        .sheet(item: $preview, onDismiss: {
-            if let link = pending { pending = nil; open(link) }
-        }) { item in
-            CatalogPreview(item: item) { pending = item.trackViewUrl; preview = nil }
-        }
+        .catalogDestination($preview) { open($0.trackViewUrl) }
         .task(id: Reload(request: request, retry: retry)) {
             let target = request
             rows = []

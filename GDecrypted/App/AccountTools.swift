@@ -24,7 +24,7 @@ extension AppData {
     func reloadProfiles() {
         var rows: [String: String] = [:]
         for id in profileIDs {
-            if let account = try? vault(id).load(), account.dsid != ipaTool?.account.dsid { rows[id] = account.email }
+            if let account = try? vault(id).load(), account.dsid != storeClient?.account.dsid { rows[id] = account.email }
         }
         profiles = rows
     }
@@ -44,7 +44,7 @@ extension AppData {
             let target = try id.flatMap { try vault($0).load() }
             guard id == nil || target != nil else { throw CocoaError(.fileNoSuchFile) }
             try target?.validate(identity: KeychainMachineIdentity.loadOrCreate())
-            if let current = ipaTool?.account {
+            if let current = storeClient?.account {
                 let key = profileKey(current)
                 try vault(key).save(current)
                 if !profileIDs.contains(key) { profileIDs.append(key) }
@@ -52,8 +52,8 @@ extension AppData {
             try KeychainKBSync().clear()
             if let target { try KeychainStoreAccount().save(target) } else { try KeychainStoreAccount().clear() }
             cancelAppleLogin()
-            ipaTool?.close()
-            ipaTool = nil
+            storeClient?.close()
+            storeClient = nil
             isAuthenticated = false
             signInForm.cancel(clearEmail: true)
             openVersionsAfterLogin = false
@@ -72,7 +72,7 @@ extension AppData {
 
     func advanceQueue() {
         guard storeTask == nil, !showStoreVersions, storeRequestCount == 0, !DeviceWorkflow.shared.busy,
-              installationRequest == nil, let tool = ipaTool, let next = queue.first else { return }
+              installationRequest == nil, let tool = storeClient, let next = queue.first else { return }
         queue.removeFirst()
         activeDownloadName = next.trackName
         isDowngrading = true
@@ -97,24 +97,117 @@ extension AppData {
 
 struct PurchaseList: View {
     @EnvironmentObject private var data: AppData
+    @State private var query = ""
+    @State private var selecting = false
+    @State private var selection = Set<String>()
+    @State private var preview: ITunesApp?
+    @State private var catalog: [String: ITunesApp] = [:]
+    @State private var unavailable = Set<String>()
+    @State private var missingOnly = false
+    @State private var failed = false
     private var items: [String: String] {
-        guard let account = data.ipaTool?.account else { return [:] }
+        guard let account = data.storeClient?.account else { return [:] }
         return UserDefaults.standard.dictionary(forKey: "owned." + data.profileKey(account)) as? [String: String] ?? [:]
     }
 
     var body: some View {
         let rows = items
+        let ids = rows.keys.sorted { (rows[$0] ?? "") < (rows[$1] ?? "") }.filter {
+            (!missingOnly || unavailable.contains($0)) && (query.isEmpty || $0.contains(query) || rows[$0]?.localizedCaseInsensitiveContains(query) == true)
+        }
         List {
-            Link(destination: URL(string: "https://reportaproblem.apple.com/")!) {
-                Label("Apple purchase history", systemImage: "arrow.up.right.square")
-            }
-            Section("Verified on this device") {
-                if rows.isEmpty { Text("No records").foregroundStyle(.secondary) }
-                ForEach(rows.keys.sorted { (rows[$0] ?? "") < (rows[$1] ?? "") }, id: \.self) { id in
-                    Button(rows[id] ?? id) { data.openAppSelection(id, country: data.accountCountry) }
-                        .disabled(data.isDowngrading || data.storeRequestCount > 0)
+            if !data.isAuthenticated {
+                Button("Sign in") { data.selectedTab = .account }
+            } else {
+                if failed { Text("Could not search App Store. Check your connection and try again.") }
+                Section {
+                    if ids.isEmpty { Text("No records").foregroundStyle(.secondary) }
+                    ForEach(ids, id: \.self) { id in
+                        row(id, rows[id] ?? id)
+                    }
+                } header: {
+                    HStack {
+                        Text("Verified on this device")
+                        Spacer()
+                        Button(selecting ? "Done".localized : "Select".localized) {
+                            selection.removeAll()
+                            selecting.toggle()
+                        }
+                    }.textCase(nil)
                 }
             }
-        }.glassCanvas().navigationTitle("Purchased")
+        }
+        .glassCanvas().navigationTitle("Purchased")
+        .searchable(text: $query, prompt: "Search purchases or App ID")
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Menu {
+                    Link("Apple purchase history", destination: URL(string: "https://reportaproblem.apple.com/")!)
+                    Toggle("Unavailable in this region", isOn: $missingOnly)
+                    ShareLink(item: table(rows, ids), subject: Text("Purchased")) { Label("Export table", systemImage: "tablecells") }
+                        .disabled(ids.isEmpty)
+                } label: { Image(systemName: "ellipsis.circle") }
+            }
+        }
+        .catalogDestination($preview) { data.openAppSelection(String($0.id), country: data.accountCountry) }
+        .task(id: data.appleId + String(rows.count)) {
+            selection.removeAll()
+            catalog = [:]
+            unavailable = []
+            missingOnly = false
+            selecting = false
+            failed = false
+            let keys = rows.keys.compactMap { Int($0) }
+            for start in stride(from: 0, to: keys.count, by: 50) {
+                let batch = keys.dropFirst(start).prefix(50).map { String($0) }
+                guard let url = URL(string: "https://itunes.apple.com/lookup?country=\(data.accountCountry)&id=\(batch.joined(separator: ","))&limit=50") else { continue }
+                do {
+                    let (bytes, response) = try await URLSession.shared.data(from: url)
+                    try Task.checkCancellation()
+                    guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
+                    let result = try JSONDecoder().decode(ITunesSearchResponse.self, from: bytes)
+                    for app in result.results { catalog[String(app.id)] = app }
+                    unavailable.formUnion(batch.filter { catalog[$0] == nil })
+                } catch {
+                    if Task.isCancelled { return }
+                    failed = true
+                }
+            }
+        }
+    }
+
+    private func row(_ id: String, _ name: String) -> some View {
+        HStack(spacing: 14) {
+            Button {
+                if selecting {
+                    if !selection.insert(id).inserted { selection.remove(id) }
+                } else if let app = catalog[id] { preview = app }
+                else { data.openAppSelection(id, country: data.accountCountry) }
+            } label: {
+                HStack(spacing: 14) {
+                    if selecting { Image(systemName: selection.contains(id) ? "checkmark.circle.fill" : "circle") }
+                    AsyncImage(url: catalog[id].flatMap { URL(string: $0.artworkUrl100) }) { image in
+                        image.resizable()
+                    } placeholder: { Image(systemName: "app").font(.title).foregroundStyle(.secondary) }
+                    .frame(width: 64, height: 64).clipShape(RoundedRectangle(cornerRadius: 14))
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(name).font(.body.weight(.medium))
+                        Text(verbatim: "ID " + id).font(.subheadline).foregroundStyle(.secondary)
+                    }
+                }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+            }
+            if !selecting {
+                Button { data.openAppSelection(id, country: data.accountCountry) } label: {
+                    Image(systemName: "icloud.and.arrow.down").frame(width: 44, height: 44)
+                }.disabled(data.isDowngrading || data.storeRequestCount > 0)
+            }
+        }.buttonStyle(.plain).padding(.vertical, 7)
+    }
+
+    private func table(_ rows: [String: String], _ ids: [String]) -> String {
+        ids.filter { selection.isEmpty || selection.contains($0) }.map { id in
+            let name = (rows[id] ?? "").components(separatedBy: .whitespacesAndNewlines).joined(separator: " ")
+            return id + "\t" + ("=+-@".contains(name.first ?? " ") ? "'" : "") + name
+        }.joined(separator: "\n")
     }
 }

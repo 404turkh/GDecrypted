@@ -153,8 +153,8 @@ extension AppData {
             try KeychainStoreAccount().clear()
             queue.removeAll()
             try LegacyCredentials.remove()
-            ipaTool?.close()
-            ipaTool = nil
+            storeClient?.close()
+            storeClient = nil
             isAuthenticated = false
             signInForm.cancel(clearEmail: true)
             authenticationError = ""
@@ -200,7 +200,7 @@ extension AppData {
     func applyStoreAccount(_ account: StoreAccount, restored: Bool) {
         clearCodeResendCooldown()
         signInForm.authenticated(email: account.email)
-        ipaTool = IPATool(account: account)
+        storeClient = StoreClient(account: account)
         forgetProfile(profileKey(account))
         reloadProfiles()
         isAuthenticated = true

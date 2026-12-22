@@ -1,4 +1,3 @@
-/* Settings View */
 "Settings" = "Настройки";
 "About" = "О приложении";
 "Auto-Clean App" = "Автоочистка";
@@ -10,11 +9,8 @@
 "Export History" = "Экспорт истории";
 "Import History" = "Импорт истории";
 "Language" = "Язык";
-"Discord" = "Discord";
 "GitHub" = "GitHub";
 "Website" = "Сайт";
-
-/* Content View */
 "Logs" = "Журналы";
 "Login" = "Вход";
 "Apple ID" = "Apple ID";
@@ -36,14 +32,10 @@
 "History" = "История";
 "Not logged in!" = "Вход не выполнен";
 "To downgrade an app, it must have been purchased on your account at some point in the past (when the app has a cloud icon next to it). It must also not be installed on your device currently, but you can offload it." = "Приложение должно быть ранее приобретено с этой учётной записью (значок облака). Удалите или сгрузите его перед откатом.";
-
-/* Search View */
 "Search apps..." = "Поиск приложений…";
 "Searching App Store..." = "Поиск в App Store…";
 "Type to search apps" = "Введите название";
 "No apps found" = "Ничего не найдено";
-
-/* Downgrade Process */
 "Starting downgrade" = "Начало отката";
 "Packing installable IPA" = "Упаковка IPA";
 "Preparing install manifest" = "Подготовка манифеста";
@@ -72,8 +64,6 @@
 "Writing metadata" = "Запись метаданных";
 "Applying purchase data" = "Применение данных покупки";
 "IPA prepared" = "IPA готов";
-
-/* Navigation & Alerts */
 "No Apple ID details!" = "Нет данных Apple ID";
 "No Apple ID details were input!" = "Apple ID не указан";
 "Login prompt description" = "Введите почту и пароль Apple ID и повторите попытку.";
@@ -83,8 +73,6 @@
 "Send 2FA Code" = "Отправить код 2FA";
 "Open App" = "Открыть приложение";
 "Go to Home Screen" = "На экран «Домой»";
-
-/* Common */
 "Copy Value" = "Скопировать значение";
 "Done" = "Готово";
 "Cancel" = "Отмена";
@@ -93,14 +81,9 @@
 "Login Error Description" = "Проверьте Apple ID и пароль и повторите попытку.";
 "Key Access Error" = "Ключ недоступен. Попробуйте другой Apple ID с 2FA.";
 "Login Error With Details" = "Проверьте Apple ID и пароль. Ошибка: %@";
-
-/* Community & Translation */
 "Translation Thank You" = "Спасибо за помощь с переводом GDecrypted!";
 "Join Translation" = "Помочь перевести GDecrypted";
-
 "Translators" = "Переводчики";
-
-/* GDecrypted decrypter */
 "Decrypter" = "Расшифровка";
 "GDecrypted Decrypter" = "Расшифровка GDecrypted";
 "Ready" = "Готово";
@@ -151,12 +134,8 @@
 "Delete" = "Удалить";
 "Could not finish" = "Не удалось завершить";
 "Decrypt app" = "Расшифровать приложение";
-
 "Older version" = "Старая версия";
-
 "Stop" = "Стоп";
-
-/* App signing */
 "Signing identity" = "Данные подписи";
 "Extension profiles" = "Профили расширений";
 "Add profiles" = "Добавить профили";
@@ -178,8 +157,6 @@
 "Shared Keychain" = "Общая связка ключей";
 "Push notifications" = "Push-уведомления";
 "Associated domains" = "Связанные домены";
-
-/* App navigation, account, status and accessibility */
 "Search" = "Поиск";
 "Account" = "Аккаунт";
 "Signed in" = "Вход выполнен";
@@ -210,7 +187,6 @@
 "Version %@" = "Версия %@";
 "App name, link, ID or bundle ID" = "Название, ссылка, ID или ID пакета";
 "Clear search" = "Очистить поиск";
-"Browsing %@. Apple decides download access for your account (%@)." = "Каталог %@. Доступ для аккаунта (%@) определяет Apple.";
 "Searching App Store…" = "Поиск в App Store…";
 "Try again" = "Повторить";
 "Find an app, then choose the version to download or install." = "Найдите приложение и выберите версию для загрузки или установки.";
@@ -275,13 +251,11 @@
 "Preparing" = "Подготовка";
 "Decrypting on this device" = "Расшифровка на этом устройстве";
 "Export IPA instead" = "Экспортировать IPA";
-"Home" = "Главная";
 "Recent searches" = "Недавние запросы";
 "Clear" = "Очистить";
 "Size" = "Размер";
 "Details" = "Подробности";
 "Version" = "Версия";
-"Library" = "Медиатека";
 "Name, version or bundle ID" = "Название, версия или ID пакета";
 "No downloads" = "Нет загрузок";
 "Try another search." = "Измените запрос.";
@@ -299,7 +273,6 @@
 "Light" = "Светлое";
 "Dark" = "Тёмное";
 "Search library" = "Поиск в медиатеке";
-
 "Discover" = "Обзор";
 "Top Free" = "Топ бесплатных";
 "Top Paid" = "Топ платных";
@@ -311,3 +284,91 @@
 "Entertainment" = "Развлечения";
 "Productivity" = "Производительность";
 "Utilities" = "Утилиты";
+"Download queue" = "Download queue";
+"Resume" = "Resume";
+"Pause" = "Pause";
+"Clear queue" = "Clear queue";
+"IPA inspector" = "IPA inspector";
+"Wi-Fi transfer" = "Wi-Fi transfer";
+"Accounts" = "Accounts";
+"Purchased" = "Purchased";
+"Add account" = "Add account";
+"Apple purchase history" = "Apple purchase history";
+"Verified on this device" = "Verified on this device";
+"No records" = "No records";
+"Price" = "Price";
+"Free" = "Free";
+"Paid" = "Paid";
+"Compatible OS" = "Compatible OS";
+"Reset" = "Reset";
+"Queue latest version" = "Queue latest version";
+"Start transfer" = "Start transfer";
+"Wi-Fi unavailable" = "Wi-Fi unavailable";
+"Compare versions" = "Compare versions";
+"Minimum iOS" = "Minimum iOS";
+"Privacy declarations" = "Privacy declarations";
+"Unlock" = "Unlock";
+"Update available" = "Update available";
+"Storage & backup" = "Storage & backup";
+"App updates" = "App updates";
+"App lock" = "App lock";
+"Default" = "Default";
+"Check automatically" = "Check automatically";
+"Check for updates" = "Check for updates";
+"Up to date" = "Up to date";
+"Releases" = "Releases";
+"Cache" = "Cache";
+"Clear cache" = "Clear cache";
+"Export backup" = "Export backup";
+"Settings and library records only. No accounts or IPA files." = "Settings and library records only. No accounts or IPA files.";
+"Duplicates" = "Duplicates";
+"Delete duplicates" = "Delete duplicates";
+"No updates found" = "No updates found";
+"CPU" = "CPU";
+"Remove duplicate copies?" = "Remove duplicate copies?";
+"Sign in to your Apple Account" = "Sign in to your Apple Account";
+"Email or phone number" = "Email or phone number";
+"Two-factor authentication" = "Two-factor authentication";
+"Apps on this device" = "Apps on this device";
+"Open Installation Settings" = "Open Installation Settings";
+"Installation settings" = "Installation settings";
+"Pair for Native Install First" = "Pair for Native Install First";
+"Pair your device in Installation settings to view installed apps." = "Pair your device in Installation settings to view installed apps.";
+"One-tap" = "One-tap";
+"Native" = "Native";
+"Proxy" = "Proxy";
+"Proxy service" = "Proxy service";
+"Manifest service address" = "Manifest service address";
+"Use custom service" = "Use custom service";
+"The package stays on this device" = "The package stays on this device";
+"Use default manifest service" = "Use default manifest service";
+"Device pairing is unavailable in this build." = "Device pairing is unavailable in this build.";
+"Installation help" = "Installation help";
+"Use a trusted HTTPS manifest service. It receives the app name, version, bundle ID and local download address." = "Use a trusted HTTPS manifest service. It receives the app name, version, bundle ID and local download address.";
+"Follow" = "Follow";
+"Preview" = "Preview";
+"Release notes" = "Release notes";
+"Version history" = "Version history";
+"Reviews" = "Reviews";
+"All reviews" = "All reviews";
+"Price comparison by region" = "Price comparison by region";
+"More by this developer" = "More by this developer";
+"More" = "More";
+"Less" = "Less";
+"App ID" = "App ID";
+"Information" = "Information";
+"Developer" = "Developer";
+"Platform" = "Platform";
+"View in the App Store" = "View in the App Store";
+"Version or version ID" = "Version or version ID";
+"Enter a version ID" = "Enter a version ID";
+"Search purchases or App ID" = "Search purchases or App ID";
+"Unavailable in this region" = "Unavailable in this region";
+"Export table" = "Export table";
+"Sharing" = "Sharing";
+"Copy address" = "Copy address";
+"Stop sharing" = "Stop sharing";
+"Open the link on trusted Wi-Fi. HTTP is unencrypted. Sharing stops after 10 idle minutes or when you leave." = "Open the link on trusted Wi-Fi. HTTP is unencrypted. Sharing stops after 10 idle minutes or when you leave.";
+"Remove" = "Remove";
+"Select" = "Select";
+"Share" = "Share";

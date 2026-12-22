@@ -1,4 +1,3 @@
-/* Settings View */
 "Settings" = "الإعدادات";
 "About" = "حول";
 "Auto-Clean App" = "تنظيف تلقائي";
@@ -10,11 +9,8 @@
 "Export History" = "تصدير السجل";
 "Import History" = "استيراد السجل";
 "Language" = "اللغة";
-"Discord" = "Discord";
 "GitHub" = "GitHub";
 "Website" = "الموقع";
-
-/* Content View */
 "Logs" = "السجلات";
 "Login" = "الدخول";
 "Apple ID" = "Apple ID";
@@ -36,14 +32,10 @@
 "History" = "السجل";
 "Not logged in!" = "لم تسجّل الدخول";
 "To downgrade an app, it must have been purchased on your account at some point in the past (when the app has a cloud icon next to it). It must also not be installed on your device currently, but you can offload it." = "يجب أن يكون التطبيق ضمن مشتريات حسابك السابقة (رمز السحابة) وألا يكون مثبتًا حاليًا. يمكنك إلغاء تحميله.";
-
-/* Search View */
 "Search apps..." = "بحث عن تطبيقات…";
 "Searching App Store..." = "جارٍ البحث في App Store…";
 "Type to search apps" = "اكتب للبحث";
 "No apps found" = "لا توجد تطبيقات";
-
-/* Downgrade Process */
 "Starting downgrade" = "بدء الرجوع";
 "Packing installable IPA" = "تجهيز ملف IPA للتثبيت";
 "Preparing install manifest" = "إعداد بيان التثبيت";
@@ -72,8 +64,6 @@
 "Writing metadata" = "كتابة البيانات الوصفية";
 "Applying purchase data" = "تطبيق بيانات الشراء";
 "IPA prepared" = "ملف IPA جاهز";
-
-/* Navigation & Alerts */
 "No Apple ID details!" = "بيانات Apple ID مفقودة";
 "No Apple ID details were input!" = "لم يتم إدخال Apple ID";
 "Login prompt description" = "أدخل بريد Apple ID وكلمة السر ثم أعد المحاولة.";
@@ -83,8 +73,6 @@
 "Send 2FA Code" = "إرسال رمز المصادقة";
 "Open App" = "فتح التطبيق";
 "Go to Home Screen" = "الشاشة الرئيسية";
-
-/* Common */
 "Copy Value" = "نسخ القيمة";
 "Done" = "تم";
 "Cancel" = "إلغاء";
@@ -93,14 +81,9 @@
 "Login Error Description" = "تحقق من Apple ID وكلمة السر ثم أعد المحاولة.";
 "Key Access Error" = "تعذر جلب المفتاح. جرّب حسابًا آخر بمصادقة ثنائية.";
 "Login Error With Details" = "تحقق من الحساب وكلمة السر. الخطأ: %@";
-
-/* Community & Translation */
 "Translation Thank You" = "شكرًا للمساهمة في ترجمة GDecrypted!";
 "Join Translation" = "ساهم في ترجمة GDecrypted";
-
 "Translators" = "المترجمون";
-
-/* GDecrypted decrypter */
 "Decrypter" = "فك التشفير";
 "GDecrypted Decrypter" = "فك التشفير في GDecrypted";
 "Ready" = "جاهز";
@@ -151,12 +134,8 @@
 "Delete" = "حذف";
 "Could not finish" = "تعذر الإكمال";
 "Decrypt app" = "فك تشفير التطبيق";
-
 "Older version" = "إصدار أقدم";
-
 "Stop" = "إيقاف";
-
-/* App signing */
 "Signing identity" = "هوية التوقيع";
 "Extension profiles" = "ملفات الملحقات";
 "Add profiles" = "إضافة ملفات تعريف";
@@ -178,8 +157,6 @@
 "Shared Keychain" = "سلسلة المفاتيح المشتركة";
 "Push notifications" = "الإشعارات الفورية";
 "Associated domains" = "النطاقات المرتبطة";
-
-/* App navigation, account, status and accessibility */
 "Search" = "بحث";
 "Account" = "الحساب";
 "Signed in" = "تم تسجيل الدخول";
@@ -210,7 +187,6 @@
 "Version %@" = "الإصدار %@";
 "App name, link, ID or bundle ID" = "اسم أو رابط أو معرّف التطبيق أو الحزمة";
 "Clear search" = "مسح البحث";
-"Browsing %@. Apple decides download access for your account (%@)." = "تتصفح %@. تحدد Apple صلاحية التنزيل لحسابك (%@).";
 "Searching App Store…" = "جارٍ البحث في App Store…";
 "Try again" = "أعد المحاولة";
 "Find an app, then choose the version to download or install." = "ابحث عن تطبيق واختر إصدارًا لتنزيله أو تثبيته.";
@@ -275,13 +251,11 @@
 "Preparing" = "تحضير";
 "Decrypting on this device" = "فك التشفير على هذا الجهاز";
 "Export IPA instead" = "تصدير IPA بدلًا من ذلك";
-"Home" = "الرئيسية";
 "Recent searches" = "عمليات البحث الأخيرة";
 "Clear" = "مسح";
 "Size" = "الحجم";
 "Details" = "التفاصيل";
 "Version" = "الإصدار";
-"Library" = "المكتبة";
 "Name, version or bundle ID" = "الاسم أو الإصدار أو معرّف الحزمة";
 "No downloads" = "لا توجد تنزيلات";
 "Try another search." = "جرّب بحثًا آخر.";
@@ -299,7 +273,6 @@
 "Light" = "فاتح";
 "Dark" = "داكن";
 "Search library" = "بحث في المكتبة";
-
 "Discover" = "استكشف";
 "Top Free" = "الأكثر تنزيلاً مجانًا";
 "Top Paid" = "أفضل المدفوعة";
@@ -311,3 +284,91 @@
 "Entertainment" = "ترفيه";
 "Productivity" = "إنتاجية";
 "Utilities" = "أدوات";
+"Download queue" = "Download queue";
+"Resume" = "Resume";
+"Pause" = "Pause";
+"Clear queue" = "Clear queue";
+"IPA inspector" = "IPA inspector";
+"Wi-Fi transfer" = "Wi-Fi transfer";
+"Accounts" = "Accounts";
+"Purchased" = "Purchased";
+"Add account" = "Add account";
+"Apple purchase history" = "Apple purchase history";
+"Verified on this device" = "Verified on this device";
+"No records" = "No records";
+"Price" = "Price";
+"Free" = "Free";
+"Paid" = "Paid";
+"Compatible OS" = "Compatible OS";
+"Reset" = "Reset";
+"Queue latest version" = "Queue latest version";
+"Start transfer" = "Start transfer";
+"Wi-Fi unavailable" = "Wi-Fi unavailable";
+"Compare versions" = "Compare versions";
+"Minimum iOS" = "Minimum iOS";
+"Privacy declarations" = "Privacy declarations";
+"Unlock" = "Unlock";
+"Update available" = "Update available";
+"Storage & backup" = "Storage & backup";
+"App updates" = "App updates";
+"App lock" = "App lock";
+"Default" = "Default";
+"Check automatically" = "Check automatically";
+"Check for updates" = "Check for updates";
+"Up to date" = "Up to date";
+"Releases" = "Releases";
+"Cache" = "Cache";
+"Clear cache" = "Clear cache";
+"Export backup" = "Export backup";
+"Settings and library records only. No accounts or IPA files." = "Settings and library records only. No accounts or IPA files.";
+"Duplicates" = "Duplicates";
+"Delete duplicates" = "Delete duplicates";
+"No updates found" = "No updates found";
+"CPU" = "CPU";
+"Remove duplicate copies?" = "Remove duplicate copies?";
+"Sign in to your Apple Account" = "Sign in to your Apple Account";
+"Email or phone number" = "Email or phone number";
+"Two-factor authentication" = "Two-factor authentication";
+"Apps on this device" = "Apps on this device";
+"Open Installation Settings" = "Open Installation Settings";
+"Installation settings" = "Installation settings";
+"Pair for Native Install First" = "Pair for Native Install First";
+"Pair your device in Installation settings to view installed apps." = "Pair your device in Installation settings to view installed apps.";
+"One-tap" = "One-tap";
+"Native" = "Native";
+"Proxy" = "Proxy";
+"Proxy service" = "Proxy service";
+"Manifest service address" = "Manifest service address";
+"Use custom service" = "Use custom service";
+"The package stays on this device" = "The package stays on this device";
+"Use default manifest service" = "Use default manifest service";
+"Device pairing is unavailable in this build." = "Device pairing is unavailable in this build.";
+"Installation help" = "Installation help";
+"Use a trusted HTTPS manifest service. It receives the app name, version, bundle ID and local download address." = "Use a trusted HTTPS manifest service. It receives the app name, version, bundle ID and local download address.";
+"Follow" = "Follow";
+"Preview" = "Preview";
+"Release notes" = "Release notes";
+"Version history" = "Version history";
+"Reviews" = "Reviews";
+"All reviews" = "All reviews";
+"Price comparison by region" = "Price comparison by region";
+"More by this developer" = "More by this developer";
+"More" = "More";
+"Less" = "Less";
+"App ID" = "App ID";
+"Information" = "Information";
+"Developer" = "Developer";
+"Platform" = "Platform";
+"View in the App Store" = "View in the App Store";
+"Version or version ID" = "Version or version ID";
+"Enter a version ID" = "Enter a version ID";
+"Search purchases or App ID" = "Search purchases or App ID";
+"Unavailable in this region" = "Unavailable in this region";
+"Export table" = "Export table";
+"Sharing" = "Sharing";
+"Copy address" = "Copy address";
+"Stop sharing" = "Stop sharing";
+"Open the link on trusted Wi-Fi. HTTP is unencrypted. Sharing stops after 10 idle minutes or when you leave." = "Open the link on trusted Wi-Fi. HTTP is unencrypted. Sharing stops after 10 idle minutes or when you leave.";
+"Remove" = "Remove";
+"Select" = "Select";
+"Share" = "Share";

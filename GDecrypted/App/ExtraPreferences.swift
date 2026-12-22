@@ -85,43 +85,35 @@ private struct Release: Decodable {
 }
 
 struct ExtraPreferences: View {
+    var updates = false
     @AppStorage("lockEnabled") private var locked = false
     @AppStorage("releaseChecks") private var automatic = false
-    @State private var icon = UIApplication.shared.alternateIconName ?? ""
     @State private var message = ""
     @State private var checking = false
     @State private var verifying = false
 
     var body: some View {
-        Section {
-            NavigationLink { LibraryTools() } label: { Label("Storage & backup", systemImage: "externaldrive") }
-            NavigationLink { StoreUpdates() } label: { Label("App updates", systemImage: "arrow.triangle.2.circlepath") }
-            Toggle(isOn: Binding(get: { locked }, set: verify)) {
-                Label("App lock", systemImage: "faceid")
-            }.disabled(verifying)
-            if UIApplication.shared.supportsAlternateIcons {
-                Picker(selection: Binding(get: { icon }, set: changeIcon)) {
-                    Text("Default").tag("")
-                    Text("Graphite").tag("Graphite")
-                    Text("Ocean").tag("Ocean")
-                } label: { Label("App icon", systemImage: "app") }
+        Group {
+            if !updates {
+                Toggle(isOn: Binding(get: { locked }, set: verify)) {
+                    Label("App lock", systemImage: "faceid")
+                }.disabled(verifying)
+            } else {
+                Toggle("Check automatically", isOn: $automatic)
+                Button("Check for updates") {
+                    checking = true
+                    Task {
+                        defer { checking = false }
+                        do {
+                            let version = try await Release.latest()
+                            message = (Release.newer(version) ? "Update available" : "Up to date").localized + " · " + version
+                        } catch { message = error.localizedDescription }
+                    }
+                }.disabled(checking)
+                if !message.isEmpty { Text(message).foregroundStyle(.secondary) }
+                Link("Releases", destination: Release.page)
             }
         }
-        Section {
-            Toggle("Check automatically", isOn: $automatic)
-            Button("Check for updates") {
-                checking = true
-                Task {
-                    defer { checking = false }
-                    do {
-                        let version = try await Release.latest()
-                        message = (Release.newer(version) ? "Update available" : "Up to date").localized + " · " + version
-                    } catch { message = error.localizedDescription }
-                }
-            }.disabled(checking)
-            if !message.isEmpty { Text(message).foregroundStyle(.secondary) }
-            Link("Releases", destination: Release.page)
-        } header: { Text(verbatim: "GDecrypted") }
     }
 
     private func verify(_ value: Bool) {
@@ -133,15 +125,6 @@ struct ExtraPreferences: View {
                     locked = value
                 }
             } catch { AppNotice.present(title: "App lock".localized, body: error.localizedDescription) }
-        }
-    }
-
-    private func changeIcon(_ name: String) {
-        UIApplication.shared.setAlternateIconName(name.isEmpty ? nil : name) { error in
-            Task { @MainActor in
-                if let error { AppNotice.present(title: "App icon".localized, body: error.localizedDescription) }
-                icon = UIApplication.shared.alternateIconName ?? ""
-            }
         }
     }
 }

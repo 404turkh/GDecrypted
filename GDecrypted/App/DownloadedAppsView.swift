@@ -48,7 +48,7 @@ struct DownloadedAppsView: View {
                     Section {
                         VStack(alignment: .leading, spacing: 14) {
                             HStack(alignment: .top, spacing: 12) {
-                                Image(systemName: "arrow.down.circle.fill").font(.title2).foregroundStyle(.tint)
+                                Image(systemName: "arrow.down.circle.fill").font(.title2).foregroundStyle(.primary)
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(appData.activeDownloadName.isEmpty ? "Downloading app".localized : appData.activeDownloadName)
                                         .font(.headline)
@@ -102,7 +102,7 @@ struct DownloadedAppsView: View {
                     }
                 }
                 VStack(spacing: 20) {
-                    Picker("Library", selection: $shelf) {
+                    Picker("Downloads", selection: $shelf) {
                         Text("Decrypted IPA").tag(Shelf.decrypted)
                         Text("Normal IPA").tag(Shelf.normal)
                     }
@@ -129,7 +129,7 @@ struct DownloadedAppsView: View {
                     }
                 }
             }
-            .navigationTitle("Library")
+            .navigationTitle("Downloads")
             .searchable(text: $query, prompt: "Search library")
             .onChange(of: device.busy) { busy in
                 if !busy { appData.restoreDownloadedIPA() }

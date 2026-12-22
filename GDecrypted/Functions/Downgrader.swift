@@ -2,9 +2,6 @@ import Foundation
 import SwiftUI
 import MapleSAP
 
-// Download/export remains separate from OTAInstaller. Installation history
-// must never claim success without confirmation from iOS.
-func downgradeApp(appId: String, ipaTool: IPATool) { AppData.shared.showStoreVersions = true }
 func cleanUp() {
     // Original auto-clean setting must not erase completed Downloads at launch.
     let fm = FileManager.default
@@ -17,7 +14,7 @@ func resetDowngradeProgress() {
     appData.isDowngrading = false; appData.showsDowngradeProgress = false
 }
 extension AppData {
-    func download(app: StoreApp, version: String, tool: IPATool, expectedVersion: String? = nil, installWhenReady: Bool = false, decryptWhenReady: Bool = false) {
+    func download(app: StoreApp, version: String, tool: StoreClient, expectedVersion: String? = nil, installWhenReady: Bool = false, decryptWhenReady: Bool = false) {
         guard storeTask == nil else { return }
         activeDownloadName = app.name
         isDowngrading = true; showsDowngradeProgress = true; downgradeProgress = 0

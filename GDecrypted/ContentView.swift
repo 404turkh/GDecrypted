@@ -4,7 +4,8 @@ import MapleSAP
 struct ContentView: View {
     @EnvironmentObject var appData: AppData
     @StateObject private var device = DeviceWorkflow.shared
-    @State private var accountCollapsed = false
+    @State private var showLogin = false
+    @State private var switched: String?
     @State private var confirmLogout = false
 
     @Environment(\.horizontalSizeClass) private var width
@@ -25,23 +26,22 @@ struct ContentView: View {
             )) {
                 Section {
                     ForEach(AppTab.destinations, id: \.self) { tab in
-                        tab.label.tag(tab)
+                        tab.label.foregroundStyle(AppPalette.accent).tag(tab)
                     }
                 }
             }
             .listStyle(.sidebar)
-            .tint(Color.primary)
+            .tint(AppPalette.accent)
             .navigationTitle(Text(verbatim: "GDecrypted"))
             .navigationBarTitleDisplayMode(.inline)
             .navigationSplitViewColumnWidth(min: 220, ideal: 250, max: 300)
         } detail: {
             Group {
                 switch appData.selectedTab {
-                case .home: AppSearchView(embedded: true, dashboard: true)
+                case .purchased: NavigationStack { PurchaseList() }
                 case .downloads: DownloadedAppsView(embedded: true)
                 case .search: AppSearchView(embedded: true)
                 case .account: account
-                case .settings: SettingsView(embedded: true)
                 }
             }
             .id(appData.selectedTab)
@@ -52,20 +52,17 @@ struct ContentView: View {
     }
 
     private var compactTabs: some View {
-        TabView(selection: Binding<AppTab>(
-            get: { appData.selectedTab == .search ? .home : appData.selectedTab },
-            set: { appData.selectedTab = $0 }
-        )) {
-            AppSearchView(embedded: true, dashboard: true)
-                .tabItem { AppTab.home.label }.tag(AppTab.home)
+        TabView(selection: $appData.selectedTab) {
+            AppSearchView(embedded: true)
+                .tabItem { AppTab.search.label }.tag(AppTab.search)
             DownloadedAppsView(embedded: true)
                 .tabItem { AppTab.downloads.label }.tag(AppTab.downloads)
+            NavigationStack { PurchaseList() }
+                .tabItem { AppTab.purchased.label }.tag(AppTab.purchased)
             account
                 .tabItem { AppTab.account.label }.tag(AppTab.account)
-            SettingsView(embedded: true)
-                .tabItem { AppTab.settings.label }.tag(AppTab.settings)
         }
-        .tint(Color.primary)
+        .tint(AppPalette.accent)
     }
 
     var body: some View {
@@ -87,202 +84,120 @@ struct ContentView: View {
         .sheet(item: $appData.downloadReady) { DownloadReadyView(record: $0) }
         .sheet(item: $appData.installationRequest) { OTAInstallationView(record: $0, startImmediately: true) }
         .onAppear { appData.restoreStoreAccount(); appData.restoreDownloadedIPA() }
-        .onChange(of: appData.isAuthenticated) { authenticated in
-            if authenticated, appData.openVersionsAfterLogin {
-                appData.openVersionsAfterLogin = false
+        .sheet(isPresented: $appData.openVersionsAfterLogin, onDismiss: {
+            if appData.isAuthenticated {
                 appData.openAppSelection(appData.appLink, country: appData.selectedCatalogCountry)
             }
+        }) {
+            NavigationStack {
+                LoginPanel(modal: true)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Cancel") { appData.openVersionsAfterLogin = false }
+                        }
+                    }
+            }.tint(AppPalette.accent)
         }
-    }
-
-    private var profile: some View {
-        HStack(spacing: 14) {
-            Image(systemName: "person.fill")
-                .font(.system(size: 30)).foregroundStyle(.secondary)
-                .frame(width: 60, height: 60)
-                .background(AppPalette.selection, in: Circle())
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Apple account").font(.title3.weight(.semibold))
-                Text(appData.isAuthenticated ? appData.appleId : "Sign in to choose and download App Store versions.".localized)
-                    .font(.subheadline).foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }.padding(.vertical, 6)
     }
 
     private var account: some View {
         NavigationStack {
             List {
-                Section { ScreenHeading(title: "Account", collapsed: $accountCollapsed) }
-                if !appData.profiles.isEmpty {
-                    Section("Accounts") {
-                        ForEach(appData.profiles.keys.sorted(), id: \.self) { id in
-                            Button(appData.profiles[id] ?? id) { appData.switchProfile(id) }
-                                .swipeActions {
-                                    Button("Sign out", role: .destructive) { appData.forgetProfile(id) }
-                                }
-                        }
-                    }.disabled(!appData.canSwitch)
-                }
-                if appData.isAuthenticated {
-                    Section {
-                        profile
-                        LabeledContent("Account region", value: appData.accountCountry.uppercased())
-                        NavigationLink { PurchaseList() } label: { Label("Purchased", systemImage: "bag") }
-                        Button { appData.switchProfile(nil) } label: { Label("Add account", systemImage: "person.badge.plus") }
-                            .disabled(!appData.canSwitch)
-                    }.listRowBackground(AppPalette.panel)
-                    Section {
-                        Button("Sign out", role: .destructive) { confirmLogout = true }
-                            .disabled(appData.isAuthenticating || appData.isDowngrading || appData.storeRequestCount > 0 || appData.showStoreVersions)
-                    }.listRowBackground(AppPalette.panel)
-                } else {
-                    Section { profile }.listRowBackground(AppPalette.panel)
-                    loginSection
-                    Section { NavigationButtons().listRowBackground(Color.clear).listRowInsets(EdgeInsets()) }
-                }
                 Section {
-                    ForEach([AppTab.downloads, .settings], id: \.self) { tab in
-                        Button { appData.selectedTab = tab } label: {
-                            HStack {
-                                tab.label
-                                Spacer()
-                                Image(systemName: "chevron.forward").font(.footnote.bold()).foregroundStyle(.tertiary)
+                    if appData.isAuthenticated {
+                        HStack(spacing: 14) {
+                            Text(String(appData.appleId.prefix(1)).uppercased()).font(.title.bold())
+                                .frame(width: 60, height: 60).background(AppPalette.selection, in: Circle())
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(appData.appleId).font(.headline)
+                                Text("Account region".localized + " · " + appData.accountCountry.uppercased())
+                                    .font(.subheadline).foregroundStyle(.secondary)
                             }
-                        }.buttonStyle(GlassRowStyle())
+                        }.padding(.vertical, 10)
+                    } else {
+                        NavigationLink {
+                            LoginPanel()
+                        } label: {
+                            HStack(spacing: 14) {
+                                Image(systemName: "person.fill").font(.system(size: 28)).foregroundStyle(.secondary)
+                                    .frame(width: 60, height: 60).background(AppPalette.selection, in: Circle())
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text("Sign in to your Apple Account").font(.title3.bold())
+                                    Text("Sign in to choose and download App Store versions.")
+                                        .font(.subheadline).foregroundStyle(.secondary)
+                                }
+                            }.padding(.vertical, 10)
+                        }
                     }
                 }.listRowBackground(AppPalette.panel)
-            }
-            .glassCanvas()
-            .navigationTitle(accountCollapsed ? "Account".localized : "")
-            .navigationBarTitleDisplayMode(.inline)
-            .alert("Sign out of Apple account?", isPresented: $confirmLogout) {
-                Button("Sign out", role: .destructive) {
-                    appData.openVersionsAfterLogin = false
-                    appData.logoutStoreAccount()
-                }
-                Button("Cancel", role: .cancel) {}
-            } message: {
-                Text("Downloaded IPAs will stay on this device.")
-            }
-        }
-    }
-
-    private var loginSection: some View {
-        Group {
-            Section {
-                VStack {
-                    TextField("Apple ID".localized, text: $appData.appleId)
-                        .modifier(AccountFieldStyle())
-                        .disabled(appData.hasSent2FACode || appData.isAuthenticating)
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.never)
-                        .keyboardType(.emailAddress)
-                        .textContentType(.username)
-
-                    HStack {
-                        if appData.showPassword {
-                            TextField("Password".localized, text: $appData.password)
-                                .textContentType(.password)
-                                .modifier(AccountFieldStyle())
-                                .disabled(appData.hasSent2FACode || appData.isAuthenticating)
-                                .autocorrectionDisabled()
-                                .textInputAutocapitalization(.never)
-                        } else {
-                            SecureField("Password".localized, text: $appData.password)
-                                .textContentType(.password)
-                                .modifier(AccountFieldStyle())
-                                .disabled(appData.hasSent2FACode || appData.isAuthenticating)
-                                .autocorrectionDisabled()
-                                .textInputAutocapitalization(.never)
+                if appData.isAuthenticated || !appData.profiles.isEmpty {
+                    Section {
+                        if appData.isAuthenticated {
+                            HStack {
+                                Label(appData.appleId, systemImage: "person.crop.circle")
+                                Spacer()
+                                Image(systemName: "checkmark")
+                            }.padding(.vertical, 9)
+                            .swipeActions { Button("Sign out", role: .destructive) { confirmLogout = true } }
                         }
-
-                        Button(action: {
-                            appData.showPassword.toggle()
-                        }) {
-                            Image(systemName: appData.showPassword ? "eye" : "eye.slash")
-                                .frame(width: 44, height: 44, alignment: .center)
+                        ForEach(appData.profiles.keys.sorted(), id: \.self) { id in
+                            Button {
+                                let email = appData.profiles[id]
+                                appData.switchProfile(id)
+                                if appData.isAuthenticated && appData.appleId == email { switched = email }
+                            } label: { Label(appData.profiles[id] ?? id, systemImage: "person.crop.circle") }
+                            .swipeActions { Button("Remove", role: .destructive) { appData.forgetProfile(id) } }
                         }
-                        .buttonStyle(.borderless)
-                        .accessibilityLabel((appData.showPassword ? "Hide password" : "Show password").localized)
-                    }
+                        Button {
+                            if appData.isAuthenticated { appData.switchProfile(nil) }
+                            showLogin = !appData.isAuthenticated
+                        } label: { Label("Add account", systemImage: "plus") }
+                    } header: { Text("Accounts").textCase(nil) }
+                    .disabled(!appData.canSwitch).listRowBackground(AppPalette.panel)
                 }
-                if appData.isAuthenticating {
-                    HStack(spacing: 12) {
-                        ProgressView()
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(appData.applicationStatus.localized).font(.subheadline)
-                        }
-                        Spacer(minLength: 0)
-                        Button("Cancel") { appData.cancelAppleLogin() }
-                            .buttonStyle(.borderless)
-                    }
-                    .accessibilityElement(children: .contain)
-                }
-                if !appData.authenticationError.isEmpty {
-                    Text(appData.authenticationError.localized).font(.subheadline).foregroundStyle(.red).textSelection(.enabled)
-                }
-            }
-            if appData.hasSent2FACode {
                 Section {
-                    TextField("2FA Code".localized, text: $appData.code)
-                        .modifier(AccountFieldStyle())
-                        .keyboardType(.numberPad)
-                        .textContentType(.oneTimeCode)
-                        .disabled(appData.isAuthenticating)
-                    VStack(spacing: 10) {
-                        Button { appData.requestNewVerificationCode() } label: {
-                            Label((appData.isCodeResendCoolingDown ? "Wait before requesting another code" : "Request new code").localized, systemImage: "arrow.clockwise")
-                                .frame(maxWidth: .infinity, minHeight: 28)
-                        }
-                        .glassControl(prominent: true)
-                        .disabled(appData.isAuthenticating || appData.isCodeResendCoolingDown || !appData.signInForm.canRequestNewCode)
-                        Button { appData.changeAppleAccount() } label: {
-                            Label("Change Apple ID", systemImage: "person.crop.circle")
-                                .frame(maxWidth: .infinity, minHeight: 28)
-                        }
-                        .glassControl()
-                        .disabled(appData.isAuthenticating)
+                    NavigationLink { DeviceAppsPage() } label: { Label("Apps on this device", systemImage: "iphone") }
+                    NavigationLink { TransferPage() } label: { Label("Wi-Fi transfer", systemImage: "square.and.arrow.down") }
+                    Link(destination: URL(string: "https://testflight.apple.com/")!) {
+                        Label("TestFlight", systemImage: "airplane")
                     }
-                } header: {
-                    Label("Verification Code", systemImage: "key.viewfinder")
-                } footer: {
-                    Text("Apple decides when to send a code. You can also obtain one in your trusted device’s Apple account settings.")
+                    NavigationLink { SettingsView() } label: { Label("Settings", systemImage: "gearshape") }
+                }.listRowBackground(AppPalette.panel)
+                if appData.isAuthenticated {
+                    Section {
+                        Button("Sign out", role: .destructive) { confirmLogout = true }
+                            .frame(maxWidth: .infinity).disabled(!appData.canSwitch)
+                    }.listRowBackground(AppPalette.panel)
                 }
             }
+            .glassCanvas().navigationTitle("Account").navigationBarTitleDisplayMode(.large)
+            .navigationDestination(isPresented: $showLogin) { LoginPanel() }
+            .overlay(alignment: .top) {
+                if let switched {
+                    Label(switched, systemImage: "checkmark.circle.fill")
+                        .padding().background(.regularMaterial, in: Capsule())
+                        .task(id: switched) {
+                            try? await Task.sleep(for: .seconds(2))
+                            if !Task.isCancelled { self.switched = nil }
+                        }
+                }
+            }
+            .alert("Sign out of Apple account?", isPresented: $confirmLogout) {
+                Button("Sign out", role: .destructive) { appData.logoutStoreAccount() }
+                Button("Cancel", role: .cancel) {}
+            } message: { Text("Downloaded IPAs will stay on this device.") }
         }
-    }
-
-}
-
-#Preview {
-    ContentView()
-        .environmentObject(AppData.shared)
-}
-
-private struct AccountFieldStyle: ViewModifier {
-    @Environment(\.isEnabled) private var enabled
-
-    func body(content: Content) -> some View {
-        content
-            .frame(maxWidth: .infinity)
-            .padding()
-            .background(Color(uiColor: .quaternarySystemFill), in: RoundedRectangle(cornerRadius: 16))
-            .opacity(enabled ? 1 : 0.6)
     }
 }
 
 private extension AppTab {
-    static var destinations: [AppTab] { [.home, .downloads, .search, .account, .settings] }
-
+    static var destinations: [AppTab] { [.search, .downloads, .purchased, .account] }
     @MainActor @ViewBuilder var label: some View {
         switch self {
-        case .home: Label("Home", systemImage: "house.fill")
-        case .downloads: Label("Library", systemImage: "arrow.down.circle.fill")
         case .search: Label("App Store", systemImage: "magnifyingglass")
+        case .downloads: Label("Downloads", systemImage: "arrow.down.circle.fill")
+        case .purchased: Label("Purchased", systemImage: "bag.fill")
         case .account: Label("Account", systemImage: "person.crop.circle.fill")
-        case .settings: Label("Settings", systemImage: "gearshape.fill")
         }
     }
 }

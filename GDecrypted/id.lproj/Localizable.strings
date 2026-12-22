@@ -1,4 +1,3 @@
-/* Settings View */
 "Settings" = "Pengaturan";
 "About" = "Tentang";
 "Auto-Clean App" = "Pembersihan otomatis";
@@ -10,11 +9,8 @@
 "Export History" = "Ekspor riwayat";
 "Import History" = "Impor riwayat";
 "Language" = "Bahasa";
-"Discord" = "Discord";
 "GitHub" = "GitHub";
 "Website" = "Situs web";
-
-/* Content View */
 "Logs" = "Log";
 "Login" = "Masuk";
 "Apple ID" = "ID Apple";
@@ -36,14 +32,10 @@
 "History" = "Riwayat";
 "Not logged in!" = "Belum masuk";
 "To downgrade an app, it must have been purchased on your account at some point in the past (when the app has a cloud icon next to it). It must also not be installed on your device currently, but you can offload it." = "Aplikasi harus pernah dibeli dengan akun ini (ikon awan) dan tidak sedang terpasang. Anda bisa menghapus instalasi sambil menyimpan data.";
-
-/* Search View */
 "Search apps..." = "Cari aplikasi…";
 "Searching App Store..." = "Mencari di App Store…";
 "Type to search apps" = "Ketik untuk mencari";
 "No apps found" = "Aplikasi tidak ditemukan";
-
-/* Downgrade Process */
 "Starting downgrade" = "Memulai penurunan versi";
 "Packing installable IPA" = "Mengemas IPA";
 "Preparing install manifest" = "Menyiapkan manifes";
@@ -72,8 +64,6 @@
 "Writing metadata" = "Menulis metadata";
 "Applying purchase data" = "Menerapkan data pembelian";
 "IPA prepared" = "IPA siap";
-
-/* Navigation & Alerts */
 "No Apple ID details!" = "ID Apple tidak ada";
 "No Apple ID details were input!" = "ID Apple belum diisi";
 "Login prompt description" = "Masukkan email dan kata sandi ID Apple lalu coba lagi.";
@@ -83,8 +73,6 @@
 "Send 2FA Code" = "Kirim kode 2FA";
 "Open App" = "Buka aplikasi";
 "Go to Home Screen" = "Ke layar utama";
-
-/* Common */
 "Copy Value" = "Salin nilai";
 "Done" = "Selesai";
 "Cancel" = "Batal";
@@ -93,14 +81,9 @@
 "Login Error Description" = "Periksa ID Apple dan kata sandi lalu coba lagi.";
 "Key Access Error" = "Kunci tidak tersedia. Coba ID Apple lain dengan 2FA.";
 "Login Error With Details" = "Periksa ID Apple dan kata sandi. Kesalahan: %@";
-
-/* Community & Translation */
 "Translation Thank You" = "Terima kasih telah menerjemahkan GDecrypted!";
 "Join Translation" = "Bantu terjemahkan GDecrypted";
-
 "Translators" = "Penerjemah";
-
-/* GDecrypted decrypter */
 "Decrypter" = "Dekriptor";
 "GDecrypted Decrypter" = "Dekriptor GDecrypted";
 "Ready" = "Siap";
@@ -151,12 +134,8 @@
 "Delete" = "Hapus";
 "Could not finish" = "Gagal menyelesaikan";
 "Decrypt app" = "Dekripsi aplikasi";
-
 "Older version" = "Versi lama";
-
 "Stop" = "Berhenti";
-
-/* App signing */
 "Signing identity" = "Identitas penanda tangan";
 "Extension profiles" = "Profil ekstensi";
 "Add profiles" = "Tambah profil";
@@ -178,8 +157,6 @@
 "Shared Keychain" = "Rantai kunci bersama";
 "Push notifications" = "Notifikasi push";
 "Associated domains" = "Domain terkait";
-
-/* App navigation, account, status and accessibility */
 "Search" = "Cari";
 "Account" = "Akun";
 "Signed in" = "Sudah masuk";
@@ -210,7 +187,6 @@
 "Version %@" = "Versi %@";
 "App name, link, ID or bundle ID" = "Nama, tautan, ID atau ID bundel";
 "Clear search" = "Hapus pencarian";
-"Browsing %@. Apple decides download access for your account (%@)." = "Menelusuri %@. Apple menentukan akses unduhan akun (%@).";
 "Searching App Store…" = "Mencari di App Store…";
 "Try again" = "Coba lagi";
 "Find an app, then choose the version to download or install." = "Cari aplikasi lalu pilih versi untuk diunduh atau dipasang.";
@@ -275,13 +251,11 @@
 "Preparing" = "Menyiapkan";
 "Decrypting on this device" = "Mendekripsi di perangkat ini";
 "Export IPA instead" = "Ekspor IPA saja";
-"Home" = "Beranda";
 "Recent searches" = "Pencarian terbaru";
 "Clear" = "Bersihkan";
 "Size" = "Ukuran";
 "Details" = "Detail";
 "Version" = "Versi";
-"Library" = "Perpustakaan";
 "Name, version or bundle ID" = "Nama, versi atau ID bundel";
 "No downloads" = "Belum ada unduhan";
 "Try another search." = "Coba pencarian lain.";
@@ -299,7 +273,6 @@
 "Light" = "Terang";
 "Dark" = "Gelap";
 "Search library" = "Cari di perpustakaan";
-
 "Discover" = "Jelajahi";
 "Top Free" = "Gratis teratas";
 "Top Paid" = "Berbayar teratas";
@@ -311,3 +284,91 @@
 "Entertainment" = "Hiburan";
 "Productivity" = "Produktivitas";
 "Utilities" = "Utilitas";
+"Download queue" = "Download queue";
+"Resume" = "Resume";
+"Pause" = "Pause";
+"Clear queue" = "Clear queue";
+"IPA inspector" = "IPA inspector";
+"Wi-Fi transfer" = "Wi-Fi transfer";
+"Accounts" = "Accounts";
+"Purchased" = "Purchased";
+"Add account" = "Add account";
+"Apple purchase history" = "Apple purchase history";
+"Verified on this device" = "Verified on this device";
+"No records" = "No records";
+"Price" = "Price";
+"Free" = "Free";
+"Paid" = "Paid";
+"Compatible OS" = "Compatible OS";
+"Reset" = "Reset";
+"Queue latest version" = "Queue latest version";
+"Start transfer" = "Start transfer";
+"Wi-Fi unavailable" = "Wi-Fi unavailable";
+"Compare versions" = "Compare versions";
+"Minimum iOS" = "Minimum iOS";
+"Privacy declarations" = "Privacy declarations";
+"Unlock" = "Unlock";
+"Update available" = "Update available";
+"Storage & backup" = "Storage & backup";
+"App updates" = "App updates";
+"App lock" = "App lock";
+"Default" = "Default";
+"Check automatically" = "Check automatically";
+"Check for updates" = "Check for updates";
+"Up to date" = "Up to date";
+"Releases" = "Releases";
+"Cache" = "Cache";
+"Clear cache" = "Clear cache";
+"Export backup" = "Export backup";
+"Settings and library records only. No accounts or IPA files." = "Settings and library records only. No accounts or IPA files.";
+"Duplicates" = "Duplicates";
+"Delete duplicates" = "Delete duplicates";
+"No updates found" = "No updates found";
+"CPU" = "CPU";
+"Remove duplicate copies?" = "Remove duplicate copies?";
+"Sign in to your Apple Account" = "Sign in to your Apple Account";
+"Email or phone number" = "Email or phone number";
+"Two-factor authentication" = "Two-factor authentication";
+"Apps on this device" = "Apps on this device";
+"Open Installation Settings" = "Open Installation Settings";
+"Installation settings" = "Installation settings";
+"Pair for Native Install First" = "Pair for Native Install First";
+"Pair your device in Installation settings to view installed apps." = "Pair your device in Installation settings to view installed apps.";
+"One-tap" = "One-tap";
+"Native" = "Native";
+"Proxy" = "Proxy";
+"Proxy service" = "Proxy service";
+"Manifest service address" = "Manifest service address";
+"Use custom service" = "Use custom service";
+"The package stays on this device" = "The package stays on this device";
+"Use default manifest service" = "Use default manifest service";
+"Device pairing is unavailable in this build." = "Device pairing is unavailable in this build.";
+"Installation help" = "Installation help";
+"Use a trusted HTTPS manifest service. It receives the app name, version, bundle ID and local download address." = "Use a trusted HTTPS manifest service. It receives the app name, version, bundle ID and local download address.";
+"Follow" = "Follow";
+"Preview" = "Preview";
+"Release notes" = "Release notes";
+"Version history" = "Version history";
+"Reviews" = "Reviews";
+"All reviews" = "All reviews";
+"Price comparison by region" = "Price comparison by region";
+"More by this developer" = "More by this developer";
+"More" = "More";
+"Less" = "Less";
+"App ID" = "App ID";
+"Information" = "Information";
+"Developer" = "Developer";
+"Platform" = "Platform";
+"View in the App Store" = "View in the App Store";
+"Version or version ID" = "Version or version ID";
+"Enter a version ID" = "Enter a version ID";
+"Search purchases or App ID" = "Search purchases or App ID";
+"Unavailable in this region" = "Unavailable in this region";
+"Export table" = "Export table";
+"Sharing" = "Sharing";
+"Copy address" = "Copy address";
+"Stop sharing" = "Stop sharing";
+"Open the link on trusted Wi-Fi. HTTP is unencrypted. Sharing stops after 10 idle minutes or when you leave." = "Open the link on trusted Wi-Fi. HTTP is unencrypted. Sharing stops after 10 idle minutes or when you leave.";
+"Remove" = "Remove";
+"Select" = "Select";
+"Share" = "Share";

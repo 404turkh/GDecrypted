@@ -1,4 +1,3 @@
-/* Settings View */
 "Settings" = "Innstillinger";
 "About" = "Om";
 "Auto-Clean App" = "Automatisk rensing";
@@ -10,11 +9,8 @@
 "Export History" = "Eksporter historikk";
 "Import History" = "Importer historikk";
 "Language" = "Språk";
-"Discord" = "Discord";
 "GitHub" = "GitHub";
 "Website" = "Nettsted";
-
-/* Content View */
 "Logs" = "Logger";
 "Login" = "Logg inn";
 "Apple ID" = "Apple ID";
@@ -36,14 +32,10 @@
 "History" = "Historikk";
 "Not logged in!" = "Ikke logget inn!";
 "To downgrade an app, it must have been purchased on your account at some point in the past (when the app has a cloud icon next to it). It must also not be installed on your device currently, but you can offload it." = "For å nedgradere en app må den ha vært kjøpt på kontoen din tidligere. Den må heller ikke være installert på enheten din for øyeblikket, men du kan fjerne den (offload).";
-
-/* Search View */
 "Search apps..." = "Søk etter apper...";
 "Searching App Store..." = "Søker i App Store...";
 "Type to search apps" = "Skriv for å søke etter apper";
 "No apps found" = "Ingen apper funnet";
-
-/* Downgrade Process */
 "Starting downgrade" = "Starter nedgradering";
 "Packing installable IPA" = "Pakker installerbar IPA";
 "Preparing install manifest" = "Forbereder installasjonsmanifest";
@@ -72,8 +64,6 @@
 "Writing metadata" = "Skriver metadata";
 "Applying purchase data" = "Legger til kjøpsdata";
 "IPA prepared" = "IPA klargjort";
-
-/* Navigation & Alerts */
 "No Apple ID details!" = "Ingen Apple ID-detaljer!";
 "No Apple ID details were input!" = "Ingen Apple ID-detaljer oppgitt!";
 "Login prompt description" = "Vennligst skriv inn både Apple ID-e-post og passord, og prøv igjen.";
@@ -83,8 +73,6 @@
 "Send 2FA Code" = "Send 2FA-kode";
 "Open App" = "Åpne app";
 "Go to Home Screen" = "Gå til hjemskjerm";
-
-/* Common */
 "Copy Value" = "Kopier verdi";
 "Done" = "Ferdig";
 "Cancel" = "Avbryt";
@@ -93,16 +81,12 @@
 "Login Error Description" = "Sørg for at Apple ID og passord er riktig, og prøv igjen.";
 "Key Access Error" = "Kunne ikke hente nøkkelen. Vennligst prøv igjen med en annen Apple ID, gjerne en med 2FA aktivert.";
 "Login Error With Details" = "Sørg for at Apple ID og passord er riktig, og prøv igjen.\n\nFeil: %@";
-
-/* Community & Translation */
 "Translation Thank You" = "Takk til GDecrypted-fellesskapet for å hjelpe oss med å oversette!";
-"Home" = "Hjem";
 "Recent searches" = "Nylige søk";
 "Clear" = "Tøm";
 "Size" = "Størrelse";
 "Details" = "Detaljer";
 "Version" = "Versjon";
-"Library" = "Bibliotek";
 "Name, version or bundle ID" = "Navn, versjon eller pakke-ID";
 "No downloads" = "Ingen nedlastinger";
 "Try another search." = "Prøv et annet søk.";
@@ -120,7 +104,6 @@
 "Light" = "Lys";
 "Dark" = "Mørk";
 "Search library" = "Søk";
-
 "Discover" = "Utforsk";
 "Top Free" = "Topp gratis";
 "Top Paid" = "Topp betalte";
@@ -237,7 +220,6 @@
 "Version %@" = "Versjon %@";
 "App name, link, ID or bundle ID" = "Appnavn, lenke, ID eller pakke-ID";
 "Clear search" = "Tøm søk";
-"Browsing %@. Apple decides download access for your account (%@)." = "Viser %@. Apple avgjør nedlastingstilgang for kontoen (%@).";
 "Searching App Store…" = "Søker i App Store…";
 "Try again" = "Prøv igjen";
 "Find an app, then choose the version to download or install." = "Finn en app og velg versjonen du vil laste ned eller installere.";
@@ -302,3 +284,91 @@
 "Preparing" = "Forbereder";
 "Decrypting on this device" = "Dekrypterer på denne enheten";
 "Export IPA instead" = "Eksporter IPA i stedet";
+"Download queue" = "Download queue";
+"Resume" = "Resume";
+"Pause" = "Pause";
+"Clear queue" = "Clear queue";
+"IPA inspector" = "IPA inspector";
+"Wi-Fi transfer" = "Wi-Fi transfer";
+"Accounts" = "Accounts";
+"Purchased" = "Purchased";
+"Add account" = "Add account";
+"Apple purchase history" = "Apple purchase history";
+"Verified on this device" = "Verified on this device";
+"No records" = "No records";
+"Price" = "Price";
+"Free" = "Free";
+"Paid" = "Paid";
+"Compatible OS" = "Compatible OS";
+"Reset" = "Reset";
+"Queue latest version" = "Queue latest version";
+"Start transfer" = "Start transfer";
+"Wi-Fi unavailable" = "Wi-Fi unavailable";
+"Compare versions" = "Compare versions";
+"Minimum iOS" = "Minimum iOS";
+"Privacy declarations" = "Privacy declarations";
+"Unlock" = "Unlock";
+"Update available" = "Update available";
+"Storage & backup" = "Storage & backup";
+"App updates" = "App updates";
+"App lock" = "App lock";
+"Default" = "Default";
+"Check automatically" = "Check automatically";
+"Check for updates" = "Check for updates";
+"Up to date" = "Up to date";
+"Releases" = "Releases";
+"Cache" = "Cache";
+"Clear cache" = "Clear cache";
+"Export backup" = "Export backup";
+"Settings and library records only. No accounts or IPA files." = "Settings and library records only. No accounts or IPA files.";
+"Duplicates" = "Duplicates";
+"Delete duplicates" = "Delete duplicates";
+"No updates found" = "No updates found";
+"CPU" = "CPU";
+"Remove duplicate copies?" = "Remove duplicate copies?";
+"Sign in to your Apple Account" = "Sign in to your Apple Account";
+"Email or phone number" = "Email or phone number";
+"Two-factor authentication" = "Two-factor authentication";
+"Apps on this device" = "Apps on this device";
+"Open Installation Settings" = "Open Installation Settings";
+"Installation settings" = "Installation settings";
+"Pair for Native Install First" = "Pair for Native Install First";
+"Pair your device in Installation settings to view installed apps." = "Pair your device in Installation settings to view installed apps.";
+"One-tap" = "One-tap";
+"Native" = "Native";
+"Proxy" = "Proxy";
+"Proxy service" = "Proxy service";
+"Manifest service address" = "Manifest service address";
+"Use custom service" = "Use custom service";
+"The package stays on this device" = "The package stays on this device";
+"Use default manifest service" = "Use default manifest service";
+"Device pairing is unavailable in this build." = "Device pairing is unavailable in this build.";
+"Installation help" = "Installation help";
+"Use a trusted HTTPS manifest service. It receives the app name, version, bundle ID and local download address." = "Use a trusted HTTPS manifest service. It receives the app name, version, bundle ID and local download address.";
+"Follow" = "Follow";
+"Preview" = "Preview";
+"Release notes" = "Release notes";
+"Version history" = "Version history";
+"Reviews" = "Reviews";
+"All reviews" = "All reviews";
+"Price comparison by region" = "Price comparison by region";
+"More by this developer" = "More by this developer";
+"More" = "More";
+"Less" = "Less";
+"App ID" = "App ID";
+"Information" = "Information";
+"Developer" = "Developer";
+"Platform" = "Platform";
+"View in the App Store" = "View in the App Store";
+"Version or version ID" = "Version or version ID";
+"Enter a version ID" = "Enter a version ID";
+"Search purchases or App ID" = "Search purchases or App ID";
+"Unavailable in this region" = "Unavailable in this region";
+"Export table" = "Export table";
+"Sharing" = "Sharing";
+"Copy address" = "Copy address";
+"Stop sharing" = "Stop sharing";
+"Open the link on trusted Wi-Fi. HTTP is unencrypted. Sharing stops after 10 idle minutes or when you leave." = "Open the link on trusted Wi-Fi. HTTP is unencrypted. Sharing stops after 10 idle minutes or when you leave.";
+"Remove" = "Remove";
+"Select" = "Select";
+"Share" = "Share";

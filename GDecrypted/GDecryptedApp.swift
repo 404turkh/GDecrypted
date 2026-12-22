@@ -1,5 +1,3 @@
-// Created by nxtcoreee3 on 6/20/26.
-
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -16,6 +14,7 @@ struct GDecryptedApp: App {
         WindowGroup {
             ProtectedRoot()
                 .tint(AppPalette.accent)
+                .symbolRenderingMode(.monochrome)
                 .preferredColorScheme(displayMode == "dark" ? .dark : (displayMode == "light" ? .light : nil))
                 .overlay(alignment: .bottomTrailing) {
                     if sap.isPresented, let webView = sap.webView {
@@ -28,7 +27,7 @@ struct GDecryptedApp: App {
                 }
                 .environmentObject(appData)
                 .environment(\.locale, .init(identifier: localizationManager.currentLanguage.rawValue))
-                .environment(\.layoutDirection, [Language.arabic, Language.persian].contains(localizationManager.currentLanguage) ? .rightToLeft : .leftToRight)
+                .environment(\.layoutDirection, .leftToRight)
                 .onAppear {
                     if autoCleanApp {
                         cleanUp()

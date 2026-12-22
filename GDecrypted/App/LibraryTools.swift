@@ -39,7 +39,7 @@ struct LibraryTools: View {
         let rows = sizes
         List {
             Section {
-                LabeledContent("Library", value: size(rows.reduce(Int64(0)) { $0 + $1.1 }))
+                LabeledContent("Downloads", value: size(rows.reduce(Int64(0)) { $0 + $1.1 }))
                 LabeledContent("Cache", value: size(Int64(cache)))
                 Button("Clear cache") {
                     URLCache.shared.removeAllCachedResponses()
@@ -61,7 +61,7 @@ struct LibraryTools: View {
                         .disabled(data.isDowngrading || device.busy || data.installationRequest != nil)
                 }
             }
-            Section("Library") {
+            Section("Downloads") {
                 ForEach(rows.indices, id: \.self) { index in
                     let item = rows[index].0
                     NavigationLink {
@@ -113,7 +113,7 @@ struct LibraryTools: View {
     }
 
     private func show(_ error: Error) {
-        AppNotice.present(title: "Library".localized, body: error.localizedDescription)
+        AppNotice.present(title: "Downloads".localized, body: error.localizedDescription)
     }
 
     private func backup() {

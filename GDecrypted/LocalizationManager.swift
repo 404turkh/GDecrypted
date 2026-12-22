@@ -97,7 +97,7 @@ extension String {
             guard let path = Bundle.main.path(forResource: language, ofType: "lproj"),
                   let bundle = Bundle(path: path) else { return nil }
             let value = bundle.localizedString(forKey: self, value: "__missing_translation__", table: nil)
-            return value == "__missing_translation__" ? nil : value
+            return value == "__missing_translation__" || value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : value
         }
         return lookup(code) ?? lookup("en") ?? self
     }

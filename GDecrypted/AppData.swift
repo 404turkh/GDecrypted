@@ -1,22 +1,20 @@
-// Created by lunginspector on 2/25/26.
-
 import SwiftUI
 import Combine
 import MapleSAP
 
-enum AppTab: Hashable { case home, search, downloads, account, settings }
+enum AppTab: Hashable { case search, downloads, purchased, account }
 
 @MainActor
 final class AppData: ObservableObject {
     static let shared = AppData()
-    @Published var selectedTab: AppTab = .home
-    var openVersionsAfterLogin = false
+    @Published var selectedTab: AppTab = .search
+    @Published var openVersionsAfterLogin = false
     var selectedCatalogCountry: String?
     @Published var catalogRegion: String = UserDefaults.standard.string(forKey: "catalogRegion") ?? "" {
         didSet { UserDefaults.standard.set(catalogRegion, forKey: "catalogRegion") }
     }
     var accountCountry: String {
-        guard let account = ipaTool?.account else { return "us" }
+        guard let account = storeClient?.account else { return "us" }
         return (try? Storefront.country(account.storefront)) ?? "us"
     }
     var catalogCountry: String {
@@ -35,11 +33,9 @@ final class AppData: ObservableObject {
         appLink = input
         selectedCatalogCountry = country ?? linkedCountry(input) ?? catalogCountry
         if isAuthenticated {
-            selectedTab = .search
             showStoreVersions = true
         } else {
             openVersionsAfterLogin = true
-            selectedTab = .account
         }
     }
 
@@ -71,7 +67,7 @@ final class AppData: ObservableObject {
     
     @Published var hasAppBeenServed: Bool = false
     
-    @Published var ipaTool: IPATool?
+    @Published var storeClient: StoreClient?
     
     @Published var signInForm = AppleSignInForm()
     var appleId: String {
@@ -121,5 +117,4 @@ final class AppData: ObservableObject {
     
     @Published var appLink: String = ""
     
-    @Published var showPassword: Bool = false
 }
