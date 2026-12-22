@@ -5,12 +5,11 @@
 <h1 align="center">GDecrypted</h1>
 
 <p align="center">
-  <a href="https://github.com/404turkh/GDecrypted/releases/download/1.0/GDecrypted-1.0.ipa"><img alt="Download GDecrypted 1.0 IPA" src="https://img.shields.io/badge/Download_IPA-v1.0-2563EB?style=for-the-badge&amp;logo=apple&amp;logoColor=white"></a>
+  <a href="https://github.com/404turkh/GDecrypted/releases/latest"><img alt="Find the IPA in the latest release" src="https://img.shields.io/github/v/release/404turkh/GDecrypted?label=Download_IPA&amp;color=2563EB&amp;style=for-the-badge&amp;logo=apple&amp;logoColor=white"></a>
   <a href="https://github.com/404turkh/GDecrypted/releases"><img alt="Total GitHub release downloads" src="https://img.shields.io/github/downloads/404turkh/GDecrypted/total?style=for-the-badge&amp;label=Downloads&amp;color=238636"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/404turkh/GDecrypted/releases/latest"><img alt="Latest release" src="https://img.shields.io/badge/Latest_release-2563EB?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
   <a href="https://github.com/404turkh/GDecrypted/releases"><img alt="All releases" src="https://img.shields.io/badge/All_releases-334155?style=for-the-badge&amp;logo=git&amp;logoColor=white"></a>
   <a href="#features"><img alt="Features" src="https://img.shields.io/badge/Features-7045C7?style=for-the-badge&amp;logo=swift&amp;logoColor=white"></a>
   <a href="#languages"><img alt="Languages" src="https://img.shields.io/badge/Languages-087E79?style=for-the-badge&amp;logo=googletranslate&amp;logoColor=white"></a>
@@ -28,12 +27,15 @@
 - **Sign in with your Apple Account** using two-factor authentication.
 - **Manage Normal IPA and Decrypted IPA files** in separate lists. Track downloads, search, export or delete in bulk.
 - **Decrypt authorized apps on supported devices**, review signing settings, sign and install.
+- **Browse purchases** by name or App ID, filter by regional availability and export the results.
+- **Share completed packages over Wi-Fi** with a browser on the same network.
 - **Choose from 19 languages**, follow the device language and switch between light and dark mode.
 
 <details>
 <summary><strong>App Store and version history</strong></summary>
 
 - **Search** by app name, App Store link, numeric ID or bundle ID. Reopen recent searches or clear the list.
+- Browse regional App Store charts and use filters to narrow your search.
 - **Explore regional catalogs** without changing your Apple Account region. Apple determines which versions your account can download.
 - **Compare releases** using version numbers, build numbers and version IDs when available. Choose the latest release or an older version.
 
@@ -45,7 +47,7 @@
 | Task | What you can do |
 | --- | --- |
 | Download from the App Store | Save an available IPA to your library or choose to install it after download. |
-| Track a transfer | Follow download progress, check verification status or cancel a transfer. |
+| Track a transfer | View the download queue. Follow download progress, check verification status or cancel a transfer. |
 | Browse your library | Switch between **Decrypted IPA** and **Normal IPA**. Search by name, version or bundle ID. |
 | Inspect a file | View app details, version, build and file size. |
 | Export | Share eligible IPA files through the iOS share sheet. Encrypted originals stay private. |
@@ -68,12 +70,34 @@ GDecrypted offers on-device decryption for authorized apps on compatible configu
 </details>
 
 <details>
+<summary><strong>Wi-Fi transfer</strong></summary>
+
+Open **Account → Wi-Fi transfer** to start sharing. Copy or share the temporary address and open it in a browser on the same Wi-Fi network. The address appears even when there are no eligible packages yet.
+
+Only completed, shareable packages are available for download. Visitors cannot upload or change files. Each session gets a new address. Tap **Stop sharing** to end it, or leave the page. Sharing also stops after 10 minutes of inactivity or repeated invalid requests.
+
+> [!WARNING]
+> Transfers use unencrypted HTTP. Use a trusted local network and share the address only with the intended recipient.
+
+</details>
+
+<details>
+<summary><strong>Purchases, installed apps and TestFlight</strong></summary>
+
+- In **Purchased**, open the menu to sync purchase history, show apps unavailable in the selected region or export the list as a table.
+- Open **Account → Apps on this device → Open Installation Settings** to set up device pairing. Once connected, search installed apps by name or bundle ID and check their versions.
+- In **Account → TestFlight**, open a beta invitation with a link or public code. Apple’s TestFlight app handles beta enrollment and installation.
+- Tap the account icon on the TestFlight page to switch or reverify a GDecrypted account, open installation settings or check network diagnostics.
+
+</details>
+
+<details>
 <summary><strong>Account and preferences</strong></summary>
 
 - Sign in with an Apple Account, confirm two-factor authentication, request another code, switch accounts or sign out.
 - Restore a saved session. Signing out keeps downloaded IPAs on the device.
 - Use the iPad sidebar or compact navigation. Follow the system appearance or choose light or dark mode.
-- Manage automatic cleanup in Settings. Debug builds also include a console for reviewing, sharing and clearing session diagnostics.
+- Enable App Lock and manage automatic cleanup in Settings. Debug builds also include a console for reviewing, sharing and clearing session diagnostics.
 
 </details>
 
